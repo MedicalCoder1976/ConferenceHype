@@ -217,7 +217,11 @@ function diseasesIn(value: string) {
 // passing mention (ISA 2026 transthyretin videos, ASH Update 5).
 const TITLE_ONLY_DISEASES: Array<[string, RegExp]> = [
   ["AL Amyloidosis", /\b(?:AL amyloidosis|light-chain amyloidosis)\b/i],
-  ["Graft-Versus-Host Disease", /\b(?:graft-versus-host disease|GVHD)\b/i]
+  ["Graft-Versus-Host Disease", /\b(?:graft-versus-host disease|GVHD)\b/i],
+  ["Thalassemia", /\bthalass(?:a)?emia\b/i],
+  ["Sickle Cell Disease", /\bsickle cell\b/i],
+  ["Hemophilia A", /\bha?emophilia A\b/i],
+  ["Hemophilia B", /\bha?emophilia B\b/i]
 ];
 
 // The disease label on the opening slide / thumbnail (every video type).

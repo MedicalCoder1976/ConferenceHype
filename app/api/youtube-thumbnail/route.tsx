@@ -185,19 +185,26 @@ export async function GET(request: NextRequest) {
     );
   }
 
+  // 2026-11-29 (operator): the conference name right of the ConferenceHype
+  // badge is set at the headline's font size, shrinking only when a long name
+  // would not fit beside the badge (about 0.62em per bold capital).
+  const headlineFontSize = headline.length > 42 ? 64 : 78;
+  const conferenceRoom = (isCleanStoryLayout ? 1128 : 820) - 290;
+  const conferenceFontSize = conference ? Math.min(headlineFontSize, Math.floor(conferenceRoom / (0.62 * conference.length))) : headlineFontSize;
+
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", backgroundColor: COLORS.ink, color: COLORS.paper, fontFamily: "sans-serif" }}>
         <div style={{ display: "flex", position: "absolute", top: 0, left: 0, width: "100%", height: 18, backgroundColor: COLORS.broadcast }} />
         <div style={{ display: "flex", flexDirection: "column", width: isCleanStoryLayout ? "100%" : "72%", padding: isCleanStoryLayout ? "64px 76px 58px" : "64px 42px 58px 76px", justifyContent: "center" }}>
-          <div style={{ display: "flex", alignItems: "center", marginBottom: seriesLabel ? 14 : 25 }}>
+          <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", marginBottom: seriesLabel ? 14 : 25 }}>
             <div style={{ display: "flex", backgroundColor: COLORS.broadcast, borderRadius: 8, padding: "9px 17px", fontSize: 25, fontWeight: 800, letterSpacing: 1.5 }}>CONFERENCEHYPE</div>
-            {conference ? <div style={{ display: "flex", marginLeft: 18, color: COLORS.paper, fontSize: 30, fontWeight: 900, letterSpacing: 0.6 }}>{conference.toUpperCase()}</div> : null}
+            {conference ? <div style={{ display: "flex", marginLeft: 18, color: COLORS.paper, fontSize: conferenceFontSize, fontWeight: 950, lineHeight: 0.98, letterSpacing: 0.6 }}>{conference.toUpperCase()}</div> : null}
             {specialty ? <div style={{ display: "flex", marginLeft: 15, color: COLORS.cyan, fontSize: 26, fontWeight: 700 }}>{specialty}</div> : null}
           </div>
           {seriesLabel ? <div style={{ display: "flex", marginBottom: 12, color: COLORS.paper, fontSize: 27, fontWeight: 900, lineHeight: 1.05, letterSpacing: 1.1, maxWidth: 820 }}>{seriesLabel}</div> : null}
           {topicLabel ? <div style={{ display: "flex", marginBottom: 15, color: COLORS.cyan, fontSize: 44, fontWeight: 950, lineHeight: 1.02, maxWidth: 820 }}>{topicLabel.toUpperCase()}</div> : null}
-          <div style={{ display: "flex", color: COLORS.gold, fontSize: headline.length > 42 ? 64 : 78, fontWeight: 950, lineHeight: 0.98, maxWidth: isCleanStoryLayout ? 1120 : 840 }}>{headline}</div>
+          <div style={{ display: "flex", color: COLORS.gold, fontSize: headlineFontSize, fontWeight: 950, lineHeight: 0.98, maxWidth: isCleanStoryLayout ? 1120 : 840 }}>{headline}</div>
           {entityLabel ? <div style={{ display: "flex", marginTop: 20, color: COLORS.mint, fontSize: 36, fontWeight: 900, lineHeight: 1.05, maxWidth: 820 }}>{entityLabel}</div> : null}
           {!topicLabel && detailLabel ? <div style={{ display: "flex", marginTop: 22, color: COLORS.cyan, fontSize: 40, fontWeight: 900, lineHeight: 1.08, maxWidth: 820 }}>{detailLabel}</div> : !topicLabel && context ? <div style={{ display: "flex", marginTop: 18, color: COLORS.cyan, fontSize: 30, fontWeight: 750 }}>{context}</div> : null}
           {date ? <div style={{ display: "flex", marginTop: 18, color: "#aeb8ca", fontSize: 24, fontWeight: 500 }}>{date}</div> : null}

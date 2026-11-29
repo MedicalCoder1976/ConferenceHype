@@ -310,6 +310,16 @@ export function applySpokenPronunciations(script: string, sourceContext: string 
     // "MY-uh-low fye-BRO-sis" (mˈIəlˌO fIbɹˈOsɪs) in both voices; the
     // hyphenated "myalo-fibrosis" falls back to the short "fih".
     .replace(/\b(?:([Mm])yelofibrosis|MYELOFIBROSIS)\b/g, (_m, m?: string) => `${m ?? "m"}yalo fibrosis`)
+    // 2026-11-29 (operator): AL, as in AL amyloidosis, is two letters, "A L",
+    // not the word "al". The American voice read bare "AL" as "al" (ˈæl);
+    // "A-L" gives "ay-el" (ˈAˌɛl) in both voices. Upper case only.
+    .replace(/\bAL\b/g, "A-L")
+    // 2026-11-29 (operator): daratumumab is "dar-uh-TOOM-yoo-mab"; Kokoro
+    // stressed "da-RAH" (dæɹˈɑTumjˌumæb). "darra-toomumab" gives
+    // dˈæɹətˈumjumˌæb / dˈaɹətˈuːmjuːmˌab. Teclistamab is "tek-LISS-tuh-mab";
+    // Kokoro stressed "TEK" (tˈɛklɪstˌæmæb). "tek-lissta-mab" gives tˈɛklˈɪstəmˈæb.
+    .replace(/\b(?:([Dd])aratumumab|DARATUMUMAB)\b/g, (_m, d?: string) => `${d ?? "d"}arra-toomumab`)
+    .replace(/\b(?:([Tt])eclistamab|TECLISTAMAB)\b/g, (_m, t?: string) => `${t ?? "t"}ek-lissta-mab`)
     // 2026-11-16 (operator): Lopez is a surname and must be read as the name,
     // "LOH-pez". Title-case Lopez/López already reads that way in both the
     // American and British voices (lˈOpɛz / lˈQpɛz), but ALL-CAPS LOPEZ, as in

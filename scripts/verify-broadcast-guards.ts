@@ -220,6 +220,8 @@ assert.equal(applySpokenPronunciations("Trispecific antibodies and a tri-specifi
 assert.equal(applySpokenPronunciations("Two trispecifics and a bispecific antibody."), "Two try-specifics and a bispecific antibody.");
 // "myelofibrosis" must be read MY-uh-low fye-BRO-sis (operator, 2026-11-28).
 assert.equal(applySpokenPronunciations("Myelofibrosis and primary myelofibrosis, or MYELOFIBROSIS."), "Myalo fibrosis and primary myalo fibrosis, or myalo fibrosis.");
+assert.equal(applySpokenPronunciations("Light-chain, or AL, amyloidosis; AL amyloidosis; ALL; Al-Samkari."), "Light-chain, or A-L, amyloidosis; A-L amyloidosis; ALL; Al-Samkari.");
+assert.equal(applySpokenPronunciations("Daratumumab, teclistamab and TECLISTAMAB."), "Darra-toomumab, tek-lissta-mab and tek-lissta-mab.");
 // Lopez is a surname: every casing and accent is normalized to "Lopez", which
 // Kokoro reads "LOH-pez"; ALL-CAPS LOPEZ used to be spelled out letter by letter.
 assert.equal(applySpokenPronunciations("Maria LOPEZ, Ana López, LÓPEZ-GARCIA and Lopez's team."), "Maria Lopez, Ana Lopez, Lopez-GARCIA and Lopez's team.");
@@ -1561,7 +1563,8 @@ assert.match(thumbnailRouteSource, /persistent-frame/);
 assert.match(thumbnailRouteSource, /promiseLabel/);
 assert.match(thumbnailRouteSource, /params\.get\("topicLabel"\)/);
 assert.match(thumbnailRouteSource, /params\.get\("entityLabel"\)/);
-assert.match(thumbnailRouteSource, /fontSize: headline\.length > 42 \? 64 : 78/);
+assert.match(thumbnailRouteSource, /const headlineFontSize = headline\.length > 42 \? 64 : 78/);
+assert.match(thumbnailRouteSource, /fontSize: conferenceFontSize/);
 assert.match(thumbnailRouteSource, /color: COLORS\.gold/);
 assert.match(thumbnailRouteSource, /NEW EVIDENCE/);
 assert.doesNotMatch(thumbnailRouteSource, />\?<\/div>/);
