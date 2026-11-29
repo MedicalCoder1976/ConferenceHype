@@ -675,6 +675,7 @@ for (const title of [
 ]) {
   assert.equal(buildClinicalEvidencePackaging({ title, explicitTopic: "ASH 2026", sourceText: lymphomaAbstractsText, entityMustMatchTitle: true }).clinicalTopic, "Lymphoma");
 }
+assert.equal(buildClinicalEvidencePackaging({ title: "ASH 2026 CML ABSTRACTS Update 21: Novartis Scemblix Beats Tasigna", explicitTopic: "ASH 2026", sourceText: "Scemblix in newly diagnosed chronic myeloid leukemia.", entityMustMatchTitle: true }).clinicalTopic, "Chronic Myeloid Leukemia");
 assert.equal(buildClinicalEvidencePackaging({ title: "ASH 2026 CLL ABSTRACTS Update 13: BeOne Combo", explicitTopic: "ASH 2026", sourceText: lymphomaAbstractsText, entityMustMatchTitle: true }).clinicalTopic, "Chronic Lymphocytic Leukemia");
 assert.equal(buildClinicalEvidencePackaging({ title: "SABCS 2026 Triple-Negative Breast Cancer ABSTRACTS Update 6: Keytruda", explicitTopic: "SABCS 2026", sourceText: "A multiple myeloma aside. Another multiple myeloma aside. A third multiple myeloma aside.", entityMustMatchTitle: true }).clinicalTopic, "Breast Cancer");
 // Two diseases in the label, or "ABSTRACTS RELEASED", fall back to the usual rules.

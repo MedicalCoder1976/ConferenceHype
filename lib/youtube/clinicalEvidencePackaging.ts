@@ -27,6 +27,9 @@ const TOPIC_PATTERNS: Array<[string, RegExp]> = [
   ["Chronic Lymphocytic Leukemia", /\b(?:chronic lymphocytic leukemia|CLL)\b/i],
   ["Acute Myeloid Leukemia", /\b(?:acute myeloid leukemia|AML)\b/i],
   ["Acute Lymphoblastic Leukemia", /\bacute lymphoblastic leukemia\b/i],
+  // 2026-11-28: ASH 2026 CML ABSTRACTS Update 21 opened as "ASH 2026" because
+  // CML had no label.
+  ["Chronic Myeloid Leukemia", /\b(?:chronic myeloid leukemia|CML)\b/i],
   ["Mantle Cell Lymphoma", /\bmantle cell lymphoma\b/i],
   ["Diffuse Large B-Cell Lymphoma", /\b(?:diffuse large B-cell lymphoma|DLBCL)\b/i],
   ["Follicular Lymphoma", /\bfollicular lymphoma\b/i],
@@ -260,7 +263,7 @@ function resolveClinicalTopic(input: ClinicalEvidencePackagingInput, combined: s
 // it), the family name is the label.
 const DISEASE_FAMILIES: Array<[string, RegExp, string[]]> = [
   ["Lymphoma", /\b(?:lymphoma|DLBCL)\b/i, ["Mantle Cell Lymphoma", "Diffuse Large B-Cell Lymphoma", "Follicular Lymphoma", "Marginal Zone Lymphoma", "Hodgkin Lymphoma"]],
-  ["Leukemia", /\b(?:leukemia|CLL|AML)\b/i, ["Chronic Lymphocytic Leukemia", "Acute Myeloid Leukemia", "Acute Lymphoblastic Leukemia"]]
+  ["Leukemia", /\b(?:leukemia|CLL|AML|CML)\b/i, ["Chronic Lymphocytic Leukemia", "Acute Myeloid Leukemia", "Acute Lymphoblastic Leukemia", "Chronic Myeloid Leukemia"]]
 ];
 
 // 2026-11-27: "ASH 2026 Lymphoma ABSTRACTS Update 14: Genmab's Epkinly ..."
