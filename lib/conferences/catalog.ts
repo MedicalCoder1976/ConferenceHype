@@ -79,6 +79,41 @@ export const CONFERENCE_CATALOG: Record<string, ConferenceCatalogEntry> = {
   acs: { fullName: "ACS Clinical Congress", field: "medicine", specialty: "Surgery" },
   ada: { fullName: "ADA Scientific Sessions", field: "medicine", specialty: "Endocrinology" },
   ash: { fullName: "ASH Annual Meeting", field: "medicine", specialty: "Hematology" },
+  // Added 2026-11-29: these meetings were in the Story registry but not here,
+  // so the site filed them under "General" (ISA should be Hematology).
+  isa: {
+    fullName: "International Symposium on Amyloidosis",
+    field: "medicine",
+    specialty: "Hematology",
+    editions: { "2026": { city: "Montevideo", startDate: "2026-11-15", endDate: "2026-11-18" } }
+  },
+  rsna: { fullName: "RSNA Annual Meeting", field: "medicine", specialty: "Radiology" },
+  ctos: { fullName: "Connective Tissue Oncology Society Annual Meeting", field: "medicine", specialty: "Oncology" },
+  ikcs: { fullName: "International Kidney Cancer Symposium", field: "medicine", specialty: "Oncology" },
+  ena: { fullName: "EORTC-NCI-AACR Symposium", field: "medicine", specialty: "Oncology" },
+  nanets: { fullName: "NANETS Symposium", field: "medicine", specialty: "Oncology" },
+  sfn: { fullName: "Society for Neuroscience Annual Meeting", field: "medicine", specialty: "Neurology" },
+  cns: { fullName: "Congress of Neurological Surgeons Annual Meeting", field: "medicine", specialty: "Surgery" },
+  hlth: { fullName: "HLTH", field: "medicine", specialty: "Digital Health" },
+  aes: {
+    fullName: "American Epilepsy Society Annual Meeting",
+    field: "medicine",
+    specialty: "Neurology",
+    editions: { "2026": { city: "Denver", startDate: "2026-12-04", endDate: "2026-12-08" } }
+  },
+  sno: {
+    fullName: "Society for Neuro-Oncology Annual Meeting",
+    field: "medicine",
+    specialty: "Oncology",
+    editions: { "2026": { city: "Philadelphia", startDate: "2026-11-12", endDate: "2026-11-15" } }
+  },
+  ascyto: {
+    fullName: "American Society of Cytopathology Annual Scientific Meeting",
+    field: "medicine",
+    specialty: "Pathology",
+    editions: { "2026": { city: "Seattle", startDate: "2026-11-04", endDate: "2026-11-08" } }
+  },
+  lungo: { fullName: "LungO Virtual Lung Oncology Congress", field: "medicine", specialty: "Oncology", editions: { "2026": { startDate: "2026-11-05", endDate: "2026-11-05" } } },
   sabcs: { fullName: "San Antonio Breast Cancer Symposium", field: "medicine", specialty: "Oncology" },
   sitc: { fullName: "SITC Annual Meeting", field: "medicine", specialty: "Oncology" },
   aasld: { fullName: "The Liver Meeting (AASLD)", field: "medicine", specialty: "Gastroenterology" },

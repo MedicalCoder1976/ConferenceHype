@@ -107,6 +107,13 @@ export const MEETINGS: MeetingDefinition[] = [
   // numbered by hand, no previous-video links), so RSNA Updates get a label,
   // previous-update links and a series playlist. "RSNA" is case-sensitive.
   { key: "rsna", shortName: "RSNA", patterns: [/\bRSNA\b/, /Radiological Society of North America/i] },
+  // Added 2026-11-29 after a site audit found AES, SNO, ASCyto and LungO videos
+  // missing from conferencehype.com: the public hub only lists meetings this
+  // registry knows. Bare "AES"/"SNO" only count with a year after them.
+  { key: "aes", shortName: "AES", patterns: [/\bAES 20\d{2}\b/, /American Epilepsy Society/i] },
+  { key: "sno", shortName: "SNO", patterns: [/\bSNO 20\d{2}\b/, /Society for Neuro-Oncology/i] },
+  { key: "ascyto", shortName: "ASCyto", patterns: [/\bASCyto(?: ?20)?\d{2}\b/, /American Society of Cytopathology/i] },
+  { key: "lungo", shortName: "LungO", patterns: [/\bLungO\b/] },
   // Added 2026-11-25: trending news Stories (picked from X Trending, no meeting).
   // A headline "TRENDING: <rest>" (upper case) joins this series: it keeps the
   // plain "TRENDING:" title with no number (see applyUpdateLabel), and gets
