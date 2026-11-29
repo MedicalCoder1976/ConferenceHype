@@ -211,6 +211,15 @@ function diseasesIn(value: string) {
   return [...new Set(TOPIC_PATTERNS.filter(([, pattern]) => pattern.test(value)).map(([label]) => label))];
 }
 
+// 2026-11-28: ASH 2026 GVHD and AL amyloidosis Stories opened as "ASH 2026".
+// These labels apply only when a "<Disease> ABSTRACTS" title names them:
+// added to TOPIC_PATTERNS they relabeled older videos where the disease was a
+// passing mention (ISA 2026 transthyretin videos, ASH Update 5).
+const TITLE_ONLY_DISEASES: Array<[string, RegExp]> = [
+  ["AL Amyloidosis", /\b(?:AL amyloidosis|light-chain amyloidosis)\b/i],
+  ["Graft-Versus-Host Disease", /\b(?:graft-versus-host disease|GVHD)\b/i]
+];
+
 // The disease label on the opening slide / thumbnail (every video type).
 // 2026-10-29: the ASCO election Story opened as "BREAKING | Breast Cancer"
 // because one candidate's paper was a breast cancer trial and the pattern
@@ -279,6 +288,10 @@ function titleAbstractsDisease(title: string) {
   if (!match) return undefined;
   const phrase = match[1].trim();
   const labels = diseasesIn(phrase);
+  if (labels.length === 0) {
+    const titleOnly = TITLE_ONLY_DISEASES.filter(([, pattern]) => pattern.test(phrase)).map(([label]) => label);
+    if (titleOnly.length === 1) return titleOnly[0];
+  }
   if (labels.length === 1) return labels[0];
   if (labels.length > 1) return undefined;
   return DISEASE_FAMILIES.find(([, pattern]) => pattern.test(phrase))?.[0];
