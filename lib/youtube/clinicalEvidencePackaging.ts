@@ -221,7 +221,9 @@ const TITLE_ONLY_DISEASES: Array<[string, RegExp]> = [
   ["Thalassemia", /\bthalass(?:a)?emia\b/i],
   ["Sickle Cell Disease", /\bsickle cell\b/i],
   ["Hemophilia A", /\bha?emophilia A\b/i],
-  ["Hemophilia B", /\bha?emophilia B\b/i]
+  ["Hemophilia B", /\bha?emophilia B\b/i],
+  // 2026-11-29: "MPN ABSTRACTS" (PV, ET, mastocytosis) opened as "ASH 2026".
+  ["Myeloproliferative Neoplasms", /\b(?:MPNs?|myeloproliferative neoplasms?)\b/i]
 ];
 
 // The disease label on the opening slide / thumbnail (every video type).

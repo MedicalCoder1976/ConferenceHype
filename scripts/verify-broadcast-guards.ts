@@ -222,6 +222,7 @@ assert.equal(applySpokenPronunciations("Two trispecifics and a bispecific antibo
 assert.equal(applySpokenPronunciations("Myelofibrosis and primary myelofibrosis, or MYELOFIBROSIS."), "Myalo fibrosis and primary myalo fibrosis, or myalo fibrosis.");
 assert.equal(applySpokenPronunciations("Light-chain, or AL, amyloidosis; AL amyloidosis; ALL; Al-Samkari."), "Light-chain, or A-L, amyloidosis; A-L amyloidosis; ALL; Al-Samkari.");
 assert.equal(applySpokenPronunciations("Daratumumab, teclistamab and TECLISTAMAB."), "Darra-toomumab, tek-lissta-mab and tek-lissta-mab.");
+assert.equal(applySpokenPronunciations("OB756 and the DCISionRT test."), "O-B 756 and the decision R-T test.");
 // Lopez is a surname: every casing and accent is normalized to "Lopez", which
 // Kokoro reads "LOH-pez"; ALL-CAPS LOPEZ used to be spelled out letter by letter.
 assert.equal(applySpokenPronunciations("Maria LOPEZ, Ana López, LÓPEZ-GARCIA and Lopez's team."), "Maria Lopez, Ana Lopez, Lopez-GARCIA and Lopez's team.");
@@ -682,6 +683,7 @@ for (const title of [
 assert.equal(buildClinicalEvidencePackaging({ title: "ASH 2026 CML ABSTRACTS Update 21: Novartis Scemblix Beats Tasigna", explicitTopic: "ASH 2026", sourceText: "Scemblix in newly diagnosed chronic myeloid leukemia.", entityMustMatchTitle: true }).clinicalTopic, "Chronic Myeloid Leukemia");
 assert.equal(buildClinicalEvidencePackaging({ title: "ASH 2026 AL Amyloidosis ABSTRACTS Update 24: Tecvayli", explicitTopic: "ASH 2026", sourceText: "Teclistamab in light-chain, or AL, amyloidosis.", entityMustMatchTitle: true }).clinicalTopic, "AL Amyloidosis");
 assert.equal(buildClinicalEvidencePackaging({ title: "ASH 2026 GVHD ABSTRACTS Update 22: Weekly Rezafungin", explicitTopic: "ASH 2026", sourceText: "Pimicotinib in chronic graft-versus-host disease.", entityMustMatchTitle: true }).clinicalTopic, "Graft-Versus-Host Disease");
+assert.equal(buildClinicalEvidencePackaging({ title: "ASH 2026 MPN ABSTRACTS Update 27: New PV Pill", explicitTopic: "ASH 2026", sourceText: "Polycythemia vera, essential thrombocythemia and systemic mastocytosis.", entityMustMatchTitle: true }).clinicalTopic, "Myeloproliferative Neoplasms");
 assert.equal(buildClinicalEvidencePackaging({ title: "ASH 2026 CLL ABSTRACTS Update 13: BeOne Combo", explicitTopic: "ASH 2026", sourceText: lymphomaAbstractsText, entityMustMatchTitle: true }).clinicalTopic, "Chronic Lymphocytic Leukemia");
 assert.equal(buildClinicalEvidencePackaging({ title: "SABCS 2026 Triple-Negative Breast Cancer ABSTRACTS Update 6: Keytruda", explicitTopic: "SABCS 2026", sourceText: "A multiple myeloma aside. Another multiple myeloma aside. A third multiple myeloma aside.", entityMustMatchTitle: true }).clinicalTopic, "Breast Cancer");
 // Two diseases in the label, or "ABSTRACTS RELEASED", fall back to the usual rules.
