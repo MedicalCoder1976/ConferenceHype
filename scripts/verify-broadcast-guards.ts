@@ -218,6 +218,8 @@ assert.equal(applySpokenPronunciations("Prespecified preclinical and presurgical
 // "trispecific" must be read TRY-specific, not TRISS-specific (ASH 2026 preview, 2026-11-04).
 assert.equal(applySpokenPronunciations("Trispecific antibodies and a tri-specific antibody."), "Try-specific antibodies and a try-specific antibody.");
 assert.equal(applySpokenPronunciations("Two trispecifics and a bispecific antibody."), "Two try-specifics and a bispecific antibody.");
+// "myelofibrosis" must be read MY-uh-low fye-BRO-sis (operator, 2026-11-28).
+assert.equal(applySpokenPronunciations("Myelofibrosis and primary myelofibrosis, or MYELOFIBROSIS."), "Myalo fibrosis and primary myalo fibrosis, or myalo fibrosis.");
 // Lopez is a surname: every casing and accent is normalized to "Lopez", which
 // Kokoro reads "LOH-pez"; ALL-CAPS LOPEZ used to be spelled out letter by letter.
 assert.equal(applySpokenPronunciations("Maria LOPEZ, Ana López, LÓPEZ-GARCIA and Lopez's team."), "Maria Lopez, Ana Lopez, Lopez-GARCIA and Lopez's team.");

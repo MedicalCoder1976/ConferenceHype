@@ -305,6 +305,11 @@ export function applySpokenPronunciations(script: string, sourceContext: string 
     // gives the long "TRY" vowel (tɹˌIspəsˈɪfɪk), matching how it already
     // reads "bispecific". Lowercase respelling: ALL-CAPS gets spelled out.
     .replace(/\b([Tt])ri-?specific(s?)\b/g, "$1ry-specific$2")
+    // 2026-11-28 (operator): Kokoro read "myelofibrosis" as
+    // "my-ih-LAH-fih-BRO-sis" (mˌIɪlˌɑfɪbɹˈOsɪs). "myalo fibrosis" gives
+    // "MY-uh-low fye-BRO-sis" (mˈIəlˌO fIbɹˈOsɪs) in both voices; the
+    // hyphenated "myalo-fibrosis" falls back to the short "fih".
+    .replace(/\b(?:([Mm])yelofibrosis|MYELOFIBROSIS)\b/g, (_m, m?: string) => `${m ?? "m"}yalo fibrosis`)
     // 2026-11-16 (operator): Lopez is a surname and must be read as the name,
     // "LOH-pez". Title-case Lopez/López already reads that way in both the
     // American and British voices (lˈOpɛz / lˈQpɛz), but ALL-CAPS LOPEZ, as in
