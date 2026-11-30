@@ -223,7 +223,9 @@ const TITLE_ONLY_DISEASES: Array<[string, RegExp]> = [
   ["Hemophilia A", /\bha?emophilia A\b/i],
   ["Hemophilia B", /\bha?emophilia B\b/i],
   // 2026-11-29: "MPN ABSTRACTS" (PV, ET, mastocytosis) opened as "ASH 2026".
-  ["Myeloproliferative Neoplasms", /\b(?:MPNs?|myeloproliferative neoplasms?)\b/i]
+  ["Myeloproliferative Neoplasms", /\b(?:MPNs?|myeloproliferative neoplasms?)\b/i],
+  ["Paroxysmal Nocturnal Hemoglobinuria", /\b(?:PNH|paroxysmal nocturnal ha?emoglobinuria)\b/i],
+  ["Aplastic Anemia", /\baplastic ana?emia\b/i]
 ];
 
 // The disease label on the opening slide / thumbnail (every video type).

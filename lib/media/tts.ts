@@ -317,6 +317,8 @@ export function applySpokenPronunciations(script: string, sourceContext: string 
     // 2026-11-29: Kokoro read OB756 as "ob" and DCISionRT as "D C I sion".
     .replace(/\bOB756\b/g, "O-B 756")
     .replace(/\bDCISionRT\b/g, "decision R-T")
+    // Kure Cells / UF-Kure19 is "cure"; Kokoro said "koo-RAY".
+    .replace(/\bKure(?=\b|\d)/g, "Cure")
     // 2026-11-29 (operator): daratumumab is "dar-uh-TOOM-yoo-mab"; Kokoro
     // stressed "da-RAH" (dæɹˈɑTumjˌumæb). "darra-toomumab" gives
     // dˈæɹətˈumjumˌæb / dˈaɹətˈuːmjuːmˌab. Teclistamab is "tek-LISS-tuh-mab";
