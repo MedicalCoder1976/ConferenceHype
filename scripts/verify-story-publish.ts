@@ -62,6 +62,15 @@ assert.equal(applyUpdateLabel("ESMO 2026: Moderna Melanoma Vaccine Takes the Sta
 assert.equal(applyUpdateLabel("ESMO 2026 Update 3: Already labelled", esmo!, 3), "ESMO 2026 Update 3: Already labelled");
 assert.throws(() => applyUpdateLabel("x".repeat(STORY_TITLE_LIMIT - 5), esmo!, 3), /Shorten the headline/);
 // 2026-11-23: abstract-release-day Stories use "ABSTRACTS RELEASED Preview <N>", N = delivered videos + 1.
+// 2026-11-30: ESMO Asia is its own series, never counted with ESMO Congress.
+const esmoAsia = identifyMeeting("ESMO Asia 2026", "Breast Cancer ABSTRACTS: Enhertu");
+assert.equal(esmoAsia?.key, "esmoasia");
+assert.equal(esmoAsia?.displayName, "ESMO Asia 2026");
+assert.equal(rowMatchesMeeting("ESMO 2026 Update 33: Final Review Part 3", esmoAsia!), false);
+assert.equal(rowMatchesMeeting("ESMO Asia 2026 Breast Cancer ABSTRACTS Update 1: Enhertu", esmo!), false);
+assert.equal(rowMatchesMeeting("ESMO 2026 Update 33: Final Review Part 3", esmo!), true);
+assert.equal(identifyMeeting("ESMO Congress 2026")?.key, "esmo");
+
 const sabcs = identifyMeeting("SABCS 2026", "SABCS 2026 Preview 3");
 assert.ok(sabcs && sabcs.displayName === "SABCS 2026");
 const abstractsTitle = "SABCS 2026 ABSTRACTS RELEASED Preview 3: SWOG-S1418, HORIZON-Breast07, POSNOC";

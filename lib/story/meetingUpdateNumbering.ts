@@ -19,7 +19,12 @@ type MeetingDefinition = { key: string; shortName: string; patterns: RegExp[] };
 // against the Story topic. Acronyms are case-sensitive on purpose so a word
 // such as "chest" or "ash" in a headline never matches.
 export const MEETINGS: MeetingDefinition[] = [
-  { key: "esmo", shortName: "ESMO", patterns: [/\bESMO\b/, /European Society for Medical Oncology/i] },
+  // Added 2026-11-30 with the first ESMO Asia Story. It must stay ABOVE the
+  // ESMO entry, and ESMO skips "ESMO Asia", so the December Singapore meeting
+  // is not labelled "ESMO 2026 Update 34" and counted with the October Madrid
+  // congress videos.
+  { key: "esmoasia", shortName: "ESMO Asia", patterns: [/\bESMO Asia\b/i] },
+  { key: "esmo", shortName: "ESMO", patterns: [/\bESMO\b(?!\s+Asia)/, /European Society for Medical Oncology(?!\s+Asia)/i] },
   { key: "easd", shortName: "EASD", patterns: [/\bEASD\b/, /European Association for the Study of Diabetes/i] },
   { key: "astro", shortName: "ASTRO", patterns: [/\bASTRO\b/, /American Society for Radiation Oncology/i] },
   { key: "wclc", shortName: "WCLC", patterns: [/\bWCLC\b/, /World Conference on Lung Cancer/i] },

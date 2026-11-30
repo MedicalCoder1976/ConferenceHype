@@ -27,6 +27,12 @@ export type ConferenceCatalogEntry = {
 
 export const CONFERENCE_CATALOG: Record<string, ConferenceCatalogEntry> = {
   esmo: { fullName: "ESMO Congress", field: "medicine", specialty: "Oncology", editions: { "2026": { city: "Madrid" } } },
+  esmoasia: {
+    fullName: "ESMO Asia Congress",
+    field: "medicine",
+    specialty: "Oncology",
+    editions: { "2026": { city: "Singapore", startDate: "2026-12-04", endDate: "2026-12-06" } }
+  },
   easd: {
     fullName: "EASD Annual Meeting",
     field: "medicine",
