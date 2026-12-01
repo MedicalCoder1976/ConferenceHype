@@ -225,7 +225,9 @@ const TITLE_ONLY_DISEASES: Array<[string, RegExp]> = [
   // 2026-11-29: "MPN ABSTRACTS" (PV, ET, mastocytosis) opened as "ASH 2026".
   ["Myeloproliferative Neoplasms", /\b(?:MPNs?|myeloproliferative neoplasms?)\b/i],
   ["Paroxysmal Nocturnal Hemoglobinuria", /\b(?:PNH|paroxysmal nocturnal ha?emoglobinuria)\b/i],
-  ["Aplastic Anemia", /\baplastic ana?emia\b/i]
+  ["Aplastic Anemia", /\baplastic ana?emia\b/i],
+  // 2026-12-01: "ITP ABSTRACTS" opened as "ASH 2026".
+  ["Immune Thrombocytopenia", /\b(?:ITP|immune thrombocytopenia)\b/i]
 ];
 
 // The disease label on the opening slide / thumbnail (every video type).
