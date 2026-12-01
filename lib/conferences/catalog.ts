@@ -41,6 +41,12 @@ export const CONFERENCE_CATALOG: Record<string, ConferenceCatalogEntry> = {
   },
   astro: { fullName: "ASTRO Annual Meeting", field: "medicine", specialty: "Oncology", editions: { "2026": { city: "Boston" } } },
   wclc: { fullName: "IASLC World Conference on Lung Cancer", field: "medicine", specialty: "Oncology" },
+  naclc: {
+    fullName: "IASLC/ASCO North America Conference on Lung Cancer",
+    field: "medicine",
+    specialty: "Oncology",
+    editions: { "2026": { city: "Scottsdale", startDate: "2026-12-04", endDate: "2026-12-06" } }
+  },
   ims: { fullName: "International Myeloma Society Annual Meeting", field: "medicine", specialty: "Hematology", editions: { "2026": { city: "Glasgow" } } },
   esc: { fullName: "ESC Congress", field: "medicine", specialty: "Cardiology", editions: { "2026": { city: "Munich" } } },
   ers: { fullName: "ERS Congress", field: "medicine", specialty: "Pulmonology" },

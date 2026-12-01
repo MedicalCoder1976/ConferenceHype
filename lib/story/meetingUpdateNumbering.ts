@@ -35,7 +35,12 @@ export const MEETINGS: MeetingDefinition[] = [
   // Quality Care Symposium Story would be labelled "ASCO 2026 Update N" and
   // counted with the June annual meeting videos (added 2026-10-17).
   { key: "ascoqcs", shortName: "ASCO Quality Care Symposium", patterns: [/Quality Care Symposium/i] },
-  { key: "asco", shortName: "ASCO", patterns: [/\bASCO\b/, /American Society of Clinical Oncology/i] },
+  // Added 2026-12-01 with the first NACLC Story. The IASLC/ASCO North America
+  // Conference on Lung Cancer is co-hosted by ASCO, so it must stay ABOVE the
+  // ASCO entry, and ASCO skips "IASLC/ASCO", so NACLC videos are never labelled
+  // or counted as ASCO annual meeting updates.
+  { key: "naclc", shortName: "NACLC", patterns: [/\bNACLC\b/, /North America Conference on Lung Cancer/i] },
+  { key: "asco", shortName: "ASCO", patterns: [/(?<!IASLC\/)\bASCO\b/, /American Society of Clinical Oncology/i] },
   // Added 2026-10-23 so ACCC National Oncology Conference Stories get an update
   // label, previous-update links and a series playlist.
   { key: "accc", shortName: "ACCC", patterns: [/\bACCC\b/, /Association of (?:Community )?Cancer Care? Centers/i] },

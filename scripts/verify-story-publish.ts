@@ -70,6 +70,16 @@ assert.equal(rowMatchesMeeting("ESMO 2026 Update 33: Final Review Part 3", esmoA
 assert.equal(rowMatchesMeeting("ESMO Asia 2026 Breast Cancer ABSTRACTS Update 1: Enhertu", esmo!), false);
 assert.equal(rowMatchesMeeting("ESMO 2026 Update 33: Final Review Part 3", esmo!), true);
 assert.equal(identifyMeeting("ESMO Congress 2026")?.key, "esmo");
+// 2026-12-01: NACLC (IASLC/ASCO co-hosted) is its own series, never an ASCO update.
+const naclc = identifyMeeting("NACLC 2026", "NACLC 2026 Preview: Verastem's KRAS G12D Pill");
+assert.equal(naclc?.key, "naclc");
+assert.equal(naclc?.displayName, "NACLC 2026");
+assert.equal(identifyMeeting("IASLC/ASCO 2026 North America Conference on Lung Cancer")?.key, "naclc");
+const asco = identifyMeeting("ASCO 2026");
+assert.equal(asco?.key, "asco");
+assert.equal(rowMatchesMeeting("IASLC/ASCO NACLC 2026 Preview: Verastem", asco!), false);
+assert.equal(rowMatchesMeeting("ASCO 2026 Update 4: Something", naclc!), false);
+assert.equal(applyUpdateLabel("Verastem Lung Update", naclc!, 1), "NACLC 2026 Update 1: Verastem Lung Update");
 
 const sabcs = identifyMeeting("SABCS 2026", "SABCS 2026 Preview 3");
 assert.ok(sabcs && sabcs.displayName === "SABCS 2026");
