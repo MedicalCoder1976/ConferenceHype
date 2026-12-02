@@ -1143,7 +1143,7 @@ async function buildBlockCards(): Promise<Card[]> {
           title: seg.title,
           script,
           text: formatCard({
-            eyebrow: `Schedule â€” ${seg.personaName}`,
+            eyebrow: `Schedule \u2014 ${seg.personaName}`,
             title: seg.title,
             body: script
           })
@@ -1165,7 +1165,7 @@ async function buildBlockCards(): Promise<Card[]> {
           personaId: undefined,
           contentType: blockIndex === 2 ? "industry_floor" : "media_roundup",
           title: blockLabel,
-          script: null, // No TTS â€” music bed + gap clip play under silent slide
+          script: null, // No TTS - music bed + gap clip play under silent slide
           text: formatCard({
             eyebrow: cardTypeEyebrow({
               contentType: blockIndex === 2 ? "industry_floor" : "media_roundup",
@@ -1214,7 +1214,7 @@ async function buildBlockCards(): Promise<Card[]> {
             title: chunk.title,
             script,
             text: formatCard({
-              eyebrow: `${blockLabel} â€” ${chunk.personaName}`,
+              eyebrow: `${blockLabel} \u2014 ${chunk.personaName}`,
               title: chunk.title,
               body: script
             })
@@ -1819,7 +1819,7 @@ async function uploadRenderedBroadcast(
   if (usedSegmentIds.length > 0) {
     const { markSegmentsRenderedInDb } = await import("@/lib/db");
     await withRetry(() => markSegmentsRenderedInDb(usedSegmentIds)).catch((error) => {
-      console.warn(`Failed to mark segments as rendered â€” the broadcast still airs normally: ${describeError(error)}`);
+      console.warn(`Failed to mark segments as rendered - the broadcast still airs normally: ${describeError(error)}`);
     });
   }
 
@@ -2122,7 +2122,7 @@ async function main() {
       // used to catch-and-return here, which meant one bad card (or any
       // transient failure) silenced every already-synthesized card too and
       // fell back to a music-only broadcast for the entire hour.
-      console.warn(`Kokoro batch TTS reported an error â€” salvaging any cards it did finish: ${err}`);
+      console.warn(`Kokoro batch TTS reported an error - salvaging any cards it did finish: ${err}`);
     }
 
     // Convert each unique WAV to MP3 exactly once. Runs regardless of

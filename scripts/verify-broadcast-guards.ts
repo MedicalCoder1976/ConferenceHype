@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { sanitizeBroadcastCopy } from "@/lib/broadcast/sanitizeCopy";
 import { formatVoiceSegment, SEGMENT_CLOSE } from "@/lib/broadcast/voiceSegment";
@@ -24,6 +24,7 @@ import {
 } from "@/lib/intakeCards";
 import { isGenericConferenceLandingItem } from "@/lib/intakeSelection";
 import { filterBroadcastReadySegments } from "@/lib/data";
+import { prepareNarrationOnlyCards } from "@/lib/broadcast/narrationOnly";
 import { buildOperatorMusicSegment, OPERATOR_MUSIC_TRACKS } from "@/lib/broadcast/operatorMusic";
 import { buildEvidenceDashboardSvg } from "@/lib/broadcast/evidenceDashboard";
 import { assertSafePaperUrl, parsePaperHtml, parsePubMedXml } from "@/lib/breakingPaper";
@@ -2082,3 +2083,26 @@ assert.match(youtubeDeliveryVerifierSource, /Rendered media \$\{mediaPath\} has 
 
 assert.match(renderHourSource, /prepareNarrationOnlyCards/);
 assert.match(renderHourSource, /buildNarrationAudioArgs/);
+
+// 2026-12-02: the prepared-Story closing slide read "Share your requests Â·
+// Like and subscribe" because a middle dot was saved double-encoded. No
+// on-screen string in the app may carry mis-encoded UTF-8 (comments excepted).
+{
+  const mojibake = /\u00c2[\u0080-\u00bf]|\u00e2\u20ac|\u00c3[\u0080-\u00bf]/;
+  const walk = (dir: string): string[] =>
+    readdirSync(dir).flatMap((name) => {
+      const full = path.join(dir, name);
+      if (name === "node_modules" || name.startsWith(".")) return [];
+      return statSync(full).isDirectory() ? walk(full) : /\.(?:ts|tsx)$/.test(name) ? [full] : [];
+    });
+  const files = [...walk("lib"), ...walk("app"), ...walk("components"), path.join("scripts", "render-hour-broadcast.ts")];
+  const hits = files.flatMap((file) =>
+    readFileSync(file, "utf8")
+      .split("\n")
+      .map((line, index) => ({ file, line: index + 1, text: line }))
+      .filter(({ text }) => mojibake.test(text) && !/^\s*(?:\/\/|\*|\/\*)/.test(text))
+  );
+  assert.deepEqual(hits.map(({ file, line }) => `${file}:${line}`), []);
+  const closing = prepareNarrationOnlyCards([{ title: "Card", script: "Some narration.", text: "Some narration.", isMusic: false, duration: 5 } as any]).at(-1);
+  assert.equal(closing?.title, "Share your requests \u00b7 Like and subscribe");
+}

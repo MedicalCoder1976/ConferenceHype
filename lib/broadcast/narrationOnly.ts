@@ -19,7 +19,9 @@ export function prepareNarrationOnlyCards<T extends NarrationCard>(input: T[]): 
   const closing = {
     ...last, segmentId: undefined, sourceLabel: undefined, sourceUrl: undefined,
     voiceAudioPath: undefined, gapClipPath: undefined, isMusic: false,
-    title: "Share your requests Â· Like and subscribe", text: BROADCAST_ENGAGEMENT,
+    // 2026-12-02: this file once held a mis-encoded middle dot that rendered as
+    // an A with a circumflex before it on the closing slide. The escape keeps it ASCII-safe.
+    title: "Share your requests \u00b7 Like and subscribe", text: BROADCAST_ENGAGEMENT,
     script: BROADCAST_ENGAGEMENT, duration: BROADCAST_ENGAGEMENT.split(/\s+/).length / 1.95,
     riskFlags: [...(last.riskFlags ?? []).filter(flag => ["prepared_story", "meeting_watch_five_news"].includes(flag)), "prepared_closing", "narrative_engagement"]
   } as T;
