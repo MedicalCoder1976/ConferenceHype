@@ -80,6 +80,14 @@ assert.equal(asco?.key, "asco");
 assert.equal(rowMatchesMeeting("IASLC/ASCO NACLC 2026 Preview: Verastem", asco!), false);
 assert.equal(rowMatchesMeeting("ASCO 2026 Update 4: Something", naclc!), false);
 assert.equal(applyUpdateLabel("Verastem Lung Update", naclc!, 1), "NACLC 2026 Update 1: Verastem Lung Update");
+// 2026-12-03: SUO is its own series; "AUA/SUO guidelines" alone is not the meeting.
+const suo = identifyMeeting("SUO 2026", "CG Oncology Bladder Cancer Therapy Cuts Recurrence Risk 68% in Phase 3");
+assert.equal(suo?.key, "suo");
+assert.equal(suo?.displayName, "SUO 2026");
+assert.equal(identifyMeeting("Society of Urologic Oncology 27th Annual Meeting 2026")?.key, "suo");
+assert.notEqual(identifyMeeting("AUA/SUO guidelines update")?.key, "suo");
+assert.equal(applyUpdateLabel("SUO 2026: Bladder Therapy Cuts Recurrence", suo!, 0), "SUO 2026: Bladder Therapy Cuts Recurrence");
+assert.equal(applyUpdateLabel("SUO 2026: Bladder Pill Results", suo!, 1), "SUO 2026 Update 1: Bladder Pill Results");
 
 const sabcs = identifyMeeting("SABCS 2026", "SABCS 2026 Preview 3");
 assert.ok(sabcs && sabcs.displayName === "SABCS 2026");

@@ -47,6 +47,12 @@ export const CONFERENCE_CATALOG: Record<string, ConferenceCatalogEntry> = {
     specialty: "Oncology",
     editions: { "2026": { city: "Scottsdale", startDate: "2026-12-04", endDate: "2026-12-06" } }
   },
+  suo: {
+    fullName: "Society of Urologic Oncology Annual Meeting",
+    field: "medicine",
+    specialty: "Oncology",
+    editions: { "2026": { city: "San Diego", startDate: "2026-12-01", endDate: "2026-12-04" } }
+  },
   ims: { fullName: "International Myeloma Society Annual Meeting", field: "medicine", specialty: "Hematology", editions: { "2026": { city: "Glasgow" } } },
   esc: { fullName: "ESC Congress", field: "medicine", specialty: "Cardiology", editions: { "2026": { city: "Munich" } } },
   ers: { fullName: "ERS Congress", field: "medicine", specialty: "Pulmonology" },

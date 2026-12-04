@@ -124,6 +124,11 @@ export const MEETINGS: MeetingDefinition[] = [
   { key: "sno", shortName: "SNO", patterns: [/\bSNO 20\d{2}\b/, /Society for Neuro-Oncology/i] },
   { key: "ascyto", shortName: "ASCyto", patterns: [/\bASCyto(?: ?20)?\d{2}\b/, /American Society of Cytopathology/i] },
   { key: "lungo", shortName: "LungO", patterns: [/\bLungO\b/] },
+  // Added 2026-12-03 with the first SUO Story (PIVOT-006, SunRISe-1, SURF302),
+  // so Society of Urologic Oncology Stories get an update label, previous-update
+  // links and a site listing. Bare "SUO" only counts with a year after it, so
+  // "AUA/SUO guidelines" in a headline is not the meeting.
+  { key: "suo", shortName: "SUO", patterns: [/\bSUO 20\d{2}\b/, /Society of Urologic Oncology/i] },
   // Added 2026-11-25: trending news Stories (picked from X Trending, no meeting).
   // A headline "TRENDING: <rest>" (upper case) joins this series: it keeps the
   // plain "TRENDING:" title with no number (see applyUpdateLabel), and gets
