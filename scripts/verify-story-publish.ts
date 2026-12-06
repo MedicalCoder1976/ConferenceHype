@@ -89,6 +89,15 @@ assert.notEqual(identifyMeeting("AUA/SUO guidelines update")?.key, "suo");
 assert.equal(applyUpdateLabel("SUO 2026: Bladder Therapy Cuts Recurrence", suo!, 0), "SUO 2026: Bladder Therapy Cuts Recurrence");
 assert.equal(applyUpdateLabel("SUO 2026: Bladder Pill Results", suo!, 1), "SUO 2026 Update 1: Bladder Pill Results");
 
+// 2026-12-06: ESMO IO (London, Immuno-Oncology & Advanced Therapies) is its own series too.
+const esmoIo = identifyMeeting("ESMO Immuno-Oncology 2026", "ESMO IO 2026 Preview: Lytix");
+assert.equal(esmoIo?.key, "esmoio");
+assert.equal(identifyMeeting("ESMO IO 2026")?.key, "esmoio");
+assert.equal(rowMatchesMeeting("ESMO 2026 Update 33: Final Review Part 3", esmoIo!), false);
+assert.equal(rowMatchesMeeting("ESMO IO 2026 Preview: Lytix Melanoma Injection", esmo!), false);
+assert.equal(rowMatchesMeeting("ESMO Immuno-Oncology 2026 Update 1: x", esmo!), false);
+assert.equal(identifyMeeting("ESMO 2026", "Moderna Melanoma Vaccine")?.key, "esmo");
+
 const sabcs = identifyMeeting("SABCS 2026", "SABCS 2026 Preview 3");
 assert.ok(sabcs && sabcs.displayName === "SABCS 2026");
 const abstractsTitle = "SABCS 2026 ABSTRACTS RELEASED Preview 3: SWOG-S1418, HORIZON-Breast07, POSNOC";

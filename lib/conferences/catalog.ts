@@ -33,6 +33,12 @@ export const CONFERENCE_CATALOG: Record<string, ConferenceCatalogEntry> = {
     specialty: "Oncology",
     editions: { "2026": { city: "Singapore", startDate: "2026-12-04", endDate: "2026-12-06" } }
   },
+  esmoio: {
+    fullName: "ESMO Immuno-Oncology & Advanced Therapies Congress",
+    field: "medicine",
+    specialty: "Oncology",
+    editions: { "2026": { city: "London", startDate: "2026-12-14", endDate: "2026-12-16" } }
+  },
   easd: {
     fullName: "EASD Annual Meeting",
     field: "medicine",

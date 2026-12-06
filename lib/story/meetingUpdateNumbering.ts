@@ -24,7 +24,11 @@ export const MEETINGS: MeetingDefinition[] = [
   // is not labelled "ESMO 2026 Update 34" and counted with the October Madrid
   // congress videos.
   { key: "esmoasia", shortName: "ESMO Asia", patterns: [/\bESMO Asia\b/i] },
-  { key: "esmo", shortName: "ESMO", patterns: [/\bESMO\b(?!\s+Asia)/, /European Society for Medical Oncology(?!\s+Asia)/i] },
+  // Added 2026-12-06 with the first ESMO IO Story. Same reason as ESMO Asia:
+  // the London Immuno-Oncology & Advanced Therapies Congress must not be
+  // labelled "ESMO 2026 Update 34" or counted with the Madrid congress.
+  { key: "esmoio", shortName: "ESMO IO", patterns: [/\bESMO (?:IO|Immuno-Oncology)\b/i] },
+  { key: "esmo", shortName: "ESMO", patterns: [/\bESMO\b(?!\s+(?:Asia\b|IO\b|Immuno))/, /European Society for Medical Oncology(?!\s+Asia)/i] },
   { key: "easd", shortName: "EASD", patterns: [/\bEASD\b/, /European Association for the Study of Diabetes/i] },
   { key: "astro", shortName: "ASTRO", patterns: [/\bASTRO\b/, /American Society for Radiation Oncology/i] },
   { key: "wclc", shortName: "WCLC", patterns: [/\bWCLC\b/, /World Conference on Lung Cancer/i] },
