@@ -118,6 +118,14 @@ assert.equal(applyUpdateLabel("AML ABSTRACTS: A, B", ash!, 0), "ASH 2026 AML ABS
 assert.equal(applyUpdateLabel("New AML abstracts: A, B", ash!, 3), "ASH 2026 Update 3: New AML abstracts: A, B");
 assert.equal(applyUpdateLabel("ABSTRACTS RELEASED: A, B", sabcs!, 4), "SABCS 2026 ABSTRACTS RELEASED Preview 5: A, B");
 assert.throws(() => applyUpdateLabel("AML ABSTRACTS: " + "x".repeat(70), ash!, 11), /Shorten the headline/);
+// Late-breaking abstract Stories (2026-12-07).
+const lbaTitle = "ASH 2026 Late Breaking Abstract Update 36: Roche's Lunsumio Combo Beats Standard";
+assert.equal(applyUpdateLabel("Late Breaking Abstract: Roche's Lunsumio Combo Beats Standard", ash!, 36), lbaTitle);
+assert.equal(applyUpdateLabel("LATE-BREAKING ABSTRACTS: Roche's Lunsumio Combo Beats Standard", ash!, 36), lbaTitle);
+assert.equal(applyUpdateLabel("ASH 2026 Late Breaking Abstract Update 9: Roche's Lunsumio Combo Beats Standard", ash!, 36), lbaTitle);
+assert.equal(applyUpdateLabel("Late Breaking Abstract: A", ash!, 0), "ASH 2026 Late Breaking Abstract: A");
+assert.equal(applyUpdateLabel("Roche's Late-Breaker Beats Standard", ash!, 36), "ASH 2026 Update 36: Roche's Late-Breaker Beats Standard");
+assert.throws(() => applyUpdateLabel("Late Breaking Abstract: " + "x".repeat(70), ash!, 36), /Shorten the headline/);
 // 2026-11-25: trending news Stories keep "TRENDING: <rest>" with no number and join one yearly series.
 const trendingHeadline = "TRENDING: A Pill for Severe Eczema? Kymera's KT-621 Cuts Severity 72%";
 const trending = identifyMeeting("Atopic Dermatitis", trendingHeadline, "2026");

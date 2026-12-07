@@ -220,6 +220,24 @@ export function diseaseAbstractsLabel(identity: MeetingIdentity, disease: string
   return previousVideos < 1 ? base : `${base} Update ${previousVideos}`;
 }
 
+// Operator rule (2026-12-07): a Story on a meeting's late-breaking abstracts
+// is titled "<Meeting> <Year> Late Breaking Abstract Update <N>: <rest>",
+// e.g. "ASH 2026 Late Breaking Abstract Update 36: ...". N stays the ordinary
+// update count. Write the headline as "Late Breaking Abstract: <rest>"
+// (hyphen optional, any case); a meeting prefix or Update number in the
+// headline is replaced.
+export function lateBreakingPattern(identity: MeetingIdentity) {
+  return new RegExp(
+    `^(?:${escapeRegExp(identity.shortName)}\\s+${identity.year}\\s+)?Late[- ]Breaking\\s+Abstracts?(?:\\s+Update\\s+\\d+)?\\s*:\\s*`,
+    "i"
+  );
+}
+
+export function lateBreakingLabel(identity: MeetingIdentity, previousVideos: number) {
+  const base = `${identity.displayName} Late Breaking Abstract`;
+  return previousVideos < 1 ? base : `${base} Update ${previousVideos}`;
+}
+
 function fitTitle(label: string, rest: string) {
   const full = `${label}: ${rest}`;
   if (full.length > STORY_TITLE_LIMIT) {
@@ -239,6 +257,10 @@ export function applyUpdateLabel(headline: string, identity: MeetingIdentity, pr
   const abstracts = abstractsReleasedPattern(identity);
   if (abstracts.test(headline)) {
     return fitTitle(abstractsReleasedLabel(identity, previousVideos), headline.replace(abstracts, "").trim());
+  }
+  const lateBreaking = lateBreakingPattern(identity);
+  if (lateBreaking.test(headline)) {
+    return fitTitle(lateBreakingLabel(identity, previousVideos), headline.replace(lateBreaking, "").trim());
   }
   const disease = headline.match(diseaseAbstractsPattern(identity));
   if (disease) {
