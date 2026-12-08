@@ -5,7 +5,7 @@ import path from "node:path";
 import { cleanStoryNarrative } from "@/lib/story/storyFormValidation";
 import { applySpokenPronunciations } from "@/lib/media/tts";
 import { assertCleanNarration } from "@/lib/media/narrationText";
-import { applyUpdateLabel, extractPreviousUpdates, formatPreviousUpdatesBlock, identifyMeeting, rowMatchesMeeting, STORY_TITLE_LIMIT } from "@/lib/story/meetingUpdateNumbering";
+import { applyUpdateLabel, extractPreviousUpdates, formatPreviousUpdatesBlock, identifyMeeting, isMeetingLive, rowMatchesMeeting, STORY_TITLE_LIMIT } from "@/lib/story/meetingUpdateNumbering";
 import { buildMeetingWatchMetadata, withoutSeriesBridgeSentences } from "@/lib/youtube/meetingWatchMetadata";
 import { ensureMeetingPlaylist, meetingPlaylistTitle, syncMeetingPlaylist } from "@/lib/youtube/meetingPlaylist";
 import { defaultRenderPath } from "@/lib/media/localOutputDir";
@@ -134,6 +134,22 @@ assert.equal(applyUpdateLabel("ASH 2026 Plenary Session Update 3: Servier's Tibs
 assert.equal(applyUpdateLabel("Plenary Session: A", ash!, 0), "ASH 2026 Plenary Session: A");
 assert.equal(applyUpdateLabel("Ivosidenib Plenary Win in AML", ash!, 41), "ASH 2026 Update 41: Ivosidenib Plenary Win in AML");
 assert.throws(() => applyUpdateLabel("Plenary: " + "x".repeat(70), ash!, 41), /Shorten the headline/);
+
+// 2026-12-08: videos published while the meeting runs say LIVE after the meeting name.
+assert.equal(applyUpdateLabel("Pfizer Drug Wins", sabcs!, 15, true), "SABCS 2026 LIVE Update 15: Pfizer Drug Wins");
+assert.equal(applyUpdateLabel("SABCS 2026 Update 15: Pfizer Drug Wins", sabcs!, 15, true), "SABCS 2026 LIVE Update 15: Pfizer Drug Wins");
+assert.equal(applyUpdateLabel("Late Breaking Abstract: Roche Wins", ash!, 42, true), "ASH 2026 LIVE Late Breaking Abstract Update 42: Roche Wins");
+assert.equal(applyUpdateLabel("Plenary: Servier Wins", ash!, 41, true), "ASH 2026 LIVE Plenary Session Update 41: Servier Wins");
+assert.equal(applyUpdateLabel("AML ABSTRACTS: Drug Wins", ash!, 42, true), "ASH 2026 LIVE AML ABSTRACTS Update 42: Drug Wins");
+assert.equal(applyUpdateLabel("First Look", sabcs!, 0, true), "SABCS 2026 LIVE: First Look");
+assert.equal(applyUpdateLabel("Pfizer Drug Wins", sabcs!, 15, false), "SABCS 2026 Update 15: Pfizer Drug Wins");
+// SABCS runs Dec 8-11 in San Antonio (Central time).
+assert.equal(isMeetingLive(sabcs!, new Date("2026-12-08T06:00:00Z")), true); // Dec 8, 00:00 CST
+assert.equal(isMeetingLive(sabcs!, new Date("2026-12-08T05:59:00Z")), false); // Dec 7, 23:59 CST
+assert.equal(isMeetingLive(sabcs!, new Date("2026-12-12T05:59:00Z")), true); // Dec 11, 23:59 CST
+assert.equal(isMeetingLive(sabcs!, new Date("2026-12-12T06:00:00Z")), false);
+assert.equal(isMeetingLive(ash!, new Date("2026-12-08T16:00:00Z")), false);
+assert.equal(isMeetingLive(identifyMeeting("ESMO 2026")!, new Date("2026-10-18T12:00:00Z")), false); // no dates entry
 // 2026-11-25: trending news Stories keep "TRENDING: <rest>" with no number and join one yearly series.
 const trendingHeadline = "TRENDING: A Pill for Severe Eczema? Kymera's KT-621 Cuts Severity 72%";
 const trending = identifyMeeting("Atopic Dermatitis", trendingHeadline, "2026");

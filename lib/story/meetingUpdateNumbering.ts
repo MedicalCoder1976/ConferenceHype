@@ -255,6 +255,27 @@ export function plenaryLabel(identity: MeetingIdentity, previousVideos: number) 
   return previousVideos < 1 ? base : `${base} Update ${previousVideos}`;
 }
 
+// Operator rule (2026-12-08): a Story published while its meeting is running
+// carries "LIVE" right after the meeting name, e.g.
+//   "SABCS 2026 LIVE Update 15: ..." or "ASH 2026 LIVE Late Breaking Abstract Update 42: ...".
+// Dates are the in-person meeting days in the meeting's own time zone. Add
+// every covered meeting here (and to docs/process/covered-meetings.json) when
+// its first video ships; a meeting with no entry is never labelled LIVE.
+export const MEETING_DATES: Record<string, { start: string; end: string; timeZone: string }> = {
+  "aes:2026": { start: "2026-12-04", end: "2026-12-08", timeZone: "America/Denver" },
+  "sabcs:2026": { start: "2026-12-08", end: "2026-12-11", timeZone: "America/Chicago" },
+  "ash:2026": { start: "2026-12-12", end: "2026-12-15", timeZone: "America/Chicago" },
+  "esmoio:2026": { start: "2026-12-14", end: "2026-12-16", timeZone: "Europe/London" }
+};
+
+export function isMeetingLive(identity: MeetingIdentity, now: Date = new Date()) {
+  const dates = MEETING_DATES[`${identity.key}:${identity.year}`];
+  if (!dates) return false;
+  // en-CA formats as YYYY-MM-DD, so the local meeting day compares as a string.
+  const localDay = new Intl.DateTimeFormat("en-CA", { timeZone: dates.timeZone, year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
+  return localDay >= dates.start && localDay <= dates.end;
+}
+
 function fitTitle(label: string, rest: string) {
   const full = `${label}: ${rest}`;
   if (full.length > STORY_TITLE_LIMIT) {
@@ -266,11 +287,13 @@ function fitTitle(label: string, rest: string) {
   return full;
 }
 
-export function applyUpdateLabel(headline: string, identity: MeetingIdentity, previousVideos: number) {
-  if (identity.key === TRENDING_KEY) {
+export function applyUpdateLabel(headline: string, meeting: MeetingIdentity, previousVideos: number, live = false) {
+  if (meeting.key === TRENDING_KEY) {
     const rest = headline.replace(/^.*?TRENDING:\s*/, "").trim();
     return fitTitle("TRENDING", rest);
   }
+  // Patterns key off shortName and year, so only the printed name gains LIVE.
+  const identity = live ? { ...meeting, displayName: `${meeting.displayName} LIVE` } : meeting;
   const abstracts = abstractsReleasedPattern(identity);
   if (abstracts.test(headline)) {
     return fitTitle(abstractsReleasedLabel(identity, previousVideos), headline.replace(abstracts, "").trim());
@@ -287,7 +310,7 @@ export function applyUpdateLabel(headline: string, identity: MeetingIdentity, pr
   if (disease) {
     return fitTitle(diseaseAbstractsLabel(identity, disease[1], previousVideos), headline.slice(disease[0].length).trim());
   }
-  if (previousVideos < 1) return headline;
+  if (previousVideos < 1) return live ? fitTitle(identity.displayName, stripLeadingMeetingName(headline, identity)) : headline;
   const label = updateLabel(identity, previousVideos);
   if (new RegExp(`^${escapeRegExp(label)}\\b`, "i").test(headline)) return headline;
   return fitTitle(label, stripLeadingMeetingName(headline, identity));
@@ -379,7 +402,7 @@ export async function resolveStoryTitle(
     .slice(0, 5)
     .map((row) => ({ title: row.title as string, url: row.youtube_url as string, publishedAt: String(row.created_at ?? "") }));
   return {
-    title: applyUpdateLabel(story.title, identity, previousVideos),
+    title: applyUpdateLabel(story.title, identity, previousVideos, isMeetingLive(identity)),
     baseTitle: story.title,
     updateNumber: previousVideos,
     meeting: identity.displayName as string | null,
