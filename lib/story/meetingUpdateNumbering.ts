@@ -238,6 +238,23 @@ export function lateBreakingLabel(identity: MeetingIdentity, previousVideos: num
   return previousVideos < 1 ? base : `${base} Update ${previousVideos}`;
 }
 
+// Operator rule (2026-12-07): a Story on a meeting's plenary presentations is
+// titled "<Meeting> <Year> Plenary Session Update <N>: <rest>". Write the
+// headline as "Plenary: <rest>", "Plenary Session: <rest>" or "Plenary
+// Papers: <rest>" (any case); a meeting prefix or Update number is replaced.
+// Only a headline that starts this way counts, not one that mentions a plenary.
+export function plenaryPattern(identity: MeetingIdentity) {
+  return new RegExp(
+    `^(?:${escapeRegExp(identity.shortName)}\\s+${identity.year}\\s+)?Plenary(?:\\s+(?:Session|Papers?|Presentations?))?(?:\\s+Update\\s+\\d+)?\\s*:\\s*`,
+    "i"
+  );
+}
+
+export function plenaryLabel(identity: MeetingIdentity, previousVideos: number) {
+  const base = `${identity.displayName} Plenary Session`;
+  return previousVideos < 1 ? base : `${base} Update ${previousVideos}`;
+}
+
 function fitTitle(label: string, rest: string) {
   const full = `${label}: ${rest}`;
   if (full.length > STORY_TITLE_LIMIT) {
@@ -261,6 +278,10 @@ export function applyUpdateLabel(headline: string, identity: MeetingIdentity, pr
   const lateBreaking = lateBreakingPattern(identity);
   if (lateBreaking.test(headline)) {
     return fitTitle(lateBreakingLabel(identity, previousVideos), headline.replace(lateBreaking, "").trim());
+  }
+  const plenary = plenaryPattern(identity);
+  if (plenary.test(headline)) {
+    return fitTitle(plenaryLabel(identity, previousVideos), headline.replace(plenary, "").trim());
   }
   const disease = headline.match(diseaseAbstractsPattern(identity));
   if (disease) {

@@ -126,6 +126,14 @@ assert.equal(applyUpdateLabel("ASH 2026 Late Breaking Abstract Update 9: Roche's
 assert.equal(applyUpdateLabel("Late Breaking Abstract: A", ash!, 0), "ASH 2026 Late Breaking Abstract: A");
 assert.equal(applyUpdateLabel("Roche's Late-Breaker Beats Standard", ash!, 36), "ASH 2026 Update 36: Roche's Late-Breaker Beats Standard");
 assert.throws(() => applyUpdateLabel("Late Breaking Abstract: " + "x".repeat(70), ash!, 36), /Shorten the headline/);
+// Plenary session Stories (2026-12-07).
+const plenaryTitle = "ASH 2026 Plenary Session Update 41: Servier's Tibsovo Wins in AML";
+assert.equal(applyUpdateLabel("Plenary: Servier's Tibsovo Wins in AML", ash!, 41), plenaryTitle);
+assert.equal(applyUpdateLabel("PLENARY PAPERS: Servier's Tibsovo Wins in AML", ash!, 41), plenaryTitle);
+assert.equal(applyUpdateLabel("ASH 2026 Plenary Session Update 3: Servier's Tibsovo Wins in AML", ash!, 41), plenaryTitle);
+assert.equal(applyUpdateLabel("Plenary Session: A", ash!, 0), "ASH 2026 Plenary Session: A");
+assert.equal(applyUpdateLabel("Ivosidenib Plenary Win in AML", ash!, 41), "ASH 2026 Update 41: Ivosidenib Plenary Win in AML");
+assert.throws(() => applyUpdateLabel("Plenary: " + "x".repeat(70), ash!, 41), /Shorten the headline/);
 // 2026-11-25: trending news Stories keep "TRENDING: <rest>" with no number and join one yearly series.
 const trendingHeadline = "TRENDING: A Pill for Severe Eczema? Kymera's KT-621 Cuts Severity 72%";
 const trending = identifyMeeting("Atopic Dermatitis", trendingHeadline, "2026");
