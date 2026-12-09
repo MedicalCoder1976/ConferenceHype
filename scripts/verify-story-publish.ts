@@ -70,6 +70,14 @@ assert.equal(rowMatchesMeeting("ESMO 2026 Update 33: Final Review Part 3", esmoA
 assert.equal(rowMatchesMeeting("ESMO Asia 2026 Breast Cancer ABSTRACTS Update 1: Enhertu", esmo!), false);
 assert.equal(rowMatchesMeeting("ESMO 2026 Update 33: Final Review Part 3", esmo!), true);
 assert.equal(identifyMeeting("ESMO Congress 2026")?.key, "esmo");
+// 2026-12-08: BMT Tandem Meetings (ASTCT/CIBMTR) are their own yearly series.
+const tandem = identifyMeeting("Tandem Meetings 2027", "Tandem Meetings 2027 Preview: CAR-T and GVHD");
+assert.equal(tandem?.key, "tandem");
+assert.equal(tandem?.displayName, "Tandem Meetings 2027");
+assert.equal(identifyMeeting("2027 Transplantation & Cellular Therapy Meetings of ASTCT and CIBMTR")?.key, "tandem");
+assert.equal(identifyMeeting("BMT Tandem 2027: ASH-style GVHD data")?.key, "tandem");
+assert.equal(identifyMeeting("ASH 2026 GVHD ABSTRACTS Update 22")?.key, "ash");
+assert.equal(applyUpdateLabel("Incyte GVHD Data", tandem!, 1), "Tandem Meetings 2027 Update 1: Incyte GVHD Data");
 // 2026-12-01: NACLC (IASLC/ASCO co-hosted) is its own series, never an ASCO update.
 const naclc = identifyMeeting("NACLC 2026", "NACLC 2026 Preview: Verastem's KRAS G12D Pill");
 assert.equal(naclc?.key, "naclc");

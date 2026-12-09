@@ -19,6 +19,11 @@ type MeetingDefinition = { key: string; shortName: string; patterns: RegExp[] };
 // against the Story topic. Acronyms are case-sensitive on purpose so a word
 // such as "chest" or "ash" in a headline never matches.
 export const MEETINGS: MeetingDefinition[] = [
+  // Added 2026-12-08: operator rule, cover the BMT Tandem Meetings (the
+  // Transplantation & Cellular Therapy Meetings of ASTCT and CIBMTR) every
+  // year. First in the list so a Tandem headline that also names ASH or
+  // another meeting is still numbered as a Tandem video.
+  { key: "tandem", shortName: "Tandem Meetings", patterns: [/\bTandem Meetings?\b/i, /\bBMT Tandem\b/i, /Transplantation (?:&|and) Cellular Therapy Meetings/i] },
   // Added 2026-11-30 with the first ESMO Asia Story. It must stay ABOVE the
   // ESMO entry, and ESMO skips "ESMO Asia", so the December Singapore meeting
   // is not labelled "ESMO 2026 Update 34" and counted with the October Madrid
