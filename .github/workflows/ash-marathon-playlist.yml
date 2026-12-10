@@ -1,0 +1,84 @@
+name: ASH 2026 marathon playlist
+
+# Lists every public upload on the ConferenceHype YouTube channel, orders it
+# (ASH coverage, then hematology, then everything else; newest first) and
+# commits content/broadcasts/ash-2026-marathon/playlist.json, which
+# ash-marathon-broadcast.yml streams from on Dec 12-15.
+#
+# The committed playlist is the source of truth: edit or reorder it on GitHub
+# and the next broadcast airs the edited version. Re-running this workflow
+# overwrites it only when "overwrite" is checked.
+
+on:
+  workflow_dispatch:
+    inputs:
+      overwrite:
+        description: "Rebuild even if a playlist is already committed"
+        type: boolean
+        default: false
+      air_start_utc:
+        description: "Daily air time in UTC (HH:MM). 14:00 = 9:00 AM US Eastern"
+        default: "14:00"
+  schedule:
+    # Safety net in case nobody dispatches it: Dec 10 and Dec 11, after the
+    # last regular uploads of the day. Skips if a playlist is already committed.
+    - cron: "17 3,15 10,11 12 *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ash-marathon-playlist
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      PLAYLIST_PATH: content/broadcasts/ash-2026-marathon/playlist.json
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: Decide whether to build
+        id: gate
+        run: |
+          if [ "$(date -u +%Y)" != "2026" ]; then echo "build=false" >> "$GITHUB_OUTPUT"; echo "::notice::ASH 2026 is over."; exit 0; fi
+          if [ -s "$PLAYLIST_PATH" ] && [ "${{ inputs.overwrite }}" != "true" ]; then
+            echo "build=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Playlist already committed; dispatch with overwrite to rebuild."
+          else
+            echo "build=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check playlist ordering logic
+        if: steps.gate.outputs.build == 'true'
+        run: npx tsx scripts/ash-marathon/verify-playlist.ts
+
+      - name: Build playlist from the YouTube channel
+        if: steps.gate.outputs.build == 'true'
+        run: npx tsx scripts/ash-marathon/build-playlist.ts | tee -a "$GITHUB_STEP_SUMMARY"
+        env:
+          ASH_AIR_START_UTC: ${{ inputs.air_start_utc || '14:00' }}
+          YOUTUBE_OAUTH_CLIENT_ID: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID }}
+          YOUTUBE_OAUTH_CLIENT_SECRET: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET }}
+          YOUTUBE_OAUTH_REFRESH_TOKEN: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN }}
+
+      - name: Commit playlist
+        if: steps.gate.outputs.build == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$PLAYLIST_PATH"
+          if git diff --cached --quiet; then echo "Playlist unchanged."; exit 0; fi
+          git commit -m "Build ASH 2026 marathon playlist from the YouTube channel"
+          for attempt in 1 2 3 4; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep $((attempt * 5))
+          done
+          exit 1

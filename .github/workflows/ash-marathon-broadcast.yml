@@ -1,0 +1,185 @@
+name: ASH 2026 marathon broadcast
+
+# Streams 3 continuous hours of ConferenceHype videos, back to back, live to
+# the ConferenceHype YouTube channel and X on each day of ASH (Dec 12-15, 2026).
+#
+#   1. Reads today's lineup from content/broadcasts/ash-2026-marathon/playlist.json
+#      (built by ash-marathon-playlist.yml).
+#   2. Creates today's public YouTube live broadcast (auto start/stop). Stops
+#      here if today's broadcast already aired.
+#   3. Downloads the videos from the channel with yt-dlp and normalizes them
+#      to one encoding; pads the block to exactly 3 hours with the fallback loop.
+#   4. Waits for air time, then one ffmpeg streams to YouTube and X at once,
+#      reconnecting at the right offset if a connection drops.
+#
+# Air time: 14:00 UTC (9:00 AM US Eastern), the air_start_utc in the playlist.
+# GitHub delays or drops scheduled runs in this repo (see
+# meeting-watch-broadcast.yml), so six cron entries fire each morning between
+# 11:40 and 13:40 UTC; the concurrency group runs them one at a time and the
+# already-aired guard turns the extras into no-ops. A run that starts after
+# air time goes on air immediately and still plays the full 3 hours.
+#
+# Secrets: YOUTUBE_OAUTH_* (existing), X_RTMP_URL + X_STREAM_KEY (from X Media
+# Studio > Producer > Sources), optional YTDLP_COOKIES and YOUTUBE_STREAM_KEY.
+# See docs/process/ash-2026-marathon.md.
+
+on:
+  workflow_dispatch:
+    inputs:
+      day:
+        description: "Meeting day to air (YYYY-MM-DD, blank = today UTC)"
+        default: ""
+      start_now:
+        description: "Go on air as soon as the videos are ready instead of waiting for air time"
+        type: boolean
+        default: false
+      dry_run:
+        description: "Test only: download + normalize 2 videos and stream 60 s to a local file (nothing goes public)"
+        type: boolean
+        default: false
+      force:
+        description: "Air again even if today's YouTube broadcast already completed"
+        type: boolean
+        default: false
+  schedule:
+    - cron: "40 11 12-15 12 *"
+    - cron: "0,20,40 12 12-15 12 *"
+    - cron: "0,20 13 12-15 12 *"
+
+concurrency:
+  group: ash-marathon-broadcast
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  broadcast:
+    runs-on: ubuntu-24.04
+    # Up to ~2h20m of prep/waiting (earliest cron) + 3h on air.
+    timeout-minutes: 350
+    env:
+      PLAYLIST_PATH: content/broadcasts/ash-2026-marathon/playlist.json
+      WORK_DIR: ${{ github.workspace }}/../ash-marathon-work
+      BLOCK_SECONDS: "10800"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: Resolve meeting day
+        id: day
+        run: |
+          DAY="${{ inputs.day }}"
+          [ -z "$DAY" ] && DAY="$(date -u +%Y-%m-%d)"
+          case "$DAY" in 2026-12-12|2026-12-13|2026-12-14|2026-12-15) ;; *)
+            if [ "${{ inputs.dry_run }}" = "true" ]; then
+              echo "::notice::$DAY is not an ASH day; dry run uses Day 1's lineup."; DAY=2026-12-12
+            else
+              echo "::error::$DAY is not an ASH 2026 meeting day (Dec 12-15)."; exit 1
+            fi ;;
+          esac
+          if [ ! -s "$PLAYLIST_PATH" ]; then
+            echo "::error::$PLAYLIST_PATH is missing. Run the 'ASH 2026 marathon playlist' workflow first."; exit 1
+          fi
+          LABEL="$(jq -r --arg d "$DAY" '.days[] | select(.date == $d) | .label' "$PLAYLIST_PATH")"
+          AIR="$(jq -r --arg d "$DAY" '.days[] | select(.date == $d) | .air_start_utc' "$PLAYLIST_PATH")"
+          COUNT="$(jq -r --arg d "$DAY" '.days[] | select(.date == $d) | .items | length' "$PLAYLIST_PATH")"
+          if [ -z "$LABEL" ] || [ "$COUNT" = "0" ]; then echo "::error::No lineup for $DAY in $PLAYLIST_PATH."; exit 1; fi
+          echo "date=$DAY" >> "$GITHUB_OUTPUT"
+          echo "label=$LABEL" >> "$GITHUB_OUTPUT"
+          echo "air=$AIR" >> "$GITHUB_OUTPUT"
+          echo "$LABEL: $COUNT videos, air time $AIR"
+
+      - name: Create today's YouTube live broadcast
+        id: youtube
+        if: inputs.dry_run != true
+        continue-on-error: true
+        run: npx tsx scripts/ash-marathon/youtube-live.ts
+        env:
+          DAY_DATE: ${{ steps.day.outputs.date }}
+          DAY_LABEL: ${{ steps.day.outputs.label }}
+          AIR_START: ${{ steps.day.outputs.air }}
+          FORCE: ${{ inputs.force && '1' || '' }}
+          YOUTUBE_STREAM_KEY: ${{ secrets.YOUTUBE_STREAM_KEY }}
+          YOUTUBE_OAUTH_CLIENT_ID: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID }}
+          YOUTUBE_OAUTH_CLIENT_SECRET: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET }}
+          YOUTUBE_OAUTH_REFRESH_TOKEN: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN }}
+
+      - name: Resolve stream targets
+        id: targets
+        if: steps.youtube.outputs.already_aired != 'true'
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          YT=""; XT=""
+          if [ -n "${YT_URL}" ] && [ -n "${YT_KEY}" ]; then YT="${YT_URL%/}/${YT_KEY}"; else
+            echo "::warning::YouTube live broadcast setup failed (see the previous step); streaming to X only."; fi
+          if [ -n "${X_RTMP_URL}" ] && [ -n "${X_STREAM_KEY}" ]; then XT="${X_RTMP_URL%/}/${X_STREAM_KEY}"; else
+            echo "::warning::X_RTMP_URL / X_STREAM_KEY secrets are not set; streaming to YouTube only."; fi
+          if [ -z "$YT" ] && [ -z "$XT" ]; then echo "::error::No stream target is available."; exit 1; fi
+          [ -n "$YT" ] && echo "::add-mask::$YT"
+          [ -n "$XT" ] && echo "::add-mask::$XT"
+          { echo "go=true"; echo "youtube_target=$YT"; echo "x_target=$XT"; } >> "$GITHUB_OUTPUT"
+        env:
+          YT_URL: ${{ steps.youtube.outputs.youtube_rtmp_url }}
+          YT_KEY: ${{ steps.youtube.outputs.youtube_stream_key }}
+          X_RTMP_URL: ${{ secrets.X_RTMP_URL }}
+          X_STREAM_KEY: ${{ secrets.X_STREAM_KEY }}
+
+      - name: Install ffmpeg
+        if: steps.targets.outputs.go == 'true'
+        run: bash .github/scripts/install-ffmpeg.sh
+
+      - uses: denoland/setup-deno@v2
+        if: steps.targets.outputs.go == 'true'
+        with:
+          deno-version: v2.x
+
+      - name: Install yt-dlp
+        if: steps.targets.outputs.go == 'true'
+        run: |
+          # The runner's system Python is externally managed (PEP 668): use
+          # pipx, or the standalone release build if pipx is unavailable.
+          if ! pipx install --force "yt-dlp[default]"; then
+            curl --fail --location --retry 3 -o "$RUNNER_TEMP/yt-dlp" https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp_linux
+            sudo install -m 0755 "$RUNNER_TEMP/yt-dlp" /usr/local/bin/yt-dlp
+          fi
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.local/bin:$PATH"
+          yt-dlp --version
+          if [ -n "${YTDLP_COOKIES}" ]; then
+            printf '%s\n' "${YTDLP_COOKIES}" > "$RUNNER_TEMP/yt-cookies.txt"
+            echo "YTDLP_COOKIES_FILE=$RUNNER_TEMP/yt-cookies.txt" >> "$GITHUB_ENV"
+          fi
+        env:
+          YTDLP_COOKIES: ${{ secrets.YTDLP_COOKIES }}
+
+      - name: Download and normalize today's videos
+        if: steps.targets.outputs.go == 'true'
+        run: bash .github/scripts/ash-marathon-prepare.sh "$PLAYLIST_PATH" "${{ steps.day.outputs.date }}" "$WORK_DIR"
+        env:
+          MAX_ITEMS: ${{ inputs.dry_run && '2' || '' }}
+
+      - name: Wait for air time
+        if: steps.targets.outputs.go == 'true' && inputs.dry_run != true && inputs.start_now != true
+        run: |
+          AIR_EPOCH=$(date -u -d "${{ steps.day.outputs.air }}" +%s)
+          WAIT=$(( AIR_EPOCH - $(date -u +%s) ))
+          if [ "$WAIT" -gt 0 ]; then echo "On air at ${{ steps.day.outputs.air }}; waiting ${WAIT}s"; sleep "$WAIT"; else
+            echo "::warning::Ready $(( -WAIT / 60 )) min after air time; going on air now for the full 3 hours."; fi
+
+      - name: Stream (3 hours)
+        if: steps.targets.outputs.go == 'true'
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            export STREAM_DRY_RUN=1 STREAM_DRY_RUN_DIR="$WORK_DIR/dry-run" BLOCK_SECONDS=60
+          fi
+          echo "Watch on YouTube: ${{ steps.youtube.outputs.youtube_watch_url }}" | tee -a "$GITHUB_STEP_SUMMARY"
+          bash .github/scripts/ash-marathon-stream.sh "$WORK_DIR/concat.txt"
+          if [ "${{ inputs.dry_run }}" = "true" ]; then ls -la "$WORK_DIR/dry-run"; ffprobe -hide_banner "$WORK_DIR/dry-run/youtube.flv"; fi
+        env:
+          YOUTUBE_RTMP_TARGET: ${{ steps.targets.outputs.youtube_target }}
+          X_RTMP_TARGET: ${{ steps.targets.outputs.x_target }}

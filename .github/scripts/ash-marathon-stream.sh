@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+# Streams a prepared ASH marathon day (concat list from ash-marathon-prepare.sh)
+# in real time to YouTube and X at once, with one ffmpeg and no re-encode.
+#
+# Usage: ash-marathon-stream.sh CONCAT_LIST
+# Env:   YOUTUBE_RTMP_TARGET, X_RTMP_TARGET   full rtmp(s)://host/app/key URLs;
+#                                             either may be empty (skipped)
+#        BLOCK_SECONDS (default 10800)
+#        STREAM_DRY_RUN=1 writes to local files instead (for testing)
+#
+# If ffmpeg exits early (network drop, ingest restart), it reconnects and
+# resumes the program at the elapsed wall-clock offset, so the block still
+# ends on time. The tee muxer's onfail=ignore keeps one platform streaming
+# if the other refuses or drops the connection.
+set -uo pipefail
+
+LIST="$1"
+BLOCK_SECONDS="${BLOCK_SECONDS:-10800}"
+YT="${YOUTUBE_RTMP_TARGET:-}"
+XT="${X_RTMP_TARGET:-}"
+
+if [ "${STREAM_DRY_RUN:-}" = "1" ]; then
+  OUTDIR="${STREAM_DRY_RUN_DIR:-./stream-dry-run}"; mkdir -p "$OUTDIR"
+  YT="$OUTDIR/youtube.flv"; XT="$OUTDIR/x.flv"
+fi
+
+SLAVES=()
+[ -n "$YT" ] && SLAVES+=("[f=flv:flvflags=no_duration_filesize:onfail=ignore]$YT")
+[ -n "$XT" ] && SLAVES+=("[f=flv:flvflags=no_duration_filesize:onfail=ignore]$XT")
+if [ "${#SLAVES[@]}" -eq 0 ]; then echo "::error::No stream target configured."; exit 1; fi
+TEE="$(IFS='|'; echo "${SLAVES[*]}")"
+echo "Streaming to ${#SLAVES[@]} target(s): $([ -n "$YT" ] && echo YouTube) $([ -n "$XT" ] && echo X)"
+
+START=$(date +%s)
+ATTEMPT=0
+while :; do
+  ELAPSED=$(( $(date +%s) - START ))
+  LEFT=$(( BLOCK_SECONDS - ELAPSED ))
+  if [ "$LEFT" -le 5 ]; then echo "Block complete after ${ELAPSED}s."; break; fi
+  ATTEMPT=$((ATTEMPT + 1))
+  SEEK=()
+  [ "$ELAPSED" -gt 0 ] && SEEK=(-ss "$ELAPSED")
+  echo "ffmpeg run $ATTEMPT: offset ${ELAPSED}s, ${LEFT}s left"
+  ffmpeg -hide_banner -loglevel warning -stats_period 60 -nostdin \
+    -re -f concat -safe 0 "${SEEK[@]}" -i "$LIST" \
+    -t "$LEFT" -map 0:v:0 -map 0:a:0 -c copy -tag:v 7 -tag:a 10 \
+    -f tee -use_fifo 1 "$TEE"
+  CODE=$?
+  ELAPSED=$(( $(date +%s) - START ))
+  if [ "$CODE" -eq 0 ] && [ $(( BLOCK_SECONDS - ELAPSED )) -le 30 ]; then echo "Block complete after ${ELAPSED}s."; break; fi
+  if [ "$ATTEMPT" -ge 30 ]; then echo "::error::ffmpeg failed $ATTEMPT times; giving up at ${ELAPSED}s."; exit 1; fi
+  echo "::warning::ffmpeg exited with $CODE at ${ELAPSED}s; reconnecting in 5s"
+  sleep 5
+done
