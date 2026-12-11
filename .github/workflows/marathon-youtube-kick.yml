@@ -1,0 +1,35 @@
+name: Marathon YouTube kick
+
+# YouTube's auto-start can miss the 3-second hand-over between two marathon
+# events that share one ingest stream (e.g. Friday's midday -> afternoon), so
+# the new event keeps "waiting" while video is arriving. Every 10 minutes
+# during the meeting, this starts any due Marathon event whose bound stream
+# is active (ready -> testing -> live). It never touches anything else.
+
+on:
+  schedule:
+    - cron: "*/10 * 11-16 12 *"
+
+concurrency:
+  group: marathon-youtube-kick
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  kick:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx tsx scripts/ash-marathon/youtube-live.ts kick
+        env:
+          YOUTUBE_OAUTH_CLIENT_ID: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID }}
+          YOUTUBE_OAUTH_CLIENT_SECRET: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET }}
+          YOUTUBE_OAUTH_REFRESH_TOKEN: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN }}

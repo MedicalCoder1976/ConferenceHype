@@ -16,6 +16,7 @@
 //      DAY_DATE, PLAYLIST_PATH, GITHUB_OUTPUT
 //      YOUTUBE_STREAM_KEY (optional) reuse an existing Studio stream key
 //      `end` mode: YOUTUBE_BROADCAST_ID
+//      `kick` mode: starts due Marathon events whose stream is active but which are still waiting
 //      `stream-status` mode: prints the STREAM_TITLE stream's streamStatus
 import { appendFile, readFile } from "node:fs/promises";
 import { BROADCAST_NAME } from "./blocks";
@@ -68,6 +69,41 @@ async function main() {
       token, "/liveStreams?part=id,snippet,status&mine=true&maxResults=50");
     const stream = streams.items?.find((item) => item.snippet?.title === STREAM_TITLE);
     console.log(stream?.status?.streamStatus ?? "missing");
+    return;
+  }
+  if (process.argv[2] === "kick") {
+    // Starts any due event that is still waiting although its bound stream is
+    // already receiving video. Auto-start can miss a 3-second hand-over
+    // between two events on the same ingest stream.
+    const now = Date.now();
+    const broadcasts = await youtube<{ items?: (LiveBroadcast & { snippet?: { title?: string; scheduledStartTime?: string } })[] }>(
+      token, "/liveBroadcasts?part=id,snippet,status,contentDetails&broadcastStatus=upcoming&maxResults=50");
+    const streams = await youtube<{ items?: { id: string; status?: { streamStatus?: string } }[] }>(token, "/liveStreams?part=id,status&mine=true&maxResults=50");
+    const active = new Set((streams.items ?? []).filter((item) => item.status?.streamStatus === "active").map((item) => item.id));
+    for (const item of broadcasts.items ?? []) {
+      const title = item.snippet?.title ?? "";
+      const due = Date.parse(item.snippet?.scheduledStartTime ?? "") <= now;
+      if (!/Marathon Broadcast/.test(title) || !due || !item.contentDetails?.boundStreamId || !active.has(item.contentDetails.boundStreamId)) continue;
+      let status = item.status?.lifeCycleStatus ?? "";
+      console.log(`${item.id} ${title}: ${status}, stream active`);
+      for (const next of ["testing", "live"]) {
+        if (status === "live" || status === next) continue;
+        if (next === "testing" && status !== "ready") continue;
+        try {
+          await youtube(token, `/liveBroadcasts/transition?part=id,status&broadcastStatus=${next}&id=${encodeURIComponent(item.id)}`, { method: "POST" });
+          console.log(`  -> ${next}`);
+        } catch (error) {
+          console.log(`  ${next} failed: ${(error as Error).message.slice(0, 300)}`);
+        }
+        for (let i = 0; i < 12; i += 1) {
+          await new Promise((resolve) => setTimeout(resolve, 5000));
+          const check = await youtube<{ items?: LiveBroadcast[] }>(token, `/liveBroadcasts?part=status&id=${encodeURIComponent(item.id)}`);
+          status = check.items?.[0]?.status?.lifeCycleStatus ?? status;
+          if (status === next || status === "live") break;
+        }
+        console.log(`  now ${status}`);
+      }
+    }
     return;
   }
   if (process.argv[2] === "end") {
