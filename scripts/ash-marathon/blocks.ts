@@ -26,11 +26,13 @@ import { hasProgram } from "./programs";
 export const BROADCAST_NAME = "Hematology Marathon Broadcast";
 const CT_OFFSET = "-06:00";
 
-export type BlockId = "morning" | "program-1" | "afternoon" | "program-2" | "evening-1" | "evening-2";
-export type Block = { id: BlockId; startEt: string; hours: number; event: "morning" | "afternoon" | "evening"; eventLabel: string; endsEvent: boolean; program?: boolean; followedBy?: BlockId };
+export type BlockId = "morning" | "midday" | "program-1" | "afternoon" | "program-2" | "evening-1" | "evening-2";
+export type Block = { id: BlockId; startEt: string; hours: number; event: "morning" | "afternoon" | "evening"; eventLabel: string; endsEvent: boolean; program?: boolean; followedBy?: BlockId; onlyDates?: string[] };
 
 export const BLOCKS: Block[] = [
   { id: "morning", startEt: "06:00", hours: 3, event: "morning", eventLabel: "Morning", endsEvent: true, followedBy: "program-1" },
+  // Friday's free program-1 slot, filled with videos from 10 AM to the 12 PM block.
+  { id: "midday", startEt: "10:00", hours: 2, event: "morning", eventLabel: "Midday", endsEvent: true, onlyDates: ["2026-12-11"] },
   { id: "program-1", startEt: "09:00", hours: 3, event: "morning", eventLabel: "Morning", endsEvent: true, program: true },
   { id: "afternoon", startEt: "12:00", hours: 3, event: "afternoon", eventLabel: "Afternoon", endsEvent: true, followedBy: "program-2" },
   { id: "program-2", startEt: "15:00", hours: 3, event: "afternoon", eventLabel: "Afternoon", endsEvent: true, program: true },
@@ -68,6 +70,7 @@ export function resolveBlock(blockId: string, now: Date, etDate?: string) {
   const dates = etDate ? [etDate] : MEETING_DAYS;
   for (const date of dates) {
     if (!MEETING_DAYS.includes(date)) throw new Error(`${date} is not a meeting day (${MEETING_DAYS.join(", ")}).`);
+    if (block.onlyDates && !block.onlyDates.includes(date)) continue;
     const { start, end } = blockTimes(block, date);
     if (block.program && !hasProgram(date, block.id) && !etDate) continue;
     const due = now.getTime() >= start.getTime() - PREP_WINDOW_MS && now.getTime() <= end.getTime() - MIN_AIR_MS

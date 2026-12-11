@@ -69,7 +69,7 @@ assert.ok(bigDays.every((d) => !d.includes_reruns && d.program_seconds > BLOCK_S
 
 // Air blocks, New Orleans time (US Central, UTC-6 in December).
 const iso = (d: Date | null) => d?.toISOString().replace(".000", "");
-const times = Object.fromEntries(BLOCKS.map((b) => { const t = blockTimes(b, "2026-12-12"); return [b.id, [iso(t.start), iso(t.end)]]; }));
+const times = Object.fromEntries(BLOCKS.filter((b) => !b.onlyDates).map((b) => { const t = blockTimes(b, "2026-12-12"); return [b.id, [iso(t.start), iso(t.end)]]; }));
 assert.deepEqual(times, {
   morning: ["2026-12-12T12:00:00Z", "2026-12-12T15:00:00Z"],
   "program-1": ["2026-12-12T15:00:00Z", "2026-12-12T18:00:00Z"],

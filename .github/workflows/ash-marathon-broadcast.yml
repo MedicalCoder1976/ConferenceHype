@@ -38,7 +38,7 @@ on:
       block:
         description: "Block to air (it must be due: from 2.5 h before its start until 10 min before its end)"
         type: choice
-        options: [morning, program-1, afternoon, program-2, evening-1, evening-2]
+        options: [morning, midday, program-1, afternoon, program-2, evening-1, evening-2]
         default: morning
       date:
         description: "Meeting day in New Orleans time (YYYY-MM-DD); blank = the next due one"
@@ -56,6 +56,7 @@ on:
     - cron: "*/20 19,20 11-15 12 *"  # program-2  (starts 21:00 UTC)
     - cron: "*/20 22,23 11-15 12 *"  # evening-1  (starts 00:00 UTC the next UTC day)
     - cron: "*/20 1,2 12-16 12 *"    # evening-2  (starts 03:00 UTC the next UTC day)
+    - cron: "5,20,35,50 15,16 11 12 *"  # midday, Fri Dec 11 only (16:00-18:00 UTC)
 
 concurrency:
   group: hematology-marathon-${{ github.event.schedule || inputs.block }}
@@ -92,6 +93,7 @@ jobs:
             "*/20 19,20 11-15 12 *") BLOCK=program-2 ;;
             "*/20 22,23 11-15 12 *") BLOCK=evening-1 ;;
             "*/20 1,2 12-16 12 *") BLOCK=evening-2 ;;
+            "5,20,35,50 15,16 11 12 *") BLOCK=midday ;;
             "") BLOCK="${{ inputs.block }}" ;;
             *) echo "::error::Unknown schedule '${{ github.event.schedule }}'"; exit 1 ;;
           esac
