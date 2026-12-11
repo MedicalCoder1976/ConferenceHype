@@ -16,6 +16,7 @@
 //      DAY_DATE, PLAYLIST_PATH, GITHUB_OUTPUT
 //      YOUTUBE_STREAM_KEY (optional) reuse an existing Studio stream key
 //      `end` mode: YOUTUBE_BROADCAST_ID
+//      `stream-status` mode: prints the STREAM_TITLE stream's streamStatus
 import { appendFile, readFile } from "node:fs/promises";
 import { BROADCAST_NAME } from "./blocks";
 
@@ -61,6 +62,14 @@ async function endBroadcast(token: string, id: string) {
 
 async function main() {
   const token = await accessToken();
+  if (process.argv[2] === "stream-status") {
+    // Prints the ingest stream's status (active, inactive, ready, ...) for a watchdog.
+    const streams = await youtube<{ items?: (LiveStream & { status?: { streamStatus?: string; healthStatus?: { status?: string } } })[] }>(
+      token, "/liveStreams?part=id,snippet,status&mine=true&maxResults=50");
+    const stream = streams.items?.find((item) => item.snippet?.title === STREAM_TITLE);
+    console.log(stream?.status?.streamStatus ?? "missing");
+    return;
+  }
   if (process.argv[2] === "end") {
     const id = process.env.YOUTUBE_BROADCAST_ID;
     if (!id) throw new Error("YOUTUBE_BROADCAST_ID is required to end a broadcast.");

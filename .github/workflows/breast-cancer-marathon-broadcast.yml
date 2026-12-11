@@ -30,6 +30,9 @@ on:
     - cron: "*/15 18,19 11 12 *"     # part b (late, so the narrated program has rendered)
     # Part a to X only: the X source was added after part a's run had started.
     - cron: "5,20,35,50 14,15,16 11 12 *"
+    # Part a YouTube watchdog: part a's run predates the per-platform
+    # reconnect, so if its YouTube output drops this run takes YouTube over.
+    - cron: "10,25,40,55 17 11 12 *"
 
 concurrency:
   group: breast-cancer-marathon-${{ github.event.schedule }}
@@ -68,6 +71,7 @@ jobs:
             "*/15 13,14 11 12 *") PART=a; FROM="10:00"; TO="14:00" ;;
             "*/15 18,19 11 12 *") PART=b; FROM="14:00"; TO="18:00" ;;
             "5,20,35,50 14,15,16 11 12 *") PART=a; FROM="10:00"; TO="14:00"; X_ONLY=true ;;
+            "10,25,40,55 17 11 12 *") PART=a; FROM="10:00"; TO="14:00"; YT_GUARD=true ;;
             *) echo "::error::Unknown schedule '${{ github.event.schedule }}'"; exit 1 ;;
           esac
           START=$(TZ="$MARATHON_TZ" date -d "$MARATHON_DATE $FROM" +%s)
@@ -76,7 +80,7 @@ jobs:
           GO=false
           if [ "$NOW" -ge $((START - 9000)) ] && [ "$NOW" -lt $((END - 600)) ]; then GO=true; fi
           {
-            echo "part=$PART"; echo "day=$MARATHON_DATE-$PART"; echo "go=$GO"; echo "x_only=${X_ONLY:-false}"
+            echo "part=$PART"; echo "day=$MARATHON_DATE-$PART"; echo "go=$GO"; echo "x_only=${X_ONLY:-false}"; echo "yt_guard=${YT_GUARD:-false}"
             echo "start_epoch=$START"; echo "end_epoch=$END"
             echo "start=$(date -u -d @"$START" +%Y-%m-%dT%H:%M:%SZ)"; echo "end=$(date -u -d @"$END" +%Y-%m-%dT%H:%M:%SZ)"
           } | tee -a "$GITHUB_OUTPUT"
@@ -105,6 +109,7 @@ jobs:
           YT=""; XT=""
           if [ -n "${YT_URL}" ] && [ -n "${YT_KEY}" ]; then YT="${YT_URL%/}/${YT_KEY}"; elif [ "${X_ONLY}" != "true" ]; then
             echo "::warning::YouTube live event setup failed (see the previous step)."; fi
+          if [ "${YT_GUARD}" = "true" ]; then X_URL=""; X_KEY=""; fi
           if [ -n "${X_URL}" ] && [ -n "${X_KEY}" ]; then XT="${X_URL%/}/${X_KEY}"; else
             echo "::notice::No second X source (X_BREAST_RTMP_URL / X_BREAST_STREAM_KEY); not streaming to X."; fi
           if [ -z "$YT" ] && [ -z "$XT" ]; then echo "::error::No stream target is available."; exit 1; fi
@@ -117,6 +122,7 @@ jobs:
           X_URL: ${{ secrets.X_BREAST_RTMP_URL }}
           X_KEY: ${{ secrets.X_BREAST_STREAM_KEY }}
           X_ONLY: ${{ steps.part.outputs.x_only }}
+          YT_GUARD: ${{ steps.part.outputs.yt_guard }}
 
       - name: Install ffmpeg
         if: steps.targets.outputs.go == 'true'
@@ -192,9 +198,30 @@ jobs:
           if [ "$WAIT" -gt 0 ]; then echo "On air at ${{ steps.part.outputs.start }}; waiting ${WAIT}s"; sleep "$WAIT"; else
             echo "::warning::Ready $(( -WAIT / 60 )) min after the part start; going on air now until ${{ steps.part.outputs.end }}."; fi
 
+      - name: Watch part a's YouTube output
+        id: guard
+        if: steps.targets.outputs.go == 'true' && steps.part.outputs.yt_guard == 'true'
+        run: |
+          # Take over only after ~1 min of a stream that is not active, so we
+          # never push to the ingest while part a's run is still feeding it.
+          DOWN=0
+          while [ $(( END - $(date -u +%s) )) -gt 120 ]; do
+            S=$(npx tsx scripts/ash-marathon/youtube-live.ts stream-status 2>/dev/null || echo error)
+            if [ "$S" = "active" ] || [ "$S" = "error" ]; then DOWN=0; else DOWN=$((DOWN + 1)); echo "$(date -u +%T) stream status: $S ($DOWN)"; fi
+            if [ "$DOWN" -ge 3 ]; then echo "takeover=true" >> "$GITHUB_OUTPUT"; echo "::warning::YouTube input down since about $(date -u -d '-60 sec' +%T); taking over."; exit 0; fi
+            sleep 20
+          done
+          echo "Part a ended with YouTube up; nothing to do."
+        env:
+          END: ${{ steps.part.outputs.end_epoch }}
+          STREAM_TITLE: ConferenceHype Breast Cancer Marathon Broadcast
+          YOUTUBE_OAUTH_CLIENT_ID: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID }}
+          YOUTUBE_OAUTH_CLIENT_SECRET: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET }}
+          YOUTUBE_OAUTH_REFRESH_TOKEN: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN }}
+
       - name: Stream until the part ends
         id: stream
-        if: steps.targets.outputs.go == 'true'
+        if: steps.targets.outputs.go == 'true' && (steps.part.outputs.yt_guard != 'true' || steps.guard.outputs.takeover == 'true')
         run: |
           echo "Watch on YouTube: ${{ steps.youtube.outputs.youtube_watch_url }}" | tee -a "$GITHUB_STEP_SUMMARY"
           # The narrated segments and the videos are encoded differently, so
@@ -215,7 +242,7 @@ jobs:
           X_RTMP_TARGET: ${{ steps.targets.outputs.x_target }}
 
       - name: End the YouTube live event
-        if: steps.stream.outcome == 'success' && steps.part.outputs.part == 'b' && steps.part.outputs.x_only != 'true' && steps.youtube.outputs.youtube_broadcast_id != ''
+        if: steps.stream.outcome == 'success' && steps.part.outputs.part == 'b' && steps.part.outputs.x_only != 'true' && steps.part.outputs.yt_guard != 'true' && steps.youtube.outputs.youtube_broadcast_id != ''
         continue-on-error: true
         run: |
           sleep 20
