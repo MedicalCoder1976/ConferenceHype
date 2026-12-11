@@ -325,6 +325,10 @@ export function applySpokenPronunciations(script: string, sourceContext: string 
     // Kokoro stressed "TEK" (tˈɛklɪstˌæmæb). "tek-lissta-mab" gives tˈɛklˈɪstəmˈæb.
     .replace(/\b(?:([Dd])aratumumab|DARATUMUMAB)\b/g, (_m, d?: string) => `${d ?? "d"}arra-toomumab`)
     .replace(/\b(?:([Tt])eclistamab|TECLISTAMAB)\b/g, (_m, t?: string) => `${t ?? "t"}ek-lissta-mab`)
+    // 2026-12-11 (operator): pemetrexed is "pem-uh-TREX-ed"; Kokoro said
+    // "PEM-ee-turkst" (pˈɛmiTəɹkst) and spelled out ALL-CAPS PEMETREXED.
+    // "pemma-trexid" gives pˈɛmətɹˈɛksɪd in both voices.
+    .replace(/\b(?:([Pp])emetrexed|PEMETREXED)\b/g, (_m, p?: string) => `${p ?? "p"}emma-trexid`)
     // 2026-11-16 (operator): Lopez is a surname and must be read as the name,
     // "LOH-pez". Title-case Lopez/López already reads that way in both the
     // American and British voices (lˈOpɛz / lˈQpɛz), but ALL-CAPS LOPEZ, as in

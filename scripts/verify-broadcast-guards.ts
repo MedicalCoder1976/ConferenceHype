@@ -223,6 +223,7 @@ assert.equal(applySpokenPronunciations("Two trispecifics and a bispecific antibo
 assert.equal(applySpokenPronunciations("Myelofibrosis and primary myelofibrosis, or MYELOFIBROSIS."), "Myalo fibrosis and primary myalo fibrosis, or myalo fibrosis.");
 assert.equal(applySpokenPronunciations("Light-chain, or AL, amyloidosis; AL amyloidosis; ALL; Al-Samkari."), "Light-chain, or A-L, amyloidosis; A-L amyloidosis; ALL; Al-Samkari.");
 assert.equal(applySpokenPronunciations("Daratumumab, teclistamab and TECLISTAMAB."), "Darra-toomumab, tek-lissta-mab and tek-lissta-mab.");
+assert.equal(applySpokenPronunciations("Pemetrexed, pemetrexed and PEMETREXED."), "Pemma-trexid, pemma-trexid and pemma-trexid.");
 assert.equal(applySpokenPronunciations("OB756 and the DCISionRT test."), "O-B 756 and the decision R-T test.");
 assert.equal(applySpokenPronunciations("UF-Kure19 from Kure Cells."), "UF-Cure19 from Cure Cells.");
 // Lopez is a surname: every casing and accent is normalized to "Lopez", which
