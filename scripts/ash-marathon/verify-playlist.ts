@@ -1,6 +1,7 @@
 // Fixture checks for the ASH marathon ordering and day allocation.
 // Run: npx tsx scripts/ash-marathon/verify-playlist.ts
 import assert from "node:assert/strict";
+import { blockTimes, BLOCKS, resolveBlock } from "./blocks";
 import { allocateDays, BLOCK_SECONDS, groupFor, orderCatalog, parseIsoDuration, type ChannelVideo } from "./schedule";
 
 const v = (id: string, title: string, minutes: number, publishedAt: string, extra: Partial<ChannelVideo> = {}): ChannelVideo => ({
@@ -45,7 +46,6 @@ assert.deepEqual(
 
 const days = allocateDays(catalog);
 assert.equal(days.length, 4);
-assert.equal(days[0].air_start_utc, "2026-12-12T14:00:00Z");
 // Day 1: ash-new 60 + ash-old 60 + heme 30 = 150, gen-new 60 does not fit, gen-old 45 doesn't fit (195) -> 150
 assert.deepEqual(days[0].items.map((i) => i.video_id.replace(/x+$/, "")), ["ash-new", "ash-old", "heme"]);
 assert.equal(days[0].program_seconds, 150 * 60);
@@ -65,4 +65,25 @@ const aired = bigDays.flatMap((d) => d.items.map((i) => i.video_id));
 assert.equal(new Set(aired).size, aired.length, "no video airs twice across the meeting");
 assert.ok(bigDays.every((d) => !d.includes_reruns && d.program_seconds > BLOCK_SECONDS - 60 * 60));
 
-console.log("ASH marathon playlist checks passed.");
+// Air blocks, US Eastern (UTC-5 in December).
+const iso = (d: Date | null) => d?.toISOString().replace(".000", "");
+const times = Object.fromEntries(BLOCKS.map((b) => { const t = blockTimes(b, "2026-12-12"); return [b.id, [iso(t.start), iso(t.end)]]; }));
+assert.deepEqual(times, {
+  morning: ["2026-12-12T11:00:00Z", "2026-12-12T14:00:00Z"],
+  afternoon: ["2026-12-12T17:00:00Z", "2026-12-12T20:00:00Z"],
+  "evening-1": ["2026-12-12T23:00:00Z", "2026-12-13T02:00:00Z"],
+  "evening-2": ["2026-12-13T02:00:00Z", "2026-12-13T05:00:00Z"]
+});
+// Each cron firing in the workflow resolves to the right meeting day.
+assert.equal(resolveBlock("morning", new Date("2026-12-12T09:00:00Z")).date, "2026-12-12");
+assert.equal(resolveBlock("evening-2", new Date("2026-12-13T00:00:00Z")).date, "2026-12-12", "00:00 UTC Dec 13 is 9 PM ET Dec 12's prep");
+assert.equal(resolveBlock("evening-2", new Date("2026-12-16T01:40:00Z")).date, "2026-12-15");
+assert.equal(resolveBlock("evening-2", new Date("2026-12-16T01:40:00Z")).title, "Hematology Marathon Broadcast Day 4, Evening | ConferenceHype");
+assert.equal(resolveBlock("evening-1", new Date("2026-12-14T21:00:00Z")).title, resolveBlock("evening-2", new Date("2026-12-15T00:00:00Z")).title, "both evening runs share one event");
+// A queued duplicate that starts after its block ended does nothing.
+assert.equal(resolveBlock("morning", new Date("2026-12-12T14:01:00Z")).go, false);
+assert.equal(resolveBlock("morning", new Date("2026-12-12T13:55:00Z")).go, false, "under 10 min of air left");
+assert.equal(resolveBlock("afternoon", new Date("2026-12-12T13:00:00Z")).go, false, "too early to prepare");
+assert.equal(resolveBlock("morning", new Date("2026-12-16T09:00:00Z")).go, false, "after the meeting");
+
+console.log("Hematology marathon playlist and schedule checks passed.");

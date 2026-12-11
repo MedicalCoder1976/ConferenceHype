@@ -17,17 +17,34 @@ ConferenceHype YouTube channel and X, every day of the ASH meeting.
 
 ## Schedule
 
-- Air time: **14:00-17:00 UTC (9 AM-12 PM US Eastern)** on Dec 12, 13, 14, 15.
-- Cron fires six times each morning (11:40-13:40 UTC) because GitHub delays
-  or drops scheduled runs in this repo. The first run that gets through
-  prepares the videos, waits for 14:00, and streams. The rest find today's
-  YouTube broadcast already live or complete and stop.
-- If every run is late, the first one goes on air as soon as it is ready and
-  still plays the full 3 hours.
+Every meeting day, Dec 12-15 (US Eastern; UTC-5 in December):
 
-To change the air time: dispatch the playlist workflow with `overwrite` and a
-new `air_start_utc`, then move the cron entries in the broadcast workflow to
-about 2h20m-20m before it.
+| Eastern | UTC | What | YouTube event |
+|---|---|---|---|
+| 6:00-9:00 AM | 11:00-14:00 | morning block | "Hematology Marathon Broadcast Day N, Morning \| ConferenceHype" |
+| 9:00 AM-12:00 PM | 14:00-17:00 | **free** (separate 3-hour program) | - |
+| 12:00-3:00 PM | 17:00-20:00 | afternoon block | "... Day N, Afternoon \| ConferenceHype" |
+| 3:00-6:00 PM | 20:00-23:00 | **free** (separate 3-hour program) | - |
+| 6:00-9:00 PM | 23:00-02:00 (+1) | evening-1 | "... Day N, Evening \| ConferenceHype" (one 6-hour event) |
+| 9:00 PM-12:00 AM | 02:00-05:00 (+1) | evening-2 | same evening event |
+
+- Each block plays the day's lineup from the top (about 3 hours, padded to
+  exactly 3 hours), so the evening event plays it twice. Every run stops at
+  its block's end, so the free slots stay free even if a run starts late.
+- The evening is two runs because GitHub stops a job at 6 hours. Its YouTube
+  event has auto-stop off so the hand-over at 9 PM does not end it; evening-2
+  ends it at midnight.
+- Cron (UTC), each every 20 minutes from 2 h to 20 min before its block:
+  morning `*/20 9,10 12-15 12 *`, afternoon `*/20 15,16 12-15 12 *`,
+  evening-1 `*/20 21,22 12-15 12 *`, evening-2 `*/20 0,1 13-16 12 *`.
+  GitHub delays or drops scheduled runs in this repo, so there are six
+  firings per block. Firings of one block run one at a time, and a run that
+  starts after its block has ended does nothing.
+- A run that is late goes on air as soon as its videos are ready.
+- Each run downloads the day's videos again (four times a day).
+- To change the times, edit `BLOCKS` in `scripts/ash-marathon/blocks.ts` and
+  the matching cron strings in `ash-marathon-broadcast.yml` (the workflow's
+  *Resolve block* step maps each cron string to its block).
 
 ## Playlist order
 
@@ -60,11 +77,11 @@ committed file each morning.
    add repository secrets `X_RTMP_URL` (e.g. `rtmps://….pscp.tv:443/x`) and
    `X_STREAM_KEY`. Depending on the account, X may need a broadcast created
    for that source in Producer, or a "Go live" click once the preview appears
-   at 14:00 UTC. Without these secrets the stream goes to YouTube only.
+   when a block starts. Without these secrets the stream goes to YouTube only.
 4. **Build the playlist**: Actions → *Hematology marathon broadcast playlist* → Run
    workflow. It commits `playlist.json`; review the lineup in the run summary.
 5. **Dry run**: Actions → *Hematology marathon broadcast* → Run workflow with
-   `dry_run` checked. It downloads and normalizes the first two videos of Day 1
+   `dry_run` checked (any block). It downloads and normalizes the first two videos of Day 1
    and streams 60 seconds to a local file. Nothing goes public.
 6. If the dry run's download fails with *"Sign in to confirm you're not a
    bot"*, YouTube is blocking the GitHub runner. Export cookies for a YouTube
@@ -73,10 +90,10 @@ committed file each morning.
 
 ## On the day
 
-- Watch link: printed in the run summary and the *Create today's YouTube live
-  broadcast* step.
-- Missed or broken day: dispatch the broadcast workflow with `start_now`
-  (and `force` if a partial broadcast already completed).
-- The stream reconnects on its own after a dropped connection and resumes at
-  the right point in the program; if X drops, YouTube keeps streaming, and
-  the reverse.
+- Watch links: in each run's summary and its *Set up the block's YouTube
+  live event* step.
+- A block that failed: dispatch the broadcast workflow with that `block`
+  (and `date` in Eastern time) while it is due; it goes on air at once, in
+  the same YouTube event, and stops at the block's end.
+- The stream reconnects on its own after a dropped connection; if X drops,
+  YouTube keeps streaming, and the reverse.

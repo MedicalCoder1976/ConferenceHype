@@ -1,25 +1,25 @@
-// Creates today's YouTube live broadcast for the ASH marathon and binds it to
-// a reusable RTMP stream, then hands the ingest URL + key to the workflow.
+// Sets up the YouTube live event for one Hematology Marathon Broadcast block
+// and hands the RTMP ingest URL + key to the workflow. See blocks.ts for the
+// schedule: morning and afternoon each get their own event; the 6-hour
+// evening event is shared by the evening-1 and evening-2 runs.
 //
-// The broadcast is public with enableAutoStart/enableAutoStop, so it goes live
-// as soon as ffmpeg's data arrives and ends when the stream stops: no manual
-// "Go live" click in YouTube Studio. Re-running for the same day reuses the
-// broadcast instead of creating a duplicate.
+// The event is public and auto-starts when ffmpeg's data arrives. Morning and
+// afternoon also auto-stop when the stream stops. The evening event does not
+// (so the hand-over between its two runs does not end it); the evening-2 run
+// ends it explicitly with `youtube-live.ts end`.
+//
+// A run reuses an unfinished event with the same title instead of creating a
+// duplicate, so a retried block resumes the same live event.
 //
 // Env: YOUTUBE_OAUTH_* (scope https://www.googleapis.com/auth/youtube)
+//      EVENT_TITLE, EVENT_START (ISO), AUTO_STOP ("true"/"false"),
 //      DAY_DATE, PLAYLIST_PATH, GITHUB_OUTPUT
-//      AIR_START (ISO), FORCE=1 to air again after today's broadcast completed
 //      YOUTUBE_STREAM_KEY (optional) reuse an existing Studio stream key
-//
-// Also the duplicate-run guard: several cron entries fire each morning (GitHub
-// drops or delays scheduled runs in this repo), and the workflow's concurrency
-// group runs them one at a time. If today's broadcast is already live or
-// complete, this prints already_aired=true and the workflow stops there.
+//      `end` mode: YOUTUBE_BROADCAST_ID
 import { appendFile, readFile } from "node:fs/promises";
-import { MEETING_DAYS } from "./schedule";
+import { BROADCAST_NAME } from "./blocks";
 
 const API = "https://www.googleapis.com/youtube/v3";
-export const BROADCAST_NAME = "Hematology Marathon Broadcast";
 const STREAM_TITLE = `ConferenceHype ${BROADCAST_NAME}`;
 
 type LiveStream = { id: string; snippet?: { title?: string }; cdn?: { ingestionInfo?: { ingestionAddress?: string; streamName?: string } } };
@@ -51,27 +51,27 @@ async function output(name: string, value: string, secret = false) {
   if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, `${name}=${value}\n`);
 }
 
+async function endBroadcast(token: string, id: string) {
+  await youtube(token, `/liveBroadcasts/transition?part=id,status&broadcastStatus=complete&id=${encodeURIComponent(id)}`, { method: "POST" });
+  console.log(`Ended live broadcast ${id}.`);
+}
+
 async function main() {
-  const date = process.env.DAY_DATE ?? new Date().toISOString().slice(0, 10);
-  // The public name comes from here, not from the playlist's day labels, so a
-  // playlist built before the rename still airs under the current name.
-  const dayNumber = MEETING_DAYS.indexOf(date) + 1;
-  const label = dayNumber > 0 ? `${BROADCAST_NAME} Day ${dayNumber}` : BROADCAST_NAME;
+  const token = await accessToken();
+  if (process.argv[2] === "end") {
+    const id = process.env.YOUTUBE_BROADCAST_ID;
+    if (!id) throw new Error("YOUTUBE_BROADCAST_ID is required to end a broadcast.");
+    return endBroadcast(token, id);
+  }
+
+  const title = process.env.EVENT_TITLE;
+  if (!title) throw new Error("EVENT_TITLE is required.");
+  const date = process.env.DAY_DATE ?? "";
+  const autoStop = process.env.AUTO_STOP !== "false";
   const playlist = JSON.parse(await readFile(process.env.PLAYLIST_PATH ?? "content/broadcasts/ash-2026-marathon/playlist.json", "utf8")) as {
-    days: { date: string; items: { order: number; title: string; url: string }[] }[];
+    days: { date: string; items: { order: number; title: string }[] }[];
   };
   const day = playlist.days.find((d) => d.date === date);
-  const token = await accessToken();
-  const title = `${label} | ConferenceHype`.slice(0, 100);
-  const existing = await youtube<{ items?: LiveBroadcast[] }>(token, "/liveBroadcasts?part=id,snippet,status,contentDetails&mine=true&maxResults=50");
-  const today = (existing.items ?? []).filter((b) => b.snippet?.title === title);
-  const done = today.find((b) => ["live", "liveStarting", "complete"].includes(b.status?.lifeCycleStatus ?? ""));
-  if (done && process.env.FORCE !== "1") {
-    console.log(`Today's broadcast ${done.id} is already ${done.status?.lifeCycleStatus}; nothing to do (dispatch with force to air again).`);
-    await output("already_aired", "true");
-    return;
-  }
-  await output("already_aired", "false");
 
   // 1. Stream: reuse the Studio key if given, else our own named stream, else create one.
   const streams = await youtube<{ items?: LiveStream[] }>(token, "/liveStreams?part=id,snippet,cdn&mine=true&maxResults=50");
@@ -93,14 +93,17 @@ async function main() {
   const ingest = stream.cdn?.ingestionInfo;
   if (!ingest?.ingestionAddress || !ingest.streamName) throw new Error(`Live stream ${stream.id} has no RTMP ingestion info.`);
 
-  // 2. Broadcast for today: reuse one that is not finished yet, else create it.
-  let broadcast = today.find((b) => ["created", "ready", "testStarting", "testing"].includes(b.status?.lifeCycleStatus ?? ""));
+  // 2. This block's event: reuse an unfinished one with the same title, else create it.
+  const existing = await youtube<{ items?: LiveBroadcast[] }>(token, "/liveBroadcasts?part=id,snippet,status,contentDetails&mine=true&maxResults=50");
+  let broadcast = existing.items?.find(
+    (b) => b.snippet?.title === title && ["created", "ready", "testStarting", "testing", "liveStarting", "live"].includes(b.status?.lifeCycleStatus ?? "")
+  );
   if (!broadcast) {
     const lineup = (day?.items ?? []).map((item) => `${item.order}. ${item.title}`).join("\n");
     const description = [
-      `${label}: three hours of ConferenceHype hematology coverage, back to back.`,
+      `${title.replace(/ \| ConferenceHype$/, "")}: ConferenceHype hematology coverage, back to back.`,
       "",
-      lineup ? `Today's lineup:\n${lineup}` : "",
+      lineup ? `Lineup:\n${lineup}` : "",
       "",
       "ConferenceHype summarizes medical meeting news for clinicians. Educational only, not medical advice."
     ]
@@ -110,20 +113,20 @@ async function main() {
     broadcast = await youtube<LiveBroadcast>(token, "/liveBroadcasts?part=snippet,status,contentDetails", {
       method: "POST",
       body: JSON.stringify({
-        snippet: { title, description, scheduledStartTime: new Date(Math.max(Date.parse(process.env.AIR_START ?? "") || 0, Date.now() + 60_000)).toISOString() },
+        snippet: { title, description, scheduledStartTime: new Date(Math.max(Date.parse(process.env.EVENT_START ?? "") || 0, Date.now() + 60_000)).toISOString() },
         status: { privacyStatus: "public", selfDeclaredMadeForKids: false },
-        contentDetails: { enableAutoStart: true, enableAutoStop: true, enableDvr: true, latencyPreference: "normal" }
+        contentDetails: { enableAutoStart: true, enableAutoStop: autoStop, enableDvr: true, latencyPreference: "normal" }
       })
     });
-    console.log(`Created live broadcast ${broadcast.id}: ${title}`);
+    console.log(`Created live broadcast ${broadcast.id}: ${title} (auto-stop ${autoStop})`);
   } else {
-    console.log(`Reusing live broadcast ${broadcast.id} (${broadcast.status?.lifeCycleStatus}).`);
+    console.log(`Reusing live broadcast ${broadcast.id} (${broadcast.status?.lifeCycleStatus}): ${title}`);
   }
   if (broadcast.contentDetails?.boundStreamId !== stream.id) {
     await youtube(token, `/liveBroadcasts/bind?part=id,contentDetails&id=${broadcast.id}&streamId=${stream.id}`, { method: "POST" });
   }
 
-  await output("youtube_rtmp_url", ingest.ingestionAddress, false);
+  await output("youtube_rtmp_url", ingest.ingestionAddress);
   await output("youtube_stream_key", ingest.streamName, true);
   await output("youtube_broadcast_id", broadcast.id);
   await output("youtube_watch_url", `https://www.youtube.com/watch?v=${broadcast.id}`);

@@ -16,9 +16,6 @@ on:
         description: "Rebuild even if a playlist is already committed"
         type: boolean
         default: false
-      air_start_utc:
-        description: "Daily air time in UTC (HH:MM). 14:00 = 9:00 AM US Eastern"
-        default: "14:00"
   schedule:
     # Safety net in case nobody dispatches it: Dec 10 and Dec 11, after the
     # last regular uploads of the day. Skips if a playlist is already committed.
@@ -64,7 +61,6 @@ jobs:
         if: steps.gate.outputs.build == 'true'
         run: npx tsx scripts/ash-marathon/build-playlist.ts | tee -a "$GITHUB_STEP_SUMMARY"
         env:
-          ASH_AIR_START_UTC: ${{ inputs.air_start_utc || '14:00' }}
           YOUTUBE_OAUTH_CLIENT_ID: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID }}
           YOUTUBE_OAUTH_CLIENT_SECRET: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET }}
           YOUTUBE_OAUTH_REFRESH_TOKEN: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN }}

@@ -6,10 +6,10 @@
 // the channel's existing YouTube OAuth secrets.
 //
 // Env: YOUTUBE_OAUTH_CLIENT_ID / _SECRET / _REFRESH_TOKEN (required)
-//      ASH_AIR_START_UTC  HH:MM, default 14:00 (9:00 AM US Eastern)
 //      PLAYLIST_PATH      output path override
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
+import { AIR_SCHEDULE } from "./blocks";
 import { allocateDays, BLOCK_SECONDS, MEETING_DAYS, orderCatalog, parseIsoDuration, type ChannelVideo } from "./schedule";
 
 const API = "https://www.googleapis.com/youtube/v3";
@@ -89,13 +89,11 @@ async function listChannelVideos(token: string) {
 }
 
 async function main() {
-  const airStart = process.env.ASH_AIR_START_UTC || "14:00";
-  if (!/^\d{2}:\d{2}$/.test(airStart)) throw new Error(`ASH_AIR_START_UTC must be HH:MM, got ${airStart}`);
   const token = await accessToken();
   const { channelId, channelTitle, uploadsFound, videos } = await listChannelVideos(token);
   const catalog = orderCatalog(videos);
   if (catalog.length === 0) throw new Error(`No public, processed uploads found on ${channelTitle} (${uploadsFound} uploads scanned).`);
-  const days = allocateDays(catalog, MEETING_DAYS, airStart);
+  const days = allocateDays(catalog, MEETING_DAYS);
 
   const playlist = {
     meeting: "ASH 2026 (68th ASH Annual Meeting)",
@@ -103,7 +101,8 @@ async function main() {
     channel: { id: channelId, title: channelTitle },
     generated_at: new Date().toISOString(),
     block_seconds: BLOCK_SECONDS,
-    ordering: "Public English uploads only. ASH coverage first, then other hematology, then everything else; newest first within each group. Days fill with whole videos in order; anything short of 3 hours is padded with public/rendered/fallback-loop.mp4.",
+    air_schedule: AIR_SCHEDULE,
+    ordering: "Public English uploads only. ASH coverage first, then other hematology, then everything else; newest first within each group. Days fill with whole videos in order; anything short of 3 hours is padded with public/rendered/fallback-loop.mp4. Every air block of a day plays that day's lineup.",
     uploads_scanned: uploadsFound,
     catalog_count: catalog.length,
     catalog_seconds: catalog.reduce((sum, item) => sum + item.duration_seconds, 0),
@@ -115,7 +114,7 @@ async function main() {
 
   console.log(`Channel: ${channelTitle} (${channelId}); ${uploadsFound} uploads scanned, ${catalog.length} in catalog.`);
   for (const day of days) {
-    console.log(`${day.label} ${day.air_start_utc}: ${day.items.length} videos, ${(day.program_seconds / 60).toFixed(1)} min${day.includes_reruns ? " (includes reruns)" : ""}`);
+    console.log(`${day.date} ${day.label}: ${day.items.length} videos, ${(day.program_seconds / 60).toFixed(1)} min${day.includes_reruns ? " (includes reruns)" : ""}`);
     for (const item of day.items) console.log(`  ${item.order}. [${item.group}] ${item.title} (${Math.round(item.duration_seconds / 60)} min) ${item.url}`);
   }
 }

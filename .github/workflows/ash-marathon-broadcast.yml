@@ -1,53 +1,58 @@
 name: Hematology marathon broadcast
 
-# Streams 3 continuous hours of ConferenceHype videos, back to back, live to
-# the ConferenceHype YouTube channel and X on each day of ASH (Dec 12-15, 2026).
+# Streams the Hematology Marathon Broadcast live to the ConferenceHype YouTube
+# channel and X on each day of the ASH meeting (Dec 12-15, 2026), in four
+# 3-hour blocks (US Eastern; see scripts/ash-marathon/blocks.ts):
 #
-#   1. Reads today's lineup from content/broadcasts/ash-2026-marathon/playlist.json
-#      (built by ash-marathon-playlist.yml).
-#   2. Creates today's public YouTube live broadcast (auto start/stop). Stops
-#      here if today's broadcast already aired.
-#   3. Downloads the videos from the channel with yt-dlp and normalizes them
-#      to one encoding; pads the block to exactly 3 hours with the fallback loop.
-#   4. Waits for air time, then one ffmpeg streams to YouTube and X at once,
-#      reconnecting at the right offset if a connection drops.
+#   06:00-09:00 ET  morning     11:00-14:00 UTC   own YouTube event
+#   09:00-12:00 ET  (break, left free for a separate 3-hour program)
+#   12:00-15:00 ET  afternoon   17:00-20:00 UTC   own YouTube event
+#   15:00-18:00 ET  (break, left free for a separate 3-hour program)
+#   18:00-21:00 ET  evening-1   23:00-02:00 UTC   } one 6-hour YouTube event,
+#   21:00-24:00 ET  evening-2   02:00-05:00 UTC   } two runs (6 h job limit)
 #
-# Air time: 14:00 UTC (9:00 AM US Eastern), the air_start_utc in the playlist.
-# GitHub delays or drops scheduled runs in this repo (see
-# meeting-watch-broadcast.yml), so six cron entries fire each morning between
-# 11:40 and 13:40 UTC; the concurrency group runs them one at a time and the
-# already-aired guard turns the extras into no-ops. A run that starts after
-# air time goes on air immediately and still plays the full 3 hours.
+# Every block plays the day's lineup from
+# content/broadcasts/ash-2026-marathon/playlist.json from the top, looping
+# if needed, and stops exactly at the block's end so the breaks stay free.
 #
-# Secrets: YOUTUBE_OAUTH_* (existing), X_RTMP_URL + X_STREAM_KEY (from X Media
-# Studio > Producer > Sources), optional YTDLP_COOKIES and YOUTUBE_STREAM_KEY.
-# See docs/process/ash-2026-marathon.md.
+# Each run: resolve the block -> set up its YouTube live event -> download and
+# normalize the day's videos (yt-dlp + ffmpeg) -> wait for the block start ->
+# stream to YouTube and X at once with one ffmpeg, reconnecting after drops.
+#
+# GitHub delays or drops scheduled runs in this repo, so each block has six
+# cron firings (every 20 min, 2 h to 20 min before it starts). The
+# concurrency group per block runs them one at a time; a run that starts
+# after its block has ended finds nothing due and stops. A late run goes on
+# air as soon as it is ready and still stops at the block's end.
+#
+# Secrets: YOUTUBE_OAUTH_* (existing), X_RTMP_URL + X_STREAM_KEY, optional
+# YTDLP_COOKIES and YOUTUBE_STREAM_KEY. See docs/process/ash-2026-marathon.md.
 
 on:
   workflow_dispatch:
     inputs:
-      day:
-        description: "Meeting day to air (YYYY-MM-DD, blank = today UTC)"
+      block:
+        description: "Block to air (it must be due: from 2.5 h before its start until 10 min before its end)"
+        type: choice
+        options: [morning, afternoon, evening-1, evening-2]
+        default: morning
+      date:
+        description: "Meeting day in US Eastern time (YYYY-MM-DD); blank = the next due one"
         default: ""
-      start_now:
-        description: "Go on air as soon as the videos are ready instead of waiting for air time"
-        type: boolean
-        default: false
       dry_run:
-        description: "Test only: download + normalize 2 videos and stream 60 s to a local file (nothing goes public)"
-        type: boolean
-        default: false
-      force:
-        description: "Air again even if today's YouTube broadcast already completed"
+        description: "Test only: download + normalize 2 videos of Day 1 and stream 60 s to a local file (nothing goes public)"
         type: boolean
         default: false
   schedule:
-    - cron: "40 11 12-15 12 *"
-    - cron: "0,20,40 12 12-15 12 *"
-    - cron: "0,20 13 12-15 12 *"
+    # Keep each block's firings in ONE cron string: the block is looked up
+    # from github.event.schedule, and that string is also its concurrency key.
+    - cron: "*/20 9,10 12-15 12 *"   # morning    (starts 11:00 UTC)
+    - cron: "*/20 15,16 12-15 12 *"  # afternoon  (starts 17:00 UTC)
+    - cron: "*/20 21,22 12-15 12 *"  # evening-1  (starts 23:00 UTC)
+    - cron: "*/20 0,1 13-16 12 *"    # evening-2  (starts 02:00 UTC the next UTC day)
 
 concurrency:
-  group: ash-marathon-broadcast
+  group: hematology-marathon-${{ github.event.schedule || inputs.block }}
   cancel-in-progress: false
 
 permissions:
@@ -56,7 +61,7 @@ permissions:
 jobs:
   broadcast:
     runs-on: ubuntu-24.04
-    # Up to ~2h20m of prep/waiting (earliest cron) + 3h on air.
+    # Up to ~2h30m of prep/waiting + 3h on air.
     timeout-minutes: 350
     env:
       PLAYLIST_PATH: content/broadcasts/ash-2026-marathon/playlist.json
@@ -70,39 +75,50 @@ jobs:
           cache: npm
       - run: npm ci
 
-      - name: Resolve meeting day
-        id: day
+      - name: Resolve block
+        id: block
         run: |
-          DAY="${{ inputs.day }}"
-          [ -z "$DAY" ] && DAY="$(date -u +%Y-%m-%d)"
-          case "$DAY" in 2026-12-12|2026-12-13|2026-12-14|2026-12-15) ;; *)
-            if [ "${{ inputs.dry_run }}" = "true" ]; then
-              echo "::notice::$DAY is not an ASH day; dry run uses Day 1's lineup."; DAY=2026-12-12
-            else
-              echo "::error::$DAY is not an ASH 2026 meeting day (Dec 12-15)."; exit 1
-            fi ;;
+          case "${{ github.event.schedule }}" in
+            "*/20 9,10 12-15 12 *") BLOCK=morning ;;
+            "*/20 15,16 12-15 12 *") BLOCK=afternoon ;;
+            "*/20 21,22 12-15 12 *") BLOCK=evening-1 ;;
+            "*/20 0,1 13-16 12 *") BLOCK=evening-2 ;;
+            "") BLOCK="${{ inputs.block }}" ;;
+            *) echo "::error::Unknown schedule '${{ github.event.schedule }}'"; exit 1 ;;
           esac
           if [ ! -s "$PLAYLIST_PATH" ]; then
             echo "::error::$PLAYLIST_PATH is missing. Run the 'Hematology marathon broadcast playlist' workflow first."; exit 1
           fi
-          LABEL="$(jq -r --arg d "$DAY" '.days[] | select(.date == $d) | .label' "$PLAYLIST_PATH")"
-          AIR="$(jq -r --arg d "$DAY" '.days[] | select(.date == $d) | .air_start_utc' "$PLAYLIST_PATH")"
-          COUNT="$(jq -r --arg d "$DAY" '.days[] | select(.date == $d) | .items | length' "$PLAYLIST_PATH")"
-          if [ -z "$LABEL" ] || [ "$COUNT" = "0" ]; then echo "::error::No lineup for $DAY in $PLAYLIST_PATH."; exit 1; fi
-          echo "date=$DAY" >> "$GITHUB_OUTPUT"
-          echo "label=$LABEL" >> "$GITHUB_OUTPUT"
-          echo "air=$AIR" >> "$GITHUB_OUTPUT"
-          echo "$LABEL: $COUNT videos, air time $AIR"
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            npx tsx scripts/ash-marathon/blocks.ts resolve "$BLOCK" "" 2026-12-12 | grep -v '^go=' > "$RUNNER_TEMP/block.env"
+            echo "go=true" >> "$RUNNER_TEMP/block.env"
+          else
+            npx tsx scripts/ash-marathon/blocks.ts resolve "$BLOCK" "" "${{ inputs.date }}" > "$RUNNER_TEMP/block.env"
+          fi
+          cat "$RUNNER_TEMP/block.env"
+          cat "$RUNNER_TEMP/block.env" >> "$GITHUB_OUTPUT"
+          GO="$(grep '^go=' "$RUNNER_TEMP/block.env" | cut -d= -f2)"
+          DATE="$(grep '^date=' "$RUNNER_TEMP/block.env" | cut -d= -f2)"
+          if [ "$GO" != "true" ]; then
+            if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+              echo "::error::Block $BLOCK${DATE:+ on $DATE} is not due now (window: 2.5 h before its start until 10 min before its end)."; exit 1
+            fi
+            echo "::notice::Block $BLOCK is not due now (already over, or another run covered it)."; exit 0
+          fi
+          COUNT="$(jq -r --arg d "$DATE" '.days[] | select(.date == $d) | .items | length' "$PLAYLIST_PATH")"
+          if [ -z "$COUNT" ] || [ "$COUNT" = "0" ]; then echo "::error::No lineup for $DATE in $PLAYLIST_PATH."; exit 1; fi
+          echo "$BLOCK on $DATE: $COUNT videos" | tee -a "$GITHUB_STEP_SUMMARY"
 
-      - name: Create today's YouTube live broadcast
+      - name: Set up the block's YouTube live event
         id: youtube
-        if: inputs.dry_run != true
+        if: steps.block.outputs.go == 'true' && inputs.dry_run != true
         continue-on-error: true
         run: npx tsx scripts/ash-marathon/youtube-live.ts
         env:
-          DAY_DATE: ${{ steps.day.outputs.date }}
-          AIR_START: ${{ steps.day.outputs.air }}
-          FORCE: ${{ inputs.force && '1' || '' }}
+          EVENT_TITLE: ${{ steps.block.outputs.title }}
+          EVENT_START: ${{ steps.block.outputs.start }}
+          AUTO_STOP: ${{ steps.block.outputs.event == 'evening' && 'false' || 'true' }}
+          DAY_DATE: ${{ steps.block.outputs.date }}
           YOUTUBE_STREAM_KEY: ${{ secrets.YOUTUBE_STREAM_KEY }}
           YOUTUBE_OAUTH_CLIENT_ID: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID }}
           YOUTUBE_OAUTH_CLIENT_SECRET: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET }}
@@ -110,7 +126,7 @@ jobs:
 
       - name: Resolve stream targets
         id: targets
-        if: steps.youtube.outputs.already_aired != 'true'
+        if: steps.block.outputs.go == 'true'
         run: |
           if [ "${{ inputs.dry_run }}" = "true" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; exit 0; fi
           YT=""; XT=""
@@ -156,29 +172,47 @@ jobs:
         env:
           YTDLP_COOKIES: ${{ secrets.YTDLP_COOKIES }}
 
-      - name: Download and normalize today's videos
+      - name: Download and normalize the day's videos
         if: steps.targets.outputs.go == 'true'
-        run: bash .github/scripts/ash-marathon-prepare.sh "$PLAYLIST_PATH" "${{ steps.day.outputs.date }}" "$WORK_DIR"
+        run: bash .github/scripts/ash-marathon-prepare.sh "$PLAYLIST_PATH" "${{ steps.block.outputs.date }}" "$WORK_DIR"
         env:
           MAX_ITEMS: ${{ inputs.dry_run && '2' || '' }}
 
-      - name: Wait for air time
-        if: steps.targets.outputs.go == 'true' && inputs.dry_run != true && inputs.start_now != true
+      - name: Wait for the block start
+        if: steps.targets.outputs.go == 'true' && inputs.dry_run != true
         run: |
-          AIR_EPOCH=$(date -u -d "${{ steps.day.outputs.air }}" +%s)
-          WAIT=$(( AIR_EPOCH - $(date -u +%s) ))
-          if [ "$WAIT" -gt 0 ]; then echo "On air at ${{ steps.day.outputs.air }}; waiting ${WAIT}s"; sleep "$WAIT"; else
-            echo "::warning::Ready $(( -WAIT / 60 )) min after air time; going on air now for the full 3 hours."; fi
+          # evening-2 starts 3 s late so evening-1 has released the ingest.
+          START=$(( ${{ steps.block.outputs.start_epoch }} + ${{ steps.block.outputs.block == 'evening-2' && 3 || 0 }} ))
+          WAIT=$(( START - $(date -u +%s) ))
+          if [ "$WAIT" -gt 0 ]; then echo "On air at ${{ steps.block.outputs.start }}; waiting ${WAIT}s"; sleep "$WAIT"; else
+            echo "::warning::Ready $(( -WAIT / 60 )) min after the block start; going on air now until ${{ steps.block.outputs.end }}."; fi
 
-      - name: Stream (3 hours)
+      - name: Stream until the block ends
+        id: stream
         if: steps.targets.outputs.go == 'true'
         run: |
           if [ "${{ inputs.dry_run }}" = "true" ]; then
             export STREAM_DRY_RUN=1 STREAM_DRY_RUN_DIR="$WORK_DIR/dry-run" BLOCK_SECONDS=60
+            unset STREAM_END_EPOCH
           fi
           echo "Watch on YouTube: ${{ steps.youtube.outputs.youtube_watch_url }}" | tee -a "$GITHUB_STEP_SUMMARY"
           bash .github/scripts/ash-marathon-stream.sh "$WORK_DIR/concat.txt"
           if [ "${{ inputs.dry_run }}" = "true" ]; then ls -la "$WORK_DIR/dry-run"; ffprobe -hide_banner "$WORK_DIR/dry-run/youtube.flv"; fi
         env:
+          STREAM_END_EPOCH: ${{ steps.block.outputs.end_epoch }}
           YOUTUBE_RTMP_TARGET: ${{ steps.targets.outputs.youtube_target }}
           X_RTMP_TARGET: ${{ steps.targets.outputs.x_target }}
+
+      # Morning/afternoon events auto-stop; the evening event spans two runs
+      # with auto-stop off, so evening-2 ends it here.
+      - name: End the YouTube live event
+        if: steps.stream.outcome == 'success' && steps.block.outputs.ends_event == 'true' && steps.youtube.outputs.youtube_broadcast_id != ''
+        continue-on-error: true
+        run: |
+          sleep 20
+          npx tsx scripts/ash-marathon/youtube-live.ts end
+        env:
+          YOUTUBE_BROADCAST_ID: ${{ steps.youtube.outputs.youtube_broadcast_id }}
+          YOUTUBE_OAUTH_CLIENT_ID: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID }}
+          YOUTUBE_OAUTH_CLIENT_SECRET: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET }}
+          YOUTUBE_OAUTH_REFRESH_TOKEN: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN }}

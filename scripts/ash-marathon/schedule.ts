@@ -27,7 +27,6 @@ export type PlaylistItem = {
 export type PlaylistDay = {
   date: string;
   label: string;
-  air_start_utc: string;
   /** Sum of the videos' durations; the stream pads the rest with the fallback loop. */
   program_seconds: number;
   /** True when every catalog video had already aired and this day replays from the top. */
@@ -103,7 +102,7 @@ export function orderCatalog(videos: ChannelVideo[]): PlaylistItem[] {
  * (shorter ones behind it may still fill today's gap), so nothing is cut
  * mid-story and no video repeats until the whole catalog has aired.
  */
-export function allocateDays(catalog: PlaylistItem[], days = MEETING_DAYS, airStartUtc = "14:00"): PlaylistDay[] {
+export function allocateDays(catalog: PlaylistItem[], days = MEETING_DAYS): PlaylistDay[] {
   let queue = [...catalog];
   let rerunPool: PlaylistItem[] = [];
   return days.map((date, dayIndex) => {
@@ -133,7 +132,6 @@ export function allocateDays(catalog: PlaylistItem[], days = MEETING_DAYS, airSt
     return {
       date,
       label: `Hematology Marathon Broadcast Day ${dayIndex + 1}`,
-      air_start_utc: `${date}T${airStartUtc}:00Z`,
       program_seconds: used,
       includes_reruns: includesReruns,
       items: items.map((item, i) => ({ ...item, order: i + 1 }))

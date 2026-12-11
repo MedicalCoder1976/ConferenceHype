@@ -5,12 +5,14 @@
 # Usage: ash-marathon-stream.sh CONCAT_LIST
 # Env:   YOUTUBE_RTMP_TARGET, X_RTMP_TARGET   full rtmp(s)://host/app/key URLs;
 #                                             either may be empty (skipped)
-#        BLOCK_SECONDS (default 10800)
+#        STREAM_END_EPOCH  hard stop (unix seconds): the block's end, so a late
+#                          start never runs into the next program's slot
+#        BLOCK_SECONDS     length when STREAM_END_EPOCH is unset (default 10800)
 #        STREAM_DRY_RUN=1 writes to local files instead (for testing)
 #
 # If ffmpeg exits early (network drop, ingest restart), it reconnects and
-# resumes the program at the elapsed wall-clock offset, so the block still
-# ends on time. The tee muxer's onfail=ignore keeps one platform streaming
+# resumes the program at the elapsed wall-clock offset, and it always stops
+# at STREAM_END_EPOCH. The tee muxer's onfail=ignore keeps one platform streaming
 # if the other refuses or drops the connection.
 set -uo pipefail
 
@@ -32,22 +34,25 @@ TEE="$(IFS='|'; echo "${SLAVES[*]}")"
 echo "Streaming to ${#SLAVES[@]} target(s): $([ -n "$YT" ] && echo YouTube) $([ -n "$XT" ] && echo X)"
 
 START=$(date +%s)
+END="${STREAM_END_EPOCH:-$(( START + BLOCK_SECONDS ))}"
 ATTEMPT=0
 while :; do
   ELAPSED=$(( $(date +%s) - START ))
-  LEFT=$(( BLOCK_SECONDS - ELAPSED ))
+  LEFT=$(( END - $(date +%s) ))
   if [ "$LEFT" -le 5 ]; then echo "Block complete after ${ELAPSED}s."; break; fi
   ATTEMPT=$((ATTEMPT + 1))
   SEEK=()
-  [ "$ELAPSED" -gt 0 ] && SEEK=(-ss "$ELAPSED")
-  echo "ffmpeg run $ATTEMPT: offset ${ELAPSED}s, ${LEFT}s left"
+  # The program (padded to BLOCK_SECONDS) loops if a block outlasts it.
+  OFFSET=$(( ELAPSED % BLOCK_SECONDS ))
+  [ "$OFFSET" -gt 0 ] && SEEK=(-ss "$OFFSET")
+  echo "ffmpeg run $ATTEMPT: program offset ${OFFSET}s, ${LEFT}s left"
   ffmpeg -hide_banner -loglevel warning -stats_period 60 -nostdin \
-    -re -f concat -safe 0 "${SEEK[@]}" -i "$LIST" \
+    -re -stream_loop -1 -f concat -safe 0 "${SEEK[@]}" -i "$LIST" \
     -t "$LEFT" -map 0:v:0 -map 0:a:0 -c copy -tag:v 7 -tag:a 10 \
     -f tee -use_fifo 1 "$TEE"
   CODE=$?
   ELAPSED=$(( $(date +%s) - START ))
-  if [ "$CODE" -eq 0 ] && [ $(( BLOCK_SECONDS - ELAPSED )) -le 30 ]; then echo "Block complete after ${ELAPSED}s."; break; fi
+  if [ "$CODE" -eq 0 ] && [ $(( END - $(date +%s) )) -le 30 ]; then echo "Block complete after ${ELAPSED}s."; break; fi
   if [ "$ATTEMPT" -ge 30 ]; then echo "::error::ffmpeg failed $ATTEMPT times; giving up at ${ELAPSED}s."; exit 1; fi
   echo "::warning::ffmpeg exited with $CODE at ${ELAPSED}s; reconnecting in 5s"
   sleep 5
