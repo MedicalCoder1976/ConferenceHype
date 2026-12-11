@@ -2248,7 +2248,7 @@ async function main() {
       total: cards.length,
       isOpening: cards[index].riskFlags?.includes("prepared_opening"),
       seriesHeadline: isPreparedStoryRender
-        ? process.env.STORY_SERIES_HEADLINE || "BREAKING"
+        ? "BREAKING"
         : isMeetingWatchMode
           ? meetingWatchDisplayLabel ?? "MEETING WATCH"
         : isBreakingMode

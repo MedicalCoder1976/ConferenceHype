@@ -95,7 +95,6 @@ jobs:
           HOUR_BROADCAST_MODE: meeting_watch30
           HOUR_BROADCAST_SECONDS: "900"
           HOUR_BROADCAST_SKIP_UPLOAD: "1"
-          STORY_SERIES_HEADLINE: HEMATOLOGY MARATHON BROADCAST
           FFMPEG_PATH: /usr/bin/ffmpeg
           KOKORO_PYTHON_CMD: python3
           PUBLIC_SITE_URL: https://conferencehype.com
