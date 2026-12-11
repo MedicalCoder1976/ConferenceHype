@@ -227,7 +227,7 @@ jobs:
         run: |
           # A block that continues an event (evening-2, program-1, program-2)
           # starts 3 s late so the previous run has released the ingest.
-          START=$(( ${{ steps.block.outputs.start_epoch }} + ${{ (steps.block.outputs.block == 'evening-2' || steps.block.outputs.program == 'true') && 3 || 0 }} ))
+          START=$(( ${{ steps.block.outputs.start_epoch }} + ${{ (steps.block.outputs.block == 'evening-2' || steps.block.outputs.block == 'afternoon' || steps.block.outputs.program == 'true') && 3 || 0 }} ))
           WAIT=$(( START - $(date -u +%s) ))
           if [ "$WAIT" -gt 0 ]; then echo "On air at ${{ steps.block.outputs.start }}; waiting ${WAIT}s"; sleep "$WAIT"; else
             echo "::warning::Ready $(( -WAIT / 60 )) min after the block start; going on air now until ${{ steps.block.outputs.end }}."; fi
