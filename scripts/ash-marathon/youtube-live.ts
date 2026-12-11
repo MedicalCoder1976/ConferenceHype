@@ -129,16 +129,21 @@ async function main() {
 
   // 1. Stream: reuse the Studio key if given, else our own named stream, else create one.
   const streams = await youtube<{ items?: LiveStream[] }>(token, "/liveStreams?part=id,snippet,cdn&mine=true&maxResults=50");
-  const wantedKey = process.env.YOUTUBE_STREAM_KEY?.trim();
+  // STREAM_VARIANT gives each event its own ingest stream ("... (afternoon)"),
+  // so a 3-second hand-over between two events is a fresh connection on a
+  // different stream: auto-start missed the hand-over on one shared stream.
+  const variant = process.env.STREAM_VARIANT?.trim();
+  const streamTitle = variant ? `${STREAM_TITLE} (${variant})` : STREAM_TITLE;
+  const wantedKey = variant ? undefined : process.env.YOUTUBE_STREAM_KEY?.trim();
   let stream =
     (wantedKey ? streams.items?.find((s) => s.cdn?.ingestionInfo?.streamName === wantedKey) : undefined) ??
-    streams.items?.find((s) => s.snippet?.title === STREAM_TITLE);
+    streams.items?.find((s) => s.snippet?.title === streamTitle);
   if (!stream) {
     stream = await youtube<LiveStream>(token, "/liveStreams?part=snippet,cdn,contentDetails", {
       method: "POST",
       body: JSON.stringify({
-        snippet: { title: STREAM_TITLE },
-        cdn: { frameRate: "30fps", ingestionType: "rtmp", resolution: "720p" },
+        snippet: { title: streamTitle },
+        cdn: { frameRate: "variable", ingestionType: "rtmp", resolution: "variable" },
         contentDetails: { isReusable: true }
       })
     });

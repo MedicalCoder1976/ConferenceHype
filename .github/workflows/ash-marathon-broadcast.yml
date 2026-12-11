@@ -57,6 +57,9 @@ on:
     - cron: "*/20 22,23 11-15 12 *"  # evening-1  (starts 00:00 UTC the next UTC day)
     - cron: "*/20 1,2 12-16 12 *"    # evening-2  (starts 03:00 UTC the next UTC day)
     - cron: "5,20,35,50 15,16 11 12 *"  # midday, Fri Dec 11 only (16:00-18:00 UTC)
+    # Fri Dec 11 rescue: the afternoon event missed auto-start on the stream it
+    # shared with midday; this run moves it to its own stream (YouTube only).
+    - cron: "7,22,37,52 19,20 11 12 *"
 
 concurrency:
   group: hematology-marathon-${{ github.event.schedule || inputs.block }}
@@ -94,6 +97,7 @@ jobs:
             "*/20 22,23 11-15 12 *") BLOCK=evening-1 ;;
             "*/20 1,2 12-16 12 *") BLOCK=evening-2 ;;
             "5,20,35,50 15,16 11 12 *") BLOCK=midday ;;
+            "7,22,37,52 19,20 11 12 *") BLOCK=afternoon; echo "youtube_only=true" >> "$GITHUB_OUTPUT" ;;
             "") BLOCK="${{ inputs.block }}" ;;
             *) echo "::error::Unknown schedule '${{ github.event.schedule }}'"; exit 1 ;;
           esac
@@ -132,6 +136,9 @@ jobs:
           # event's last block ends it (see "End the YouTube live event").
           AUTO_STOP: ${{ steps.block.outputs.ends_event == 'true' && steps.block.outputs.block != 'evening-2' && steps.block.outputs.program != 'true' && 'true' || 'false' }}
           DAY_DATE: ${{ steps.block.outputs.date }}
+          # One ingest stream per event (morning, afternoon, evening), so the
+          # hand-over between two events is never on the same stream.
+          STREAM_VARIANT: ${{ steps.block.outputs.event }}
           YOUTUBE_STREAM_KEY: ${{ secrets.YOUTUBE_STREAM_KEY }}
           YOUTUBE_OAUTH_CLIENT_ID: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID }}
           YOUTUBE_OAUTH_CLIENT_SECRET: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET }}
@@ -145,6 +152,7 @@ jobs:
           YT=""; XT=""
           if [ -n "${YT_URL}" ] && [ -n "${YT_KEY}" ]; then YT="${YT_URL%/}/${YT_KEY}"; else
             echo "::warning::YouTube live broadcast setup failed (see the previous step); streaming to X only."; fi
+          if [ "${YOUTUBE_ONLY}" = "true" ]; then X_RTMP_URL=""; X_STREAM_KEY=""; fi
           if [ -n "${X_RTMP_URL}" ] && [ -n "${X_STREAM_KEY}" ]; then XT="${X_RTMP_URL%/}/${X_STREAM_KEY}"; else
             echo "::warning::X_RTMP_URL / X_STREAM_KEY secrets are not set; streaming to YouTube only."; fi
           if [ -z "$YT" ] && [ -z "$XT" ]; then echo "::error::No stream target is available."; exit 1; fi
@@ -156,6 +164,7 @@ jobs:
           YT_KEY: ${{ steps.youtube.outputs.youtube_stream_key }}
           X_RTMP_URL: ${{ secrets.X_RTMP_URL }}
           X_STREAM_KEY: ${{ secrets.X_STREAM_KEY }}
+          YOUTUBE_ONLY: ${{ steps.block.outputs.youtube_only }}
 
       - name: Install ffmpeg
         if: steps.targets.outputs.go == 'true'
@@ -251,7 +260,7 @@ jobs:
       # An event that spans two runs (evening; morning/afternoon on days with
       # a narrated program) has auto-stop off, so its last run ends it here.
       - name: End the YouTube live event
-        if: steps.stream.outcome == 'success' && steps.block.outputs.ends_event == 'true' && steps.youtube.outputs.youtube_broadcast_id != ''
+        if: steps.stream.outcome == 'success' && steps.block.outputs.ends_event == 'true' && steps.block.outputs.youtube_only != 'true' && steps.youtube.outputs.youtube_broadcast_id != ''
         continue-on-error: true
         run: |
           sleep 20
