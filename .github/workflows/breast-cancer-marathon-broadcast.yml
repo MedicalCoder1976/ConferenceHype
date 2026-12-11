@@ -28,6 +28,8 @@ on:
   schedule:
     - cron: "*/15 13,14 11 12 *"     # part a
     - cron: "*/15 18,19 11 12 *"     # part b (late, so the narrated program has rendered)
+    # Part a to X only: the X source was added after part a's run had started.
+    - cron: "5,20,35,50 14,15,16 11 12 *"
 
 concurrency:
   group: breast-cancer-marathon-${{ github.event.schedule }}
@@ -65,6 +67,7 @@ jobs:
           case "${{ github.event.schedule }}" in
             "*/15 13,14 11 12 *") PART=a; FROM="10:00"; TO="14:00" ;;
             "*/15 18,19 11 12 *") PART=b; FROM="14:00"; TO="18:00" ;;
+            "5,20,35,50 14,15,16 11 12 *") PART=a; FROM="10:00"; TO="14:00"; X_ONLY=true ;;
             *) echo "::error::Unknown schedule '${{ github.event.schedule }}'"; exit 1 ;;
           esac
           START=$(TZ="$MARATHON_TZ" date -d "$MARATHON_DATE $FROM" +%s)
@@ -73,7 +76,7 @@ jobs:
           GO=false
           if [ "$NOW" -ge $((START - 9000)) ] && [ "$NOW" -lt $((END - 600)) ]; then GO=true; fi
           {
-            echo "part=$PART"; echo "day=$MARATHON_DATE-$PART"; echo "go=$GO"
+            echo "part=$PART"; echo "day=$MARATHON_DATE-$PART"; echo "go=$GO"; echo "x_only=${X_ONLY:-false}"
             echo "start_epoch=$START"; echo "end_epoch=$END"
             echo "start=$(date -u -d @"$START" +%Y-%m-%dT%H:%M:%SZ)"; echo "end=$(date -u -d @"$END" +%Y-%m-%dT%H:%M:%SZ)"
           } | tee -a "$GITHUB_OUTPUT"
@@ -81,7 +84,7 @@ jobs:
 
       - name: Set up the YouTube live event
         id: youtube
-        if: steps.part.outputs.go == 'true'
+        if: steps.part.outputs.go == 'true' && steps.part.outputs.x_only != 'true'
         continue-on-error: true
         run: npx tsx scripts/ash-marathon/youtube-live.ts
         env:
@@ -100,7 +103,7 @@ jobs:
         if: steps.part.outputs.go == 'true'
         run: |
           YT=""; XT=""
-          if [ -n "${YT_URL}" ] && [ -n "${YT_KEY}" ]; then YT="${YT_URL%/}/${YT_KEY}"; else
+          if [ -n "${YT_URL}" ] && [ -n "${YT_KEY}" ]; then YT="${YT_URL%/}/${YT_KEY}"; elif [ "${X_ONLY}" != "true" ]; then
             echo "::warning::YouTube live event setup failed (see the previous step)."; fi
           if [ -n "${X_URL}" ] && [ -n "${X_KEY}" ]; then XT="${X_URL%/}/${X_KEY}"; else
             echo "::notice::No second X source (X_BREAST_RTMP_URL / X_BREAST_STREAM_KEY); not streaming to X."; fi
@@ -113,6 +116,7 @@ jobs:
           YT_KEY: ${{ steps.youtube.outputs.youtube_stream_key }}
           X_URL: ${{ secrets.X_BREAST_RTMP_URL }}
           X_KEY: ${{ secrets.X_BREAST_STREAM_KEY }}
+          X_ONLY: ${{ steps.part.outputs.x_only }}
 
       - name: Install ffmpeg
         if: steps.targets.outputs.go == 'true'
@@ -211,7 +215,7 @@ jobs:
           X_RTMP_TARGET: ${{ steps.targets.outputs.x_target }}
 
       - name: End the YouTube live event
-        if: steps.stream.outcome == 'success' && steps.part.outputs.part == 'b' && steps.youtube.outputs.youtube_broadcast_id != ''
+        if: steps.stream.outcome == 'success' && steps.part.outputs.part == 'b' && steps.part.outputs.x_only != 'true' && steps.youtube.outputs.youtube_broadcast_id != ''
         continue-on-error: true
         run: |
           sleep 20
