@@ -22,7 +22,9 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 
 export const NARRATIVES_DIR = "content/broadcasts/hematology-marathon/narratives";
-export const PROGRAM_BLOCKS = ["program-1", "program-2"] as const;
+// breast-b: the narrated opening of the Breast Cancer Marathon Broadcast's
+// 2-6 PM part on Dec 11 (.github/workflows/breast-cancer-marathon-broadcast.yml).
+export const PROGRAM_BLOCKS = ["program-1", "program-2", "breast-b"] as const;
 export const SHARD_SIZE = 6;
 // Bump to re-render every shard after a change to how segments are rendered.
 const RENDER_VERSION = "1";

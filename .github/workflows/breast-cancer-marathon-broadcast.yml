@@ -27,7 +27,7 @@ name: Breast cancer marathon broadcast
 on:
   schedule:
     - cron: "*/15 13,14 11 12 *"     # part a
-    - cron: "*/15 17,18,19 11 12 *"  # part b
+    - cron: "*/15 18,19 11 12 *"     # part b (late, so the narrated program has rendered)
 
 concurrency:
   group: breast-cancer-marathon-${{ github.event.schedule }}
@@ -64,7 +64,7 @@ jobs:
         run: |
           case "${{ github.event.schedule }}" in
             "*/15 13,14 11 12 *") PART=a; FROM="10:00"; TO="14:00" ;;
-            "*/15 17,18,19 11 12 *") PART=b; FROM="14:00"; TO="18:00" ;;
+            "*/15 18,19 11 12 *") PART=b; FROM="14:00"; TO="18:00" ;;
             *) echo "::error::Unknown schedule '${{ github.event.schedule }}'"; exit 1 ;;
           esac
           START=$(TZ="$MARATHON_TZ" date -d "$MARATHON_DATE $FROM" +%s)
@@ -159,6 +159,26 @@ jobs:
           LOOP_LINEUP: "1"
           BROADCAST_LABEL: Breast Cancer Marathon Broadcast
 
+      # Part b opens with a narrated program from SABCS 2026 press releases
+      # (content/broadcasts/hematology-marathon/narratives/2026-12-11/breast-b,
+      # rendered by hematology-marathon-programs.yml), then the video lineup.
+      - name: Load the narrated program
+        if: steps.targets.outputs.go == 'true' && steps.part.outputs.part == 'b'
+        run: |
+          set +e
+          bash .github/scripts/ash-marathon-program.sh "$MARATHON_DATE" breast-b "$WORK_DIR/program-work"
+          CODE=$?
+          set -e
+          if [ "$CODE" -eq 0 ]; then
+            echo "NARRATED_LIST=$WORK_DIR/program-work/concat.txt" >> "$GITHUB_ENV"
+            echo "NARRATED_SECONDS=$(cat "$WORK_DIR/program-work/program_seconds")" >> "$GITHUB_ENV"
+            echo "Narrated program: $(( $(cat "$WORK_DIR/program-work/program_seconds") / 60 )) min, then the videos" | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::warning::No narrated segment was rendered; part b plays the video lineup only."
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+
       - name: Wait for the part start
         if: steps.targets.outputs.go == 'true'
         run: |
@@ -173,7 +193,18 @@ jobs:
         if: steps.targets.outputs.go == 'true'
         run: |
           echo "Watch on YouTube: ${{ steps.youtube.outputs.youtube_watch_url }}" | tee -a "$GITHUB_STEP_SUMMARY"
-          bash .github/scripts/ash-marathon-stream.sh "$WORK_DIR/concat.txt"
+          # The narrated segments and the videos are encoded differently, so
+          # they go out as two ffmpeg sessions (a few seconds' gap) rather
+          # than one concat list.
+          if [ -n "${NARRATED_LIST:-}" ]; then
+            NARR_END=$(( $(date -u +%s) + NARRATED_SECONDS ))
+            [ "$NARR_END" -gt "$STREAM_END_EPOCH" ] && NARR_END="$STREAM_END_EPOCH"
+            STREAM_END_EPOCH="$NARR_END" PROGRAM_SECONDS="$NARRATED_SECONDS" \
+              bash .github/scripts/ash-marathon-stream.sh "$NARRATED_LIST"
+          fi
+          if [ $(( STREAM_END_EPOCH - $(date -u +%s) )) -gt 30 ]; then
+            bash .github/scripts/ash-marathon-stream.sh "$WORK_DIR/concat.txt"
+          fi
         env:
           STREAM_END_EPOCH: ${{ steps.part.outputs.end_epoch }}
           YOUTUBE_RTMP_TARGET: ${{ steps.targets.outputs.youtube_target }}
