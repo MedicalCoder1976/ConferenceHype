@@ -227,7 +227,9 @@ const TITLE_ONLY_DISEASES: Array<[string, RegExp]> = [
   ["Paroxysmal Nocturnal Hemoglobinuria", /\b(?:PNH|paroxysmal nocturnal ha?emoglobinuria)\b/i],
   ["Aplastic Anemia", /\baplastic ana?emia\b/i],
   // 2026-12-01: "ITP ABSTRACTS" opened as "ASH 2026".
-  ["Immune Thrombocytopenia", /\b(?:ITP|immune thrombocytopenia)\b/i]
+  ["Immune Thrombocytopenia", /\b(?:ITP|immune thrombocytopenia)\b/i],
+  // 2026-12-11: "TTP ABSTRACTS" (Adzynma, Cablivi) opened as "ASH 2026".
+  ["Thrombotic Thrombocytopenic Purpura", /\b(?:TTP|thrombotic thrombocytopenic purpura)\b/i]
 ];
 
 // The disease label on the opening slide / thumbnail (every video type).
