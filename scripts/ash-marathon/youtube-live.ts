@@ -20,7 +20,10 @@ import { appendFile, readFile } from "node:fs/promises";
 import { BROADCAST_NAME } from "./blocks";
 
 const API = "https://www.googleapis.com/youtube/v3";
-const STREAM_TITLE = `ConferenceHype ${BROADCAST_NAME}`;
+// STREAM_TITLE / EVENT_COVERAGE let another marathon (e.g. the Breast Cancer
+// Marathon Broadcast) use its own ingest stream and wording on the same channel.
+const STREAM_TITLE = process.env.STREAM_TITLE?.trim() || `ConferenceHype ${BROADCAST_NAME}`;
+const COVERAGE = process.env.EVENT_COVERAGE?.trim() || "hematology";
 
 type LiveStream = { id: string; snippet?: { title?: string }; cdn?: { ingestionInfo?: { ingestionAddress?: string; streamName?: string } } };
 type LiveBroadcast = { id: string; snippet?: { title?: string }; status?: { lifeCycleStatus?: string }; contentDetails?: { boundStreamId?: string } };
@@ -101,7 +104,7 @@ async function main() {
   if (!broadcast) {
     const lineup = (day?.items ?? []).map((item) => `${item.order}. ${item.title}`).join("\n");
     const description = [
-      `${title.replace(/ \| ConferenceHype$/, "")}: ConferenceHype hematology coverage, back to back.`,
+      `${title.replace(/ \| ConferenceHype$/, "")}: ConferenceHype ${COVERAGE} coverage, back to back.`,
       "",
       lineup ? `Lineup:\n${lineup}` : "",
       "",

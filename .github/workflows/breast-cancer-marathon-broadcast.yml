@@ -1,0 +1,192 @@
+name: Breast cancer marathon broadcast
+
+# Streams the Breast Cancer Marathon Broadcast live to the ConferenceHype
+# YouTube channel on Fri Dec 11, 2026, the closing day of SABCS 2026
+# (Dec 8-11), from 10 AM to 6 PM in MARATHON_TZ, as one YouTube live event
+# carried by two 4-hour runs (GitHub's job limit is 6 h):
+#
+#   part a  10:00-14:00  lineup 2026-12-11-a
+#   part b  14:00-18:00  lineup 2026-12-11-b (ends the YouTube event)
+#
+# Lineups: content/broadcasts/sabcs-2026-marathon/playlist.json (breast cancer
+# videos only). Each part loops its own lineup if videos are missing, so the
+# stream never drifts into other topics. Reuses the Hematology marathon's
+# scripts (.github/scripts/ash-marathon-*.sh, scripts/ash-marathon/youtube-live.ts)
+# with its own YouTube ingest stream, so the two marathons can be live at the
+# same time.
+#
+# X: the Hematology marathon uses the X_RTMP_URL / X_STREAM_KEY source all
+# day, and two encoders cannot share one source. This marathon streams to X
+# only when X_BREAST_RTMP_URL and X_BREAST_STREAM_KEY (a second Media Studio
+# Producer source) are set; a broadcast must still be created from that
+# source in Media Studio Producer.
+#
+# Cron firings every 15 min from about 2 h before each part; the concurrency
+# group per part runs them one at a time, and a run with nothing due stops.
+
+on:
+  schedule:
+    - cron: "*/15 13,14 11 12 *"     # part a
+    - cron: "*/15 17,18,19 11 12 *"  # part b
+
+concurrency:
+  group: breast-cancer-marathon-${{ github.event.schedule }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  # "10 AM to 6 PM" in this time zone.
+  MARATHON_TZ: America/New_York
+  MARATHON_DATE: "2026-12-11"
+  PLAYLIST_PATH: content/broadcasts/sabcs-2026-marathon/playlist.json
+  EVENT_TITLE: "Breast Cancer Marathon Broadcast | SABCS 2026 Closing Day | ConferenceHype"
+
+jobs:
+  broadcast:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    env:
+      WORK_DIR: ${{ github.workspace }}/../breast-marathon-work
+      BLOCK_SECONDS: "14400"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: Resolve part
+        id: part
+        run: |
+          case "${{ github.event.schedule }}" in
+            "*/15 13,14 11 12 *") PART=a; FROM="10:00"; TO="14:00" ;;
+            "*/15 17,18,19 11 12 *") PART=b; FROM="14:00"; TO="18:00" ;;
+            *) echo "::error::Unknown schedule '${{ github.event.schedule }}'"; exit 1 ;;
+          esac
+          START=$(TZ="$MARATHON_TZ" date -d "$MARATHON_DATE $FROM" +%s)
+          END=$(TZ="$MARATHON_TZ" date -d "$MARATHON_DATE $TO" +%s)
+          NOW=$(date -u +%s)
+          GO=false
+          if [ "$NOW" -ge $((START - 9000)) ] && [ "$NOW" -lt $((END - 600)) ]; then GO=true; fi
+          {
+            echo "part=$PART"; echo "day=$MARATHON_DATE-$PART"; echo "go=$GO"
+            echo "start_epoch=$START"; echo "end_epoch=$END"
+            echo "start=$(date -u -d @"$START" +%Y-%m-%dT%H:%M:%SZ)"; echo "end=$(date -u -d @"$END" +%Y-%m-%dT%H:%M:%SZ)"
+          } | tee -a "$GITHUB_OUTPUT"
+          if [ "$GO" != "true" ]; then echo "::notice::Part $PART is not due now (already over, or another run covered it)."; fi
+
+      - name: Set up the YouTube live event
+        id: youtube
+        if: steps.part.outputs.go == 'true'
+        continue-on-error: true
+        run: npx tsx scripts/ash-marathon/youtube-live.ts
+        env:
+          EVENT_START: ${{ steps.part.outputs.start }}
+          # Part b ends the event explicitly, so the hand-over does not end it.
+          AUTO_STOP: "false"
+          DAY_DATE: ${{ steps.part.outputs.day }}
+          STREAM_TITLE: ConferenceHype Breast Cancer Marathon Broadcast
+          EVENT_COVERAGE: breast cancer
+          YOUTUBE_OAUTH_CLIENT_ID: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID }}
+          YOUTUBE_OAUTH_CLIENT_SECRET: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET }}
+          YOUTUBE_OAUTH_REFRESH_TOKEN: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN }}
+
+      - name: Resolve stream targets
+        id: targets
+        if: steps.part.outputs.go == 'true'
+        run: |
+          YT=""; XT=""
+          if [ -n "${YT_URL}" ] && [ -n "${YT_KEY}" ]; then YT="${YT_URL%/}/${YT_KEY}"; else
+            echo "::warning::YouTube live event setup failed (see the previous step)."; fi
+          if [ -n "${X_URL}" ] && [ -n "${X_KEY}" ]; then XT="${X_URL%/}/${X_KEY}"; else
+            echo "::notice::No second X source (X_BREAST_RTMP_URL / X_BREAST_STREAM_KEY); not streaming to X."; fi
+          if [ -z "$YT" ] && [ -z "$XT" ]; then echo "::error::No stream target is available."; exit 1; fi
+          [ -n "$YT" ] && echo "::add-mask::$YT"
+          [ -n "$XT" ] && echo "::add-mask::$XT"
+          { echo "go=true"; echo "youtube_target=$YT"; echo "x_target=$XT"; } >> "$GITHUB_OUTPUT"
+        env:
+          YT_URL: ${{ steps.youtube.outputs.youtube_rtmp_url }}
+          YT_KEY: ${{ steps.youtube.outputs.youtube_stream_key }}
+          X_URL: ${{ secrets.X_BREAST_RTMP_URL }}
+          X_KEY: ${{ secrets.X_BREAST_STREAM_KEY }}
+
+      - name: Install ffmpeg
+        if: steps.targets.outputs.go == 'true'
+        run: bash .github/scripts/install-ffmpeg.sh
+
+      - uses: denoland/setup-deno@v2
+        if: steps.targets.outputs.go == 'true'
+        with:
+          deno-version: v2.x
+
+      - name: Install yt-dlp
+        if: steps.targets.outputs.go == 'true'
+        run: |
+          if ! pipx install --force "yt-dlp[default]"; then
+            curl --fail --location --retry 3 -o "$RUNNER_TEMP/yt-dlp" https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp_linux
+            sudo install -m 0755 "$RUNNER_TEMP/yt-dlp" /usr/local/bin/yt-dlp
+          fi
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.local/bin:$PATH"
+          yt-dlp --version
+          if [ -n "${YTDLP_COOKIES}" ]; then
+            printf '%s\n' "${YTDLP_COOKIES}" > "$RUNNER_TEMP/yt-cookies.txt"
+            echo "YTDLP_COOKIES_FILE=$RUNNER_TEMP/yt-cookies.txt" >> "$GITHUB_ENV"
+          fi
+        env:
+          YTDLP_COOKIES: ${{ secrets.YTDLP_COOKIES }}
+
+      - name: Collect original renders from this repo's artifacts
+        if: steps.targets.outputs.go == 'true'
+        run: |
+          bash .github/scripts/ash-marathon-local-videos.sh "$PLAYLIST_PATH" "$WORK_DIR/local"
+          echo "LOCAL_INDEX=$WORK_DIR/local/index.tsv" >> "$GITHUB_ENV"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+
+      - name: Download and normalize the part's videos
+        if: steps.targets.outputs.go == 'true'
+        run: |
+          bash .github/scripts/ash-marathon-prepare.sh "$PLAYLIST_PATH" "${{ steps.part.outputs.day }}" "$WORK_DIR"
+          echo "PROGRAM_SECONDS=$(cat "$WORK_DIR/program_seconds")" >> "$GITHUB_ENV"
+        env:
+          LOOP_LINEUP: "1"
+          BROADCAST_LABEL: Breast Cancer Marathon Broadcast
+
+      - name: Wait for the part start
+        if: steps.targets.outputs.go == 'true'
+        run: |
+          # Part b starts 3 s late so part a's run has released the ingest.
+          START=$(( ${{ steps.part.outputs.start_epoch }} + ${{ steps.part.outputs.part == 'b' && 3 || 0 }} ))
+          WAIT=$(( START - $(date -u +%s) ))
+          if [ "$WAIT" -gt 0 ]; then echo "On air at ${{ steps.part.outputs.start }}; waiting ${WAIT}s"; sleep "$WAIT"; else
+            echo "::warning::Ready $(( -WAIT / 60 )) min after the part start; going on air now until ${{ steps.part.outputs.end }}."; fi
+
+      - name: Stream until the part ends
+        id: stream
+        if: steps.targets.outputs.go == 'true'
+        run: |
+          echo "Watch on YouTube: ${{ steps.youtube.outputs.youtube_watch_url }}" | tee -a "$GITHUB_STEP_SUMMARY"
+          bash .github/scripts/ash-marathon-stream.sh "$WORK_DIR/concat.txt"
+        env:
+          STREAM_END_EPOCH: ${{ steps.part.outputs.end_epoch }}
+          YOUTUBE_RTMP_TARGET: ${{ steps.targets.outputs.youtube_target }}
+          X_RTMP_TARGET: ${{ steps.targets.outputs.x_target }}
+
+      - name: End the YouTube live event
+        if: steps.stream.outcome == 'success' && steps.part.outputs.part == 'b' && steps.youtube.outputs.youtube_broadcast_id != ''
+        continue-on-error: true
+        run: |
+          sleep 20
+          npx tsx scripts/ash-marathon/youtube-live.ts end
+        env:
+          YOUTUBE_BROADCAST_ID: ${{ steps.youtube.outputs.youtube_broadcast_id }}
+          YOUTUBE_OAUTH_CLIENT_ID: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID }}
+          YOUTUBE_OAUTH_CLIENT_SECRET: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET }}
+          YOUTUBE_OAUTH_REFRESH_TOKEN: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN }}

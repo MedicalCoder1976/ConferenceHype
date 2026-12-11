@@ -93,7 +93,7 @@ add_video() {
   fi
   [ -z "${LOCAL[$VIDEO_ID]:-}" ] && rm -f "$RAW"  # keep disk usage to normalized copies
   DUR="$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$OUT" | cut -d. -f1)"
-  if [ $((TOTAL + DUR)) -gt "$BLOCK_SECONDS" ]; then
+  if [ "${LOOP_LINEUP:-}" != "1" ] && [ $((TOTAL + DUR)) -gt "$BLOCK_SECONDS" ]; then
     echo "Skipping $VIDEO_ID: would overrun the block"; rm -f "$OUT"; echo "::endgroup::"; return 1
   fi
   TOTAL=$((TOTAL + DUR)); ADDED=$((ADDED + 1)); USED[$VIDEO_ID]=1
@@ -110,7 +110,9 @@ done < <(jq -r '.items[] | [.order, .video_id, (.title | gsub("[\t\n]"; " "))] |
 
 # Videos that could not be fetched leave a gap: fill it with other local
 # originals, in catalog order, preferring ones not in any other day's lineup.
-if [ $((BLOCK_SECONDS - TOTAL)) -gt 300 ] && [ "${#LOCAL[@]}" -gt 0 ] && [ -z "${MAX_ITEMS:-}" ]; then
+# LOOP_LINEUP=1 (Breast Cancer Marathon): no fill and no padding; the stream
+# loops this lineup instead (program_seconds tells it the cycle length).
+if [ "${LOOP_LINEUP:-}" != "1" ] && [ $((BLOCK_SECONDS - TOTAL)) -gt 300 ] && [ "${#LOCAL[@]}" -gt 0 ] && [ -z "${MAX_ITEMS:-}" ]; then
   echo "Filling $((BLOCK_SECONDS - TOTAL))s with other local originals"
   FILL=100
   for PASS in unscheduled scheduled; do
@@ -134,7 +136,8 @@ fi
 # Fill the rest of the 3 hours with the station's fallback loop so the stream
 # runs the full block and ends cleanly.
 REMAINING=$((BLOCK_SECONDS - TOTAL))
-if [ "$REMAINING" -gt 5 ] && [ -z "${MAX_ITEMS:-}" ]; then
+echo "$TOTAL" > "$WORK/program_seconds"
+if [ "${LOOP_LINEUP:-}" != "1" ] && [ "$REMAINING" -gt 5 ] && [ -z "${MAX_ITEMS:-}" ]; then
   echo "Padding ${REMAINING}s with $FALLBACK"
   normalize "$FALLBACK" "$WORK/norm/999-pad.mp4" -stream_loop -1 -t "$REMAINING"
   echo "file '$(realpath "$WORK/norm/999-pad.mp4")'" >> "$WORK/concat.txt"
@@ -143,7 +146,7 @@ fi
 echo "Program: ${TOTAL}s of video + padding; $(wc -l < "$WORK/lineup.tsv") videos"
 cat "$WORK/lineup.tsv"
 {
-  echo "### Hematology marathon broadcast lineup for $DAY"
+  echo "### ${BROADCAST_LABEL:-Hematology marathon broadcast} lineup for $DAY"
   echo ""
   echo "| # | Video | Minutes |"
   echo "|---|---|---|"
