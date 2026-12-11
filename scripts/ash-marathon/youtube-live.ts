@@ -84,7 +84,9 @@ async function main() {
     const all = await youtube<{ items?: (LiveBroadcast & { snippet?: { title?: string; scheduledStartTime?: string } })[] }>(
       token, "/liveBroadcasts?part=id,snippet,status,contentDetails&mine=true&maxResults=15");
     for (const item of all.items ?? []) console.log(`broadcast ${item.id} [${item.status?.lifeCycleStatus}] bound ${item.contentDetails?.boundStreamId}: ${item.snippet?.title}`);
-    for (const item of broadcasts.items ?? []) {
+    const candidates = [...(broadcasts.items ?? []), ...(all.items ?? []).filter((item) => !(broadcasts.items ?? []).some((b) => b.id === item.id))]
+      .filter((item) => ["ready", "testing"].includes(item.status?.lifeCycleStatus ?? ""));
+    for (const item of candidates) {
       const title = item.snippet?.title ?? "";
       const due = Date.parse(item.snippet?.scheduledStartTime ?? "") <= now;
       if (!/Marathon Broadcast/.test(title) || !due || !item.contentDetails?.boundStreamId || !active.has(item.contentDetails.boundStreamId)) continue;
