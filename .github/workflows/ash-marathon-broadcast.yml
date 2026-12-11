@@ -9,7 +9,7 @@ name: Hematology marathon broadcast
 #   09:00-12:00 CT  program-1   15:00-18:00 UTC   } (narrated program)
 #   12:00-15:00 CT  afternoon   18:00-21:00 UTC   } "Afternoon" YouTube event
 #   15:00-18:00 CT  program-2   21:00-00:00 UTC   } (narrated program)
-#   (Fri Dec 11: off air from 21:00 CT / 10 PM ET, no evening-2; Sat Dec 12:
+#   (Fri Dec 11 and Sat Dec 12: off air from 21:00 CT / 10 PM ET, no evening-2; Sat Dec 12:
 #   morning starts 05:00 CT / 6 AM ET, 4 hours. See blocks.ts.)
 #   18:00-21:00 CT  evening-1   00:00-03:00 UTC   } one 6-hour YouTube event,
 #   21:00-24:00 CT  evening-2   03:00-06:00 UTC   } two runs (6 h job limit)
