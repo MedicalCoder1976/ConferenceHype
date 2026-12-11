@@ -9,6 +9,8 @@ name: Hematology marathon broadcast
 #   09:00-12:00 CT  program-1   15:00-18:00 UTC   } (narrated program)
 #   12:00-15:00 CT  afternoon   18:00-21:00 UTC   } "Afternoon" YouTube event
 #   15:00-18:00 CT  program-2   21:00-00:00 UTC   } (narrated program)
+#   (Fri Dec 11: off air from 21:00 CT / 10 PM ET, no evening-2; Sat Dec 12:
+#   morning starts 05:00 CT / 6 AM ET, 4 hours. See blocks.ts.)
 #   18:00-21:00 CT  evening-1   00:00-03:00 UTC   } one 6-hour YouTube event,
 #   21:00-24:00 CT  evening-2   03:00-06:00 UTC   } two runs (6 h job limit)
 #
@@ -230,6 +232,7 @@ jobs:
         run: bash .github/scripts/ash-marathon-prepare.sh "$PLAYLIST_PATH" "${{ steps.block.outputs.date }}" "$WORK_DIR"
         env:
           MAX_ITEMS: ${{ inputs.dry_run && '2' || '' }}
+          BLOCK_SECONDS: ${{ steps.block.outputs.seconds || '10800' }}
 
       - name: Wait for the block start
         if: steps.targets.outputs.go == 'true' && inputs.dry_run != true
@@ -254,6 +257,7 @@ jobs:
           if [ "${{ inputs.dry_run }}" = "true" ]; then ls -la "$WORK_DIR/dry-run"; ffprobe -hide_banner "$WORK_DIR/dry-run/youtube.flv"; fi
         env:
           STREAM_END_EPOCH: ${{ steps.block.outputs.end_epoch }}
+          BLOCK_SECONDS: ${{ steps.block.outputs.seconds || '10800' }}
           YOUTUBE_RTMP_TARGET: ${{ steps.targets.outputs.youtube_target }}
           X_RTMP_TARGET: ${{ steps.targets.outputs.x_target }}
 

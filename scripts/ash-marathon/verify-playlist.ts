@@ -71,7 +71,7 @@ assert.ok(bigDays.every((d) => !d.includes_reruns && d.program_seconds > BLOCK_S
 const iso = (d: Date | null) => d?.toISOString().replace(".000", "");
 const times = Object.fromEntries(BLOCKS.filter((b) => !b.onlyDates).map((b) => { const t = blockTimes(b, "2026-12-12"); return [b.id, [iso(t.start), iso(t.end)]]; }));
 assert.deepEqual(times, {
-  morning: ["2026-12-12T12:00:00Z", "2026-12-12T15:00:00Z"],
+  morning: ["2026-12-12T11:00:00Z", "2026-12-12T15:00:00Z"], // Sat Dec 12 starts at 6 AM Eastern
   "program-1": ["2026-12-12T15:00:00Z", "2026-12-12T18:00:00Z"],
   afternoon: ["2026-12-12T18:00:00Z", "2026-12-12T21:00:00Z"],
   "program-2": ["2026-12-12T21:00:00Z", "2026-12-13T00:00:00Z"],
@@ -83,8 +83,12 @@ assert.equal(resolveBlock("morning", new Date("2026-12-11T10:00:00Z")).date, "20
 assert.equal(resolveBlock("morning", new Date("2026-12-11T10:00:00Z")).title, "Hematology Marathon Broadcast Day 1, Morning | ConferenceHype");
 assert.equal(resolveBlock("morning", new Date("2026-12-12T10:00:00Z")).date, "2026-12-12");
 assert.equal(resolveBlock("evening-2", new Date("2026-12-13T01:00:00Z")).date, "2026-12-12", "01:00 UTC Dec 13 is 7 PM Central Dec 12, evening-2's prep");
+// Fri Dec 11 goes off air at 10 PM Eastern: no evening-2, and evening-1 ends its event.
+assert.equal(resolveBlock("evening-2", new Date("2026-12-12T02:00:00Z")).go, false, "no Friday evening-2");
+assert.equal(resolveBlock("evening-1", new Date("2026-12-12T00:30:00Z")).endsEvent, true, "Friday evening event ends at 10 PM Eastern");
+assert.equal(resolveBlock("evening-1", new Date("2026-12-13T00:30:00Z")).endsEvent, false, "Saturday's evening event spans both runs");
 assert.equal(resolveBlock("evening-2", new Date("2026-12-16T02:40:00Z")).date, "2026-12-15");
-assert.equal(resolveBlock("evening-2", new Date("2026-12-16T02:40:00Z")).title, "Hematology Marathon Broadcast Day 5, Evening | ConferenceHype");
+assert.equal(resolveBlock("evening-2", new Date("2026-12-16T02:40:00Z")).title, "Hematology Marathon Broadcast #ASH2026 Day 5, Evening | ConferenceHype");
 assert.equal(resolveBlock("evening-1", new Date("2026-12-14T22:00:00Z")).title, resolveBlock("evening-2", new Date("2026-12-15T01:00:00Z")).title, "both evening runs share one event");
 // A queued duplicate that starts after its block ended does nothing.
 assert.equal(resolveBlock("morning", new Date("2026-12-12T15:01:00Z")).go, false);
@@ -97,7 +101,7 @@ assert.equal(blockTimes(BLOCKS.find((b) => b.id === "program-2")!, "2026-12-12")
 if (hasProgram("2026-12-12", "program-1")) {
   assert.equal(resolveBlock("program-1", new Date("2026-12-12T13:00:00Z")).date, "2026-12-12");
   assert.equal(resolveBlock("program-1", new Date("2026-12-12T13:00:00Z")).go, true);
-  assert.equal(resolveBlock("program-1", new Date("2026-12-12T13:00:00Z")).title, "Hematology Marathon Broadcast Day 2, Morning | ConferenceHype", "program-1 continues the morning event");
+  assert.equal(resolveBlock("program-1", new Date("2026-12-12T13:00:00Z")).title, "Hematology Marathon Broadcast #ASH2026 Day 2, Morning | ConferenceHype", "program-1 continues the morning event");
   assert.equal(resolveBlock("morning", new Date("2026-12-12T10:00:00Z")).endsEvent, false, "Saturday morning event runs on into program-1");
 }
 assert.equal(resolveBlock("morning", new Date("2026-12-12T14:55:00Z")).go, false, "under 10 min of air left");

@@ -36,9 +36,20 @@ export const BLOCKS: Block[] = [
   { id: "program-1", startEt: "09:00", hours: 3, event: "morning", eventLabel: "Morning", endsEvent: true, program: true },
   { id: "afternoon", startEt: "12:00", hours: 3, event: "afternoon", eventLabel: "Afternoon", endsEvent: true, followedBy: "program-2" },
   { id: "program-2", startEt: "15:00", hours: 3, event: "afternoon", eventLabel: "Afternoon", endsEvent: true, program: true },
-  { id: "evening-1", startEt: "18:00", hours: 3, event: "evening", eventLabel: "Evening", endsEvent: false },
+  { id: "evening-1", startEt: "18:00", hours: 3, event: "evening", eventLabel: "Evening", endsEvent: false, followedBy: "evening-2" },
   { id: "evening-2", startEt: "21:00", hours: 3, event: "evening", eventLabel: "Evening", endsEvent: true }
 ];
+
+/** Blocks that do not air on a given date (Central). Fri Dec 11: off air from 10 PM Eastern. */
+export const SKIPPED_BLOCKS: Record<string, BlockId[]> = { "2026-12-11": ["evening-2"] };
+/** Per-date changes to a block's start and length. Sat Dec 12: on air from 6 AM Eastern (5 AM Central). */
+export const BLOCK_OVERRIDES: Record<string, Partial<Record<BlockId, { startEt: string; hours: number }>>> = {
+  "2026-12-12": { morning: { startEt: "05:00", hours: 4 } }
+};
+/** Hashtag in the event titles from Sat Dec 12 on. */
+const TITLE_TAG_FROM = "2026-12-12";
+
+const skipped = (date: string, id: BlockId) => (SKIPPED_BLOCKS[date] ?? []).includes(id);
 
 /** Human-readable schedule, written into playlist.json. */
 export const AIR_SCHEDULE =
@@ -50,14 +61,16 @@ export const PREP_WINDOW_MS = 150 * 60 * 1000;
 export const MIN_AIR_MS = 10 * 60 * 1000;
 
 export function blockTimes(block: Block, etDate: string) {
-  const start = new Date(`${etDate}T${block.startEt}:00${CT_OFFSET}`);
-  const end = new Date(start.getTime() + block.hours * 3600 * 1000);
+  const override = BLOCK_OVERRIDES[etDate]?.[block.id];
+  const start = new Date(`${etDate}T${override?.startEt ?? block.startEt}:00${CT_OFFSET}`);
+  const end = new Date(start.getTime() + (override?.hours ?? block.hours) * 3600 * 1000);
   return { start, end };
 }
 
 export function eventTitle(block: Block, etDate: string) {
   const day = MEETING_DAYS.indexOf(etDate) + 1;
-  return `${BROADCAST_NAME} Day ${day}, ${block.eventLabel} | ConferenceHype`.slice(0, 100);
+  const tag = etDate >= TITLE_TAG_FROM ? " #ASH2026" : "";
+  return `${BROADCAST_NAME}${tag} Day ${day}, ${block.eventLabel} | ConferenceHype`.slice(0, 100);
 }
 
 /**
@@ -71,13 +84,18 @@ export function resolveBlock(blockId: string, now: Date, etDate?: string) {
   for (const date of dates) {
     if (!MEETING_DAYS.includes(date)) throw new Error(`${date} is not a meeting day (${MEETING_DAYS.join(", ")}).`);
     if (block.onlyDates && !block.onlyDates.includes(date)) continue;
+    if (skipped(date, block.id)) continue;
     const { start, end } = blockTimes(block, date);
     if (block.program && !hasProgram(date, block.id) && !etDate) continue;
     const due = now.getTime() >= start.getTime() - PREP_WINDOW_MS && now.getTime() <= end.getTime() - MIN_AIR_MS
       && (!block.program || hasProgram(date, block.id));
     if (due || etDate) {
       // The morning/afternoon event runs on into its program when the day has one.
-      const endsEvent = block.followedBy ? !hasProgram(date, block.followedBy) : block.endsEvent;
+      // An event also ends early when the block that would continue it is skipped.
+      const follower = block.followedBy;
+      const endsEvent = follower
+        ? skipped(date, follower) || (follower.startsWith("program") && !hasProgram(date, follower))
+        : block.endsEvent;
       return { go: due, block, date, dayNumber: MEETING_DAYS.indexOf(date) + 1, start, end, endsEvent, title: eventTitle(block, date) };
     }
   }
@@ -99,6 +117,7 @@ if (process.argv[2] === "resolve") {
     event: r.block.event,
     ends_event: String(r.endsEvent),
     program: String(Boolean(r.block.program)),
+    seconds: r.start && r.end ? String(Math.round((r.end.getTime() - r.start.getTime()) / 1000)) : "",
     title: r.title
   };
   for (const [k, v] of Object.entries(lines)) console.log(`${k}=${v}`);
