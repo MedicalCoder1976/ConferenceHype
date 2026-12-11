@@ -59,6 +59,7 @@ concurrency:
 
 permissions:
   contents: read
+  actions: read   # download the channel's original Story renders (artifacts)
 
 jobs:
   broadcast:
@@ -173,6 +174,19 @@ jobs:
           fi
         env:
           YTDLP_COOKIES: ${{ secrets.YTDLP_COOKIES }}
+
+      # YouTube blocks downloads from GitHub's runners (HTTP 429/403), so use
+      # the original renders kept as artifacts by meeting-watch-broadcast.yml
+      # (14 days) first; only videos not found there are fetched from YouTube.
+      - name: Collect original renders from this repo's artifacts
+        if: steps.targets.outputs.go == 'true'
+        run: |
+          bash .github/scripts/ash-marathon-local-videos.sh "$PLAYLIST_PATH" "$WORK_DIR/local"
+          echo "LOCAL_INDEX=$WORK_DIR/local/index.tsv" >> "$GITHUB_ENV"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
 
       - name: Download and normalize the day's videos
         if: steps.targets.outputs.go == 'true'

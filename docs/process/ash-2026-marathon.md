@@ -84,8 +84,19 @@ committed file each morning.
 5. **Dry run**: Actions → *Hematology marathon broadcast* → Run workflow with
    `dry_run` checked (any block). It downloads and normalizes the first two videos of Day 1
    and streams 60 seconds to a local file. Nothing goes public.
-6. If the dry run's download fails with *"Sign in to confirm you're not a
-   bot"*, YouTube is blocking the GitHub runner. Export cookies for a YouTube
+6. **Where the videos come from.** YouTube blocks downloads from GitHub's
+   runners (the Dec 11 dry run got HTTP 429/403 on every request). So each
+   run first collects the channel's original Story renders from this repo's
+   own Actions artifacts (`meeting-watch-narration-review`, kept 14 days) and
+   matches them to their YouTube ids via Supabase
+   (`.github/scripts/ash-marathon-local-videos.sh`). Only videos not found
+   there are downloaded from YouTube; after 3 failures in a row it stops
+   trying, and any gap is filled with other local originals (ones not
+   scheduled on other days first), then the fallback loop. Older videos
+   (hour-long broadcasts, journal clubs) exist only on YouTube, so days whose
+   lineups are mostly older content need the cookies below to air as listed.
+   If the dry run's download fails with *"Sign in to confirm you're not a
+   bot"* or HTTP 429, YouTube is blocking the GitHub runner. Export cookies for a YouTube
    account (Netscape `cookies.txt` format) and save the file's contents as the
    repository secret `YTDLP_COOKIES`, then repeat the dry run.
 

@@ -6,6 +6,8 @@
 #
 # Usage: ash-marathon-prepare.sh PLAYLIST_JSON DAY_DATE WORK_DIR
 # Env:   BLOCK_SECONDS (default 10800), YTDLP_COOKIES_FILE (optional),
+#        LOCAL_INDEX (optional, from ash-marathon-local-videos.sh: original
+#        renders used instead of downloading from YouTube),
 #        MAX_ITEMS (optional, for dry runs)
 set -euo pipefail
 
@@ -40,48 +42,92 @@ LIMIT="${MAX_ITEMS:-100000}"
 COOKIES=()
 if [ -n "${YTDLP_COOKIES_FILE:-}" ] && [ -s "${YTDLP_COOKIES_FILE}" ]; then COOKIES=(--cookies "$YTDLP_COOKIES_FILE"); fi
 
+# Local originals (from ash-marathon-local-videos.sh): videoId -> path.
+declare -A LOCAL=()
+if [ -n "${LOCAL_INDEX:-}" ] && [ -s "${LOCAL_INDEX}" ]; then
+  while IFS=$'\t' read -r V P; do [ -s "$P" ] && LOCAL["$V"]="$P"; done < "$LOCAL_INDEX"
+fi
+echo "${#LOCAL[@]} videos available locally (own renders); the rest come from YouTube"
+
 : > "$WORK/concat.txt"
 : > "$WORK/lineup.tsv"
 TOTAL=0
-INDEX=0
-while IFS=$'\t' read -r ORDER VIDEO_ID TITLE; do
-  INDEX=$((INDEX + 1))
-  [ "$INDEX" -gt "$LIMIT" ] && break
+ADDED=0
+declare -A USED=()
+YT_FAILS=0        # consecutive YouTube download failures
+YT_GIVE_UP=3      # after this many in a row, YouTube is blocking us: stop trying
+
+# add_video ORDER VIDEO_ID TITLE: get the video (local original first, then
+# YouTube), normalize it and append it to the program if it fits.
+add_video() {
+  local ORDER="$1" VIDEO_ID="$2" TITLE="$3" RAW="" OUT DUR
+  [ -n "${USED[$VIDEO_ID]:-}" ] && return 1
   echo "::group::[$ORDER] $TITLE ($VIDEO_ID)"
-  RAW=""
-  for attempt in 1 2 3; do
-    if yt-dlp --no-progress --no-playlist "${COOKIES[@]}" \
-        -f "bv*[height<=720]+ba/b[height<=720]/bv*+ba/b" --merge-output-format mkv \
-        -o "$WORK/raw/$VIDEO_ID.%(ext)s" "https://www.youtube.com/watch?v=$VIDEO_ID"; then
-      RAW="$(ls "$WORK/raw/$VIDEO_ID".* 2>/dev/null | head -n 1 || true)"
-      [ -n "$RAW" ] && break
+  if [ -n "${LOCAL[$VIDEO_ID]:-}" ]; then
+    RAW="${LOCAL[$VIDEO_ID]}"; echo "Using the original render from this repo's artifacts"
+  elif [ "$YT_FAILS" -ge "$YT_GIVE_UP" ]; then
+    echo "::warning::Skipping $VIDEO_ID ($TITLE): not available locally and YouTube is blocking downloads"
+    echo "::endgroup::"; return 1
+  else
+    for attempt in 1 2; do
+      if yt-dlp --no-progress --no-playlist "${COOKIES[@]}" \
+          -f "bv*[height<=720]+ba/b[height<=720]/bv*+ba/b" --merge-output-format mkv \
+          -o "$WORK/raw/$VIDEO_ID.%(ext)s" "https://www.youtube.com/watch?v=$VIDEO_ID"; then
+        RAW="$(ls "$WORK/raw/$VIDEO_ID".* 2>/dev/null | head -n 1 || true)"
+        [ -n "$RAW" ] && break
+      fi
+      [ "$attempt" -lt 2 ] && { echo "Download attempt $attempt failed; retrying in 20s" >&2; sleep 20; }
+    done
+    if [ -z "$RAW" ]; then
+      YT_FAILS=$((YT_FAILS + 1))
+      [ "$YT_FAILS" -eq "$YT_GIVE_UP" ] && echo "::warning::$YT_GIVE_UP YouTube downloads failed in a row; using only local originals from here on. Add the YTDLP_COOKIES secret to fix (docs/process/ash-2026-marathon.md)."
+      echo "::warning::Skipping $VIDEO_ID ($TITLE): download failed"
+      echo "::endgroup::"; return 1
     fi
-    echo "Download attempt $attempt failed; retrying in $((attempt * 20))s" >&2
-    sleep $((attempt * 20))
-  done
-  if [ -z "$RAW" ]; then
-    echo "::warning::Skipping $VIDEO_ID ($TITLE): download failed after 3 attempts"
-    echo "::endgroup::"; continue
+    YT_FAILS=0
   fi
   OUT="$WORK/norm/$(printf '%03d' "$ORDER")-$VIDEO_ID.mp4"
   if ! normalize "$RAW" "$OUT"; then
     echo "::warning::Skipping $VIDEO_ID ($TITLE): ffmpeg normalize failed"
-    rm -f "$RAW"; echo "::endgroup::"; continue
+    [ -z "${LOCAL[$VIDEO_ID]:-}" ] && rm -f "$RAW"; echo "::endgroup::"; return 1
   fi
-  rm -f "$RAW"  # keep runner disk usage to the normalized copies only
+  [ -z "${LOCAL[$VIDEO_ID]:-}" ] && rm -f "$RAW"  # keep disk usage to normalized copies
   DUR="$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$OUT" | cut -d. -f1)"
   if [ $((TOTAL + DUR)) -gt "$BLOCK_SECONDS" ]; then
-    echo "::warning::Skipping $VIDEO_ID: would overrun the block"; rm -f "$OUT"; echo "::endgroup::"; continue
+    echo "Skipping $VIDEO_ID: would overrun the block"; rm -f "$OUT"; echo "::endgroup::"; return 1
   fi
-  TOTAL=$((TOTAL + DUR))
+  TOTAL=$((TOTAL + DUR)); ADDED=$((ADDED + 1)); USED[$VIDEO_ID]=1
   echo "file '$(realpath "$OUT")'" >> "$WORK/concat.txt"
   printf '%s\t%s\t%s\t%s\n' "$ORDER" "$VIDEO_ID" "$DUR" "$TITLE" >> "$WORK/lineup.tsv"
   echo "OK: ${DUR}s, running total ${TOTAL}s"
   echo "::endgroup::"
+}
+
+while IFS=$'\t' read -r ORDER VIDEO_ID TITLE; do
+  [ "$ADDED" -ge "$LIMIT" ] && break
+  add_video "$ORDER" "$VIDEO_ID" "$TITLE" || true
 done < <(jq -r '.items[] | [.order, .video_id, (.title | gsub("[\t\n]"; " "))] | @tsv' "$WORK/day.json")
 
+# Videos that could not be fetched leave a gap: fill it with other local
+# originals, in catalog order, preferring ones not in any other day's lineup.
+if [ $((BLOCK_SECONDS - TOTAL)) -gt 300 ] && [ "${#LOCAL[@]}" -gt 0 ] && [ -z "${MAX_ITEMS:-}" ]; then
+  echo "Filling $((BLOCK_SECONDS - TOTAL))s with other local originals"
+  FILL=100
+  for PASS in unscheduled scheduled; do
+    while IFS=$'\t' read -r VIDEO_ID TITLE; do
+      [ $((BLOCK_SECONDS - TOTAL)) -le 300 ] && break
+      [ -n "${LOCAL[$VIDEO_ID]:-}" ] || continue
+      FILL=$((FILL + 1))
+      add_video "$FILL" "$VIDEO_ID" "$TITLE" || true
+    done < <(jq -r --arg d "$DAY" --arg pass "$PASS" '
+      ([.days[] | select(.date != $d) | .items[].video_id]) as $other
+      | .catalog[] | select((.video_id as $v | any($other[]; . == $v)) == ($pass == "scheduled"))
+      | [.video_id, (.title | gsub("[\t\n]"; " "))] | @tsv' "$PLAYLIST")
+  done
+fi
+
 if [ "$TOTAL" -eq 0 ] && [ -z "${MAX_ITEMS:-}" ]; then
-  echo "::error::No video could be downloaded for $DAY. If yt-dlp reported 'Sign in to confirm you're not a bot', add a YTDLP_COOKIES secret (see docs/process/ash-2026-marathon.md)."
+  echo "::error::No video is available for $DAY: none locally and YouTube blocked every download. Add the YTDLP_COOKIES secret (see docs/process/ash-2026-marathon.md)."
   exit 1
 fi
 
