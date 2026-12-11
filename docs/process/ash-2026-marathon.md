@@ -17,16 +17,17 @@ ConferenceHype YouTube channel and X, every day of the ASH meeting.
 
 ## Schedule
 
-Every meeting day, Dec 12-15 (US Eastern; UTC-5 in December):
+Every meeting day, Dec 12-15, in New Orleans time (the meeting is in New
+Orleans; US Central, UTC-6 in December):
 
-| Eastern | UTC | What | YouTube event |
+| New Orleans (CT) | UTC | What | YouTube event |
 |---|---|---|---|
-| 6:00-9:00 AM | 11:00-14:00 | morning block | "Hematology Marathon Broadcast Day N, Morning \| ConferenceHype" |
-| 9:00 AM-12:00 PM | 14:00-17:00 | **free** (separate 3-hour program) | - |
-| 12:00-3:00 PM | 17:00-20:00 | afternoon block | "... Day N, Afternoon \| ConferenceHype" |
-| 3:00-6:00 PM | 20:00-23:00 | **free** (separate 3-hour program) | - |
-| 6:00-9:00 PM | 23:00-02:00 (+1) | evening-1 | "... Day N, Evening \| ConferenceHype" (one 6-hour event) |
-| 9:00 PM-12:00 AM | 02:00-05:00 (+1) | evening-2 | same evening event |
+| 6:00-9:00 AM | 12:00-15:00 | morning block | "Hematology Marathon Broadcast Day N, Morning \| ConferenceHype" |
+| 9:00 AM-12:00 PM | 15:00-18:00 | **free** (separate 3-hour program) | - |
+| 12:00-3:00 PM | 18:00-21:00 | afternoon block | "... Day N, Afternoon \| ConferenceHype" |
+| 3:00-6:00 PM | 21:00-00:00 (+1) | **free** (separate 3-hour program) | - |
+| 6:00-9:00 PM | 00:00-03:00 (+1) | evening-1 | "... Day N, Evening \| ConferenceHype" (one 6-hour event) |
+| 9:00 PM-12:00 AM | 03:00-06:00 (+1) | evening-2 | same evening event |
 
 - Each block plays the day's lineup from the top (about 3 hours, padded to
   exactly 3 hours), so the evening event plays it twice. Every run stops at
@@ -35,8 +36,8 @@ Every meeting day, Dec 12-15 (US Eastern; UTC-5 in December):
   event has auto-stop off so the hand-over at 9 PM does not end it; evening-2
   ends it at midnight.
 - Cron (UTC), each every 20 minutes from 2 h to 20 min before its block:
-  morning `*/20 9,10 12-15 12 *`, afternoon `*/20 15,16 12-15 12 *`,
-  evening-1 `*/20 21,22 12-15 12 *`, evening-2 `*/20 0,1 13-16 12 *`.
+  morning `*/20 10,11 12-15 12 *`, afternoon `*/20 16,17 12-15 12 *`,
+  evening-1 `*/20 22,23 12-15 12 *`, evening-2 `*/20 1,2 13-16 12 *`.
   GitHub delays or drops scheduled runs in this repo, so there are six
   firings per block. Firings of one block run one at a time, and a run that
   starts after its block has ended does nothing.
@@ -93,7 +94,7 @@ committed file each morning.
 - Watch links: in each run's summary and its *Set up the block's YouTube
   live event* step.
 - A block that failed: dispatch the broadcast workflow with that `block`
-  (and `date` in Eastern time) while it is due; it goes on air at once, in
+  (and `date` in New Orleans time) while it is due; it goes on air at once, in
   the same YouTube event, and stops at the block's end.
 - The stream reconnects on its own after a dropped connection; if X drops,
   YouTube keeps streaming, and the reverse.

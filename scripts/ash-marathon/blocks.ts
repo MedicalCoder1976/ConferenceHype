@@ -1,4 +1,5 @@
-// The Hematology Marathon Broadcast's daily air blocks, in US Eastern time.
+// The Hematology Marathon Broadcast's daily air blocks, in New Orleans time
+// (US Central; the meeting is in New Orleans).
 // Each meeting day (Dec 12-15, 2026):
 //
 //   06:00-09:00  morning      own YouTube live event
@@ -9,18 +10,18 @@
 //   21:00-24:00  evening-2    } 3-hour runs (GitHub caps a job at 6 hours)
 //
 // Every block plays that day's lineup from playlist.json from the top; the
-// evening event therefore plays it twice. Eastern time in December is
-// UTC-5 (no DST change during the meeting).
+// evening event therefore plays it twice. Central time in December is
+// UTC-6 (no DST change during the meeting).
 //
 // CLI (used by the workflow):
-//   npx tsx scripts/ash-marathon/blocks.ts resolve <block> [now ISO] [ET date]
+//   npx tsx scripts/ash-marathon/blocks.ts resolve <block> [now ISO] [Central date]
 // prints KEY=VALUE lines: date, day_number, start, end, event, title, ...
 // Exits 0 with go=false when the block is not due (outside its window).
 
 import { MEETING_DAYS } from "./schedule";
 
 export const BROADCAST_NAME = "Hematology Marathon Broadcast";
-const ET_OFFSET = "-05:00";
+const CT_OFFSET = "-06:00";
 
 export type BlockId = "morning" | "afternoon" | "evening-1" | "evening-2";
 export type Block = { id: BlockId; startEt: string; hours: number; event: "morning" | "afternoon" | "evening"; eventLabel: string; endsEvent: boolean };
@@ -34,7 +35,7 @@ export const BLOCKS: Block[] = [
 
 /** Human-readable schedule, written into playlist.json. */
 export const AIR_SCHEDULE =
-  "Daily Dec 12-15, US Eastern: 6-9 AM (own YouTube event), 12-3 PM (own event), 6 PM-12 AM (one event, two 3-hour runs). 9 AM-12 PM and 3-6 PM are left free for separate programs.";
+  "Daily Dec 12-15, New Orleans time (US Central): 6-9 AM (own YouTube event), 12-3 PM (own event), 6 PM-12 AM (one event, two 3-hour runs). 9 AM-12 PM and 3-6 PM are left free for separate programs.";
 
 /** How long before a block's start a run may begin preparing (download + normalize). */
 export const PREP_WINDOW_MS = 150 * 60 * 1000;
@@ -42,7 +43,7 @@ export const PREP_WINDOW_MS = 150 * 60 * 1000;
 export const MIN_AIR_MS = 10 * 60 * 1000;
 
 export function blockTimes(block: Block, etDate: string) {
-  const start = new Date(`${etDate}T${block.startEt}:00${ET_OFFSET}`);
+  const start = new Date(`${etDate}T${block.startEt}:00${CT_OFFSET}`);
   const end = new Date(start.getTime() + block.hours * 3600 * 1000);
   return { start, end };
 }
