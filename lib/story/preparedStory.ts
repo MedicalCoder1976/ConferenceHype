@@ -3,6 +3,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { z } from "zod";
 import { broadcastDisclaimer } from "@/lib/generation/disclaimers";
 import type { Segment } from "@/lib/types";
+import { storyPersona } from "@/lib/story/storyVoice";
 
 export const storyInputSchema = z.object({
   title: z.string().trim().min(8).max(100),
@@ -104,6 +105,7 @@ export function parsePreparedStory(input: StoryInput) {
 export function preparedStorySegments(story: ReturnType<typeof parsePreparedStory>): Segment[] {
   const now = new Date().toISOString();
   let sequence = 0;
+  const voice = storyPersona(story.sourceHash);
   const makeSegment = (title: string, script: string, flags: string[]): Segment => {
     sequence += 1;
     return {
@@ -112,8 +114,7 @@ export function preparedStorySegments(story: ReturnType<typeof parsePreparedStor
       summary: script,
       script,
       contentType: "media_roundup",
-      personaId: "luna-vale",
-      personaName: "Luna Vale",
+      ...voice,
       hypeLevel: "restrained",
       language: "English",
       status: "approved",

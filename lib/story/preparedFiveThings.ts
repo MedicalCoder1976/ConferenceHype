@@ -3,6 +3,7 @@ import { z } from "zod";
 import { buildFiveThingsSearchTitle, FIVE_THINGS_SPECIALTIES, FIVE_THINGS_ITEM_HEADING } from "@/lib/story/fiveThingsConfig";
 import { buildFiveThingsDisclaimer } from "@/lib/story/fiveThingsDisclaimer";
 import type { Segment } from "@/lib/types";
+import { storyPersona } from "@/lib/story/storyVoice";
 
 export const fiveThingsInputSchema = z.object({
   specialty: z.enum(FIVE_THINGS_SPECIALTIES),
@@ -106,6 +107,7 @@ export function parsePreparedFiveThings(input: FiveThingsInput) {
 export function preparedFiveThingsSegments(prepared: ReturnType<typeof parsePreparedFiveThings>): Segment[] {
   const now = new Date().toISOString();
   let sequence = 0;
+  const voice = storyPersona(prepared.sourceHash);
   const makeSegment = ({ title, script, sourceUrl, flags }: { title: string; script: string; sourceUrl?: string; flags: string[] }): Segment => {
     sequence += 1;
     return {
@@ -114,8 +116,7 @@ export function preparedFiveThingsSegments(prepared: ReturnType<typeof parsePrep
       summary: script,
       script,
       contentType: "media_roundup",
-      personaId: "luna-vale",
-      personaName: "Luna Vale",
+      ...voice,
       hypeLevel: "restrained",
       language: "English",
       status: "approved",
