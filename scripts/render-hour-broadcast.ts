@@ -968,8 +968,9 @@ async function buildMeetingWatchCards(): Promise<{ cards: Card[]; unusedApproved
     const persona = personaId ? getPersona(personaId) : undefined;
     if (personaId && persona?.id !== personaId) throw new Error(`Unknown personaId "${personaId}" in ${process.env.STORY_FILE}.`);
     // Segments air back to back inside a continuous program, so drop the
-    // between-card music transitions and keep only the narration.
-    const segments = preparedStorySegments(story).map((segment) => {
+    // between-card music transitions and the per-story "subscribe" closing
+    // card (the program's own narration invites viewers now and then).
+    const segments = preparedStorySegments(story).filter((segment) => !segment.riskFlags.includes("prepared_closing")).map((segment) => {
       const riskFlags = segment.riskFlags.filter((flag) => !flag.startsWith("prepared_transition:"));
       return persona && !riskFlags.includes("prepared_disclaimer")
         ? { ...segment, riskFlags, personaId: persona.id, personaName: persona.name }
