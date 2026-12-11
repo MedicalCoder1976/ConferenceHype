@@ -1,4 +1,4 @@
-name: ASH 2026 marathon playlist
+name: Hematology marathon broadcast playlist
 
 # Lists every public upload on the ConferenceHype YouTube channel, orders it
 # (ASH coverage, then hematology, then everything else; newest first) and
@@ -76,7 +76,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add "$PLAYLIST_PATH"
           if git diff --cached --quiet; then echo "Playlist unchanged."; exit 0; fi
-          git commit -m "Build ASH 2026 marathon playlist from the YouTube channel"
+          git commit -m "Build Hematology marathon broadcast playlist from the YouTube channel"
           for attempt in 1 2 3 4; do
             git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
             sleep $((attempt * 5))

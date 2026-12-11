@@ -1,4 +1,6 @@
-# ASH 2026 marathon broadcast (Dec 12-15)
+# Hematology marathon broadcast (ASH meeting, Dec 12-15, 2026)
+
+Public name on YouTube: "Hematology Marathon Broadcast Day N | ConferenceHype".
 
 Three continuous hours of ConferenceHype videos, back to back, live on the
 ConferenceHype YouTube channel and X, every day of the ASH meeting.
@@ -59,9 +61,9 @@ committed file each morning.
    `X_STREAM_KEY`. Depending on the account, X may need a broadcast created
    for that source in Producer, or a "Go live" click once the preview appears
    at 14:00 UTC. Without these secrets the stream goes to YouTube only.
-4. **Build the playlist**: Actions → *ASH 2026 marathon playlist* → Run
+4. **Build the playlist**: Actions → *Hematology marathon broadcast playlist* → Run
    workflow. It commits `playlist.json`; review the lineup in the run summary.
-5. **Dry run**: Actions → *ASH 2026 marathon broadcast* → Run workflow with
+5. **Dry run**: Actions → *Hematology marathon broadcast* → Run workflow with
    `dry_run` checked. It downloads and normalizes the first two videos of Day 1
    and streams 60 seconds to a local file. Nothing goes public.
 6. If the dry run's download fails with *"Sign in to confirm you're not a

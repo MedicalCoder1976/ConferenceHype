@@ -97,7 +97,7 @@ fi
 echo "Program: ${TOTAL}s of video + padding; $(wc -l < "$WORK/lineup.tsv") videos"
 cat "$WORK/lineup.tsv"
 {
-  echo "### ASH marathon lineup for $DAY"
+  echo "### Hematology marathon broadcast lineup for $DAY"
   echo ""
   echo "| # | Video | Minutes |"
   echo "|---|---|---|"

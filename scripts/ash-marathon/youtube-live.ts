@@ -7,7 +7,7 @@
 // broadcast instead of creating a duplicate.
 //
 // Env: YOUTUBE_OAUTH_* (scope https://www.googleapis.com/auth/youtube)
-//      DAY_LABEL, DAY_DATE, PLAYLIST_PATH, GITHUB_OUTPUT
+//      DAY_DATE, PLAYLIST_PATH, GITHUB_OUTPUT
 //      AIR_START (ISO), FORCE=1 to air again after today's broadcast completed
 //      YOUTUBE_STREAM_KEY (optional) reuse an existing Studio stream key
 //
@@ -16,9 +16,11 @@
 // group runs them one at a time. If today's broadcast is already live or
 // complete, this prints already_aired=true and the workflow stops there.
 import { appendFile, readFile } from "node:fs/promises";
+import { MEETING_DAYS } from "./schedule";
 
 const API = "https://www.googleapis.com/youtube/v3";
-const STREAM_TITLE = "ConferenceHype ASH 2026 marathon";
+export const BROADCAST_NAME = "Hematology Marathon Broadcast";
+const STREAM_TITLE = `ConferenceHype ${BROADCAST_NAME}`;
 
 type LiveStream = { id: string; snippet?: { title?: string }; cdn?: { ingestionInfo?: { ingestionAddress?: string; streamName?: string } } };
 type LiveBroadcast = { id: string; snippet?: { title?: string }; status?: { lifeCycleStatus?: string }; contentDetails?: { boundStreamId?: string } };
@@ -50,14 +52,17 @@ async function output(name: string, value: string, secret = false) {
 }
 
 async function main() {
-  const label = process.env.DAY_LABEL ?? "ASH 2026";
   const date = process.env.DAY_DATE ?? new Date().toISOString().slice(0, 10);
+  // The public name comes from here, not from the playlist's day labels, so a
+  // playlist built before the rename still airs under the current name.
+  const dayNumber = MEETING_DAYS.indexOf(date) + 1;
+  const label = dayNumber > 0 ? `${BROADCAST_NAME} Day ${dayNumber}` : BROADCAST_NAME;
   const playlist = JSON.parse(await readFile(process.env.PLAYLIST_PATH ?? "content/broadcasts/ash-2026-marathon/playlist.json", "utf8")) as {
     days: { date: string; items: { order: number; title: string; url: string }[] }[];
   };
   const day = playlist.days.find((d) => d.date === date);
   const token = await accessToken();
-  const title = `${label} | ConferenceHype 3-Hour Hematology Marathon`.slice(0, 100);
+  const title = `${label} | ConferenceHype`.slice(0, 100);
   const existing = await youtube<{ items?: LiveBroadcast[] }>(token, "/liveBroadcasts?part=id,snippet,status,contentDetails&mine=true&maxResults=50");
   const today = (existing.items ?? []).filter((b) => b.snippet?.title === title);
   const done = today.find((b) => ["live", "liveStarting", "complete"].includes(b.status?.lifeCycleStatus ?? ""));
@@ -93,7 +98,7 @@ async function main() {
   if (!broadcast) {
     const lineup = (day?.items ?? []).map((item) => `${item.order}. ${item.title}`).join("\n");
     const description = [
-      `Three hours of ConferenceHype coverage, back to back, for ${label}.`,
+      `${label}: three hours of ConferenceHype hematology coverage, back to back.`,
       "",
       lineup ? `Today's lineup:\n${lineup}` : "",
       "",

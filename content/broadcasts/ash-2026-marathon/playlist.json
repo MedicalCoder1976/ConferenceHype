@@ -1,5 +1,5 @@
 {
-  "meeting": "ASH 2026 (68th ASH Annual Meeting)",
+  "meeting": "Hematology marathon broadcast (during the 68th ASH Annual Meeting)",
   "meeting_dates": [
     "2026-12-12",
     "2026-12-13",
@@ -19,7 +19,7 @@
   "days": [
     {
       "date": "2026-12-12",
-      "label": "ASH 2026 Day 1",
+      "label": "Hematology Marathon Broadcast Day 1",
       "air_start_utc": "2026-12-12T14:00:00Z",
       "program_seconds": 10740,
       "includes_reruns": false,
@@ -298,7 +298,7 @@
     },
     {
       "date": "2026-12-13",
-      "label": "ASH 2026 Day 2",
+      "label": "Hematology Marathon Broadcast Day 2",
       "air_start_utc": "2026-12-13T14:00:00Z",
       "program_seconds": 10741,
       "includes_reruns": false,
@@ -496,7 +496,7 @@
     },
     {
       "date": "2026-12-14",
-      "label": "ASH 2026 Day 3",
+      "label": "Hematology Marathon Broadcast Day 3",
       "air_start_utc": "2026-12-14T14:00:00Z",
       "program_seconds": 10725,
       "includes_reruns": false,
@@ -613,7 +613,7 @@
     },
     {
       "date": "2026-12-15",
-      "label": "ASH 2026 Day 4",
+      "label": "Hematology Marathon Broadcast Day 4",
       "air_start_utc": "2026-12-15T14:00:00Z",
       "program_seconds": 10781,
       "includes_reruns": false,

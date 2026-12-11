@@ -1,4 +1,4 @@
-// Pure ordering + day-allocation logic for the ASH 2026 marathon playlist.
+// Pure ordering + day-allocation logic for the Hematology marathon broadcast playlist.
 // Kept free of network and filesystem access so verify-playlist.ts can test
 // it with fixtures.
 
@@ -132,7 +132,7 @@ export function allocateDays(catalog: PlaylistItem[], days = MEETING_DAYS, airSt
     }
     return {
       date,
-      label: `ASH 2026 Day ${dayIndex + 1}`,
+      label: `Hematology Marathon Broadcast Day ${dayIndex + 1}`,
       air_start_utc: `${date}T${airStartUtc}:00Z`,
       program_seconds: used,
       includes_reruns: includesReruns,

@@ -1,4 +1,4 @@
-name: ASH 2026 marathon broadcast
+name: Hematology marathon broadcast
 
 # Streams 3 continuous hours of ConferenceHype videos, back to back, live to
 # the ConferenceHype YouTube channel and X on each day of ASH (Dec 12-15, 2026).
@@ -83,7 +83,7 @@ jobs:
             fi ;;
           esac
           if [ ! -s "$PLAYLIST_PATH" ]; then
-            echo "::error::$PLAYLIST_PATH is missing. Run the 'ASH 2026 marathon playlist' workflow first."; exit 1
+            echo "::error::$PLAYLIST_PATH is missing. Run the 'Hematology marathon broadcast playlist' workflow first."; exit 1
           fi
           LABEL="$(jq -r --arg d "$DAY" '.days[] | select(.date == $d) | .label' "$PLAYLIST_PATH")"
           AIR="$(jq -r --arg d "$DAY" '.days[] | select(.date == $d) | .air_start_utc' "$PLAYLIST_PATH")"
@@ -101,7 +101,6 @@ jobs:
         run: npx tsx scripts/ash-marathon/youtube-live.ts
         env:
           DAY_DATE: ${{ steps.day.outputs.date }}
-          DAY_LABEL: ${{ steps.day.outputs.label }}
           AIR_START: ${{ steps.day.outputs.air }}
           FORCE: ${{ inputs.force && '1' || '' }}
           YOUTUBE_STREAM_KEY: ${{ secrets.YOUTUBE_STREAM_KEY }}
