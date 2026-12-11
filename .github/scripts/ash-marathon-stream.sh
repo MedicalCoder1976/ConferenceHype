@@ -8,6 +8,8 @@
 #        STREAM_END_EPOCH  hard stop (unix seconds): the block's end, so a late
 #                          start never runs into the next program's slot
 #        BLOCK_SECONDS     length when STREAM_END_EPOCH is unset (default 10800)
+#        PROGRAM_SECONDS   length of the concat list when it is shorter than
+#                          BLOCK_SECONDS (it loops; resume offsets wrap at it)
 #        STREAM_DRY_RUN=1 writes to local files instead (for testing)
 #
 # If ffmpeg exits early (network drop, ingest restart), it reconnects and
@@ -43,7 +45,8 @@ while :; do
   ATTEMPT=$((ATTEMPT + 1))
   SEEK=()
   # The program (padded to BLOCK_SECONDS) loops if a block outlasts it.
-  OFFSET=$(( ELAPSED % BLOCK_SECONDS ))
+  CYCLE="${PROGRAM_SECONDS:-$BLOCK_SECONDS}"; [ "$CYCLE" -gt 0 ] 2>/dev/null || CYCLE="$BLOCK_SECONDS"
+  OFFSET=$(( ELAPSED % CYCLE ))
   [ "$OFFSET" -gt 0 ] && SEEK=(-ss "$OFFSET")
   echo "ffmpeg run $ATTEMPT: program offset ${OFFSET}s, ${LEFT}s left"
   ffmpeg -hide_banner -loglevel warning -stats_period 60 -nostdin \

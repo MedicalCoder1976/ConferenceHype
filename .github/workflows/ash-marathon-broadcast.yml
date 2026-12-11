@@ -2,20 +2,22 @@ name: Hematology marathon broadcast
 
 # Streams the Hematology Marathon Broadcast live to the ConferenceHype YouTube
 # channel and X on Fri Dec 11 (lead-in day) and each day of the ASH meeting
-# (Dec 12-15, 2026), in four
-# 3-hour blocks (New Orleans time, US Central, UTC-6; see
-# scripts/ash-marathon/blocks.ts):
+# (Dec 12-15, 2026), in 3-hour blocks (New Orleans time, US Central, UTC-6;
+# see scripts/ash-marathon/blocks.ts):
 #
-#   06:00-09:00 CT  morning     12:00-15:00 UTC   own YouTube event
-#   09:00-12:00 CT  (break, left free for a separate 3-hour program)
-#   12:00-15:00 CT  afternoon   18:00-21:00 UTC   own YouTube event
-#   15:00-18:00 CT  (break, left free for a separate 3-hour program)
+#   06:00-09:00 CT  morning     12:00-15:00 UTC   } "Morning" YouTube event
+#   09:00-12:00 CT  program-1   15:00-18:00 UTC   } (narrated program)
+#   12:00-15:00 CT  afternoon   18:00-21:00 UTC   } "Afternoon" YouTube event
+#   15:00-18:00 CT  program-2   21:00-00:00 UTC   } (narrated program)
 #   18:00-21:00 CT  evening-1   00:00-03:00 UTC   } one 6-hour YouTube event,
 #   21:00-24:00 CT  evening-2   03:00-06:00 UTC   } two runs (6 h job limit)
 #
-# Every block plays the day's lineup from
+# Video blocks play the day's lineup from
 # content/broadcasts/ash-2026-marathon/playlist.json from the top, looping
-# if needed, and stops exactly at the block's end so the breaks stay free.
+# if needed. Program blocks play the narrated program rendered by
+# hematology-marathon-programs.yml; they air only on days that have one (not
+# Friday), and fall back to the video lineup if no segment was rendered.
+# Every block stops exactly at its end.
 #
 # Each run: resolve the block -> set up its YouTube live event -> download and
 # normalize the day's videos (yt-dlp + ffmpeg) -> wait for the block start ->
@@ -36,7 +38,7 @@ on:
       block:
         description: "Block to air (it must be due: from 2.5 h before its start until 10 min before its end)"
         type: choice
-        options: [morning, afternoon, evening-1, evening-2]
+        options: [morning, program-1, afternoon, program-2, evening-1, evening-2]
         default: morning
       date:
         description: "Meeting day in New Orleans time (YYYY-MM-DD); blank = the next due one"
@@ -49,7 +51,9 @@ on:
     # Keep each block's firings in ONE cron string: the block is looked up
     # from github.event.schedule, and that string is also its concurrency key.
     - cron: "*/20 10,11 11-15 12 *"   # morning    (starts 12:00 UTC)
+    - cron: "*/20 13,14 11-15 12 *"  # program-1  (starts 15:00 UTC)
     - cron: "*/20 16,17 11-15 12 *"  # afternoon  (starts 18:00 UTC)
+    - cron: "*/20 19,20 11-15 12 *"  # program-2  (starts 21:00 UTC)
     - cron: "*/20 22,23 11-15 12 *"  # evening-1  (starts 00:00 UTC the next UTC day)
     - cron: "*/20 1,2 12-16 12 *"    # evening-2  (starts 03:00 UTC the next UTC day)
 
@@ -83,7 +87,9 @@ jobs:
         run: |
           case "${{ github.event.schedule }}" in
             "*/20 10,11 11-15 12 *") BLOCK=morning ;;
+            "*/20 13,14 11-15 12 *") BLOCK=program-1 ;;
             "*/20 16,17 11-15 12 *") BLOCK=afternoon ;;
+            "*/20 19,20 11-15 12 *") BLOCK=program-2 ;;
             "*/20 22,23 11-15 12 *") BLOCK=evening-1 ;;
             "*/20 1,2 12-16 12 *") BLOCK=evening-2 ;;
             "") BLOCK="${{ inputs.block }}" ;;
@@ -120,7 +126,9 @@ jobs:
         env:
           EVENT_TITLE: ${{ steps.block.outputs.title }}
           EVENT_START: ${{ steps.block.outputs.start }}
-          AUTO_STOP: ${{ steps.block.outputs.event == 'evening' && 'false' || 'true' }}
+          # Auto-stop only when this block alone is the event; otherwise the
+          # event's last block ends it (see "End the YouTube live event").
+          AUTO_STOP: ${{ steps.block.outputs.ends_event == 'true' && steps.block.outputs.block != 'evening-2' && steps.block.outputs.program != 'true' && 'true' || 'false' }}
           DAY_DATE: ${{ steps.block.outputs.date }}
           YOUTUBE_STREAM_KEY: ${{ secrets.YOUTUBE_STREAM_KEY }}
           YOUTUBE_OAUTH_CLIENT_ID: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID }}
@@ -156,8 +164,26 @@ jobs:
         with:
           deno-version: v2.x
 
+      - name: Load the narrated program
+        id: program
+        if: steps.targets.outputs.go == 'true' && steps.block.outputs.program == 'true'
+        run: |
+          set +e
+          bash .github/scripts/ash-marathon-program.sh "${{ steps.block.outputs.date }}" "${{ steps.block.outputs.block }}" "$WORK_DIR"
+          CODE=$?
+          if [ "$CODE" -eq 0 ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+            echo "PROGRAM_SECONDS=$(cat "$WORK_DIR/program_seconds")" >> "$GITHUB_ENV"
+          elif [ "$CODE" -eq 3 ]; then
+            echo "::warning::No narrated segment was rendered for this program; airing the day's video lineup instead."
+          else
+            exit "$CODE"
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+
       - name: Install yt-dlp
-        if: steps.targets.outputs.go == 'true'
+        if: steps.targets.outputs.go == 'true' && steps.program.outputs.ready != 'true'
         run: |
           # The runner's system Python is externally managed (PEP 668): use
           # pipx, or the standalone release build if pipx is unavailable.
@@ -179,7 +205,7 @@ jobs:
       # the original renders kept as artifacts by meeting-watch-broadcast.yml
       # (14 days) first; only videos not found there are fetched from YouTube.
       - name: Collect original renders from this repo's artifacts
-        if: steps.targets.outputs.go == 'true'
+        if: steps.targets.outputs.go == 'true' && steps.program.outputs.ready != 'true'
         run: |
           bash .github/scripts/ash-marathon-local-videos.sh "$PLAYLIST_PATH" "$WORK_DIR/local"
           echo "LOCAL_INDEX=$WORK_DIR/local/index.tsv" >> "$GITHUB_ENV"
@@ -189,7 +215,7 @@ jobs:
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
 
       - name: Download and normalize the day's videos
-        if: steps.targets.outputs.go == 'true'
+        if: steps.targets.outputs.go == 'true' && steps.program.outputs.ready != 'true'
         run: bash .github/scripts/ash-marathon-prepare.sh "$PLAYLIST_PATH" "${{ steps.block.outputs.date }}" "$WORK_DIR"
         env:
           MAX_ITEMS: ${{ inputs.dry_run && '2' || '' }}
@@ -197,8 +223,9 @@ jobs:
       - name: Wait for the block start
         if: steps.targets.outputs.go == 'true' && inputs.dry_run != true
         run: |
-          # evening-2 starts 3 s late so evening-1 has released the ingest.
-          START=$(( ${{ steps.block.outputs.start_epoch }} + ${{ steps.block.outputs.block == 'evening-2' && 3 || 0 }} ))
+          # A block that continues an event (evening-2, program-1, program-2)
+          # starts 3 s late so the previous run has released the ingest.
+          START=$(( ${{ steps.block.outputs.start_epoch }} + ${{ (steps.block.outputs.block == 'evening-2' || steps.block.outputs.program == 'true') && 3 || 0 }} ))
           WAIT=$(( START - $(date -u +%s) ))
           if [ "$WAIT" -gt 0 ]; then echo "On air at ${{ steps.block.outputs.start }}; waiting ${WAIT}s"; sleep "$WAIT"; else
             echo "::warning::Ready $(( -WAIT / 60 )) min after the block start; going on air now until ${{ steps.block.outputs.end }}."; fi
@@ -219,8 +246,8 @@ jobs:
           YOUTUBE_RTMP_TARGET: ${{ steps.targets.outputs.youtube_target }}
           X_RTMP_TARGET: ${{ steps.targets.outputs.x_target }}
 
-      # Morning/afternoon events auto-stop; the evening event spans two runs
-      # with auto-stop off, so evening-2 ends it here.
+      # An event that spans two runs (evening; morning/afternoon on days with
+      # a narrated program) has auto-stop off, so its last run ends it here.
       - name: End the YouTube live event
         if: steps.stream.outcome == 'success' && steps.block.outputs.ends_event == 'true' && steps.youtube.outputs.youtube_broadcast_id != ''
         continue-on-error: true

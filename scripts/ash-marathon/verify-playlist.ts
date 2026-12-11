@@ -2,6 +2,7 @@
 // Run: npx tsx scripts/ash-marathon/verify-playlist.ts
 import assert from "node:assert/strict";
 import { blockTimes, BLOCKS, resolveBlock } from "./blocks";
+import { hasProgram } from "./programs";
 import { allocateDays, BLOCK_SECONDS, groupFor, orderCatalog, parseIsoDuration, type ChannelVideo } from "./schedule";
 
 const v = (id: string, title: string, minutes: number, publishedAt: string, extra: Partial<ChannelVideo> = {}): ChannelVideo => ({
@@ -71,7 +72,9 @@ const iso = (d: Date | null) => d?.toISOString().replace(".000", "");
 const times = Object.fromEntries(BLOCKS.map((b) => { const t = blockTimes(b, "2026-12-12"); return [b.id, [iso(t.start), iso(t.end)]]; }));
 assert.deepEqual(times, {
   morning: ["2026-12-12T12:00:00Z", "2026-12-12T15:00:00Z"],
+  "program-1": ["2026-12-12T15:00:00Z", "2026-12-12T18:00:00Z"],
   afternoon: ["2026-12-12T18:00:00Z", "2026-12-12T21:00:00Z"],
+  "program-2": ["2026-12-12T21:00:00Z", "2026-12-13T00:00:00Z"],
   "evening-1": ["2026-12-13T00:00:00Z", "2026-12-13T03:00:00Z"],
   "evening-2": ["2026-12-13T03:00:00Z", "2026-12-13T06:00:00Z"]
 });
@@ -85,6 +88,18 @@ assert.equal(resolveBlock("evening-2", new Date("2026-12-16T02:40:00Z")).title, 
 assert.equal(resolveBlock("evening-1", new Date("2026-12-14T22:00:00Z")).title, resolveBlock("evening-2", new Date("2026-12-15T01:00:00Z")).title, "both evening runs share one event");
 // A queued duplicate that starts after its block ended does nothing.
 assert.equal(resolveBlock("morning", new Date("2026-12-12T15:01:00Z")).go, false);
+// Narrated programs: Friday has none, so its 9-12 and 3-6 slots stay free and
+// the morning/afternoon events end at 9 AM / 3 PM.
+assert.equal(resolveBlock("program-1", new Date("2026-12-11T14:00:00Z")).go, false, "no Friday program");
+assert.equal(resolveBlock("morning", new Date("2026-12-11T10:00:00Z")).endsEvent, true, "Friday morning event ends at 9 AM");
+assert.equal(blockTimes(BLOCKS.find((b) => b.id === "program-1")!, "2026-12-12").start.toISOString(), "2026-12-12T15:00:00.000Z");
+assert.equal(blockTimes(BLOCKS.find((b) => b.id === "program-2")!, "2026-12-12").start.toISOString(), "2026-12-12T21:00:00.000Z");
+if (hasProgram("2026-12-12", "program-1")) {
+  assert.equal(resolveBlock("program-1", new Date("2026-12-12T13:00:00Z")).date, "2026-12-12");
+  assert.equal(resolveBlock("program-1", new Date("2026-12-12T13:00:00Z")).go, true);
+  assert.equal(resolveBlock("program-1", new Date("2026-12-12T13:00:00Z")).title, "Hematology Marathon Broadcast Day 2, Morning | ConferenceHype", "program-1 continues the morning event");
+  assert.equal(resolveBlock("morning", new Date("2026-12-12T10:00:00Z")).endsEvent, false, "Saturday morning event runs on into program-1");
+}
 assert.equal(resolveBlock("morning", new Date("2026-12-12T14:55:00Z")).go, false, "under 10 min of air left");
 assert.equal(resolveBlock("afternoon", new Date("2026-12-12T14:00:00Z")).go, false, "too early to prepare");
 assert.equal(resolveBlock("morning", new Date("2026-12-16T09:00:00Z")).go, false, "after the meeting");

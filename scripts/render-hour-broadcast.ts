@@ -3,7 +3,7 @@ import { defaultRenderPath } from "@/lib/media/localOutputDir";
 import { assertCleanNarration } from "@/lib/media/narrationText";
 import { buildNarrationAudioArgs } from "@/lib/media/ffmpeg";
 import { existsSync } from "node:fs";
-import { mkdir, rename, rm, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import path from "node:path";
 import { spawn } from "node:child_process";
@@ -953,6 +953,39 @@ async function buildMeetingWatchCards(): Promise<{ cards: Card[]; unusedApproved
       import("@/lib/meetingWatch/db"),
       import("@/lib/rundown/meetingWatchSlots")
     ]);
+  // STORY_FILE: render a prepared Story from a local JSON file (the Story form's
+  // fields plus optional personaId) with no Supabase record -- used for the
+  // Hematology Marathon Broadcast's narrated segments, which are rendered
+  // with HOUR_BROADCAST_SKIP_UPLOAD=1 and streamed, not uploaded.
+  if (process.env.STORY_FILE) {
+    const [{ parsePreparedStory, preparedStorySegments }, { getPersona }] = await Promise.all([
+      import("@/lib/story/preparedStory"),
+      import("@/lib/generation/personas")
+    ]);
+    const input = JSON.parse(await readFile(process.env.STORY_FILE, "utf8")) as Record<string, unknown> & { personaId?: string };
+    const { personaId, ...storyInput } = input;
+    const story = parsePreparedStory(storyInput as Parameters<typeof parsePreparedStory>[0]);
+    const persona = personaId ? getPersona(personaId) : undefined;
+    if (personaId && persona?.id !== personaId) throw new Error(`Unknown personaId "${personaId}" in ${process.env.STORY_FILE}.`);
+    // Segments air back to back inside a continuous program, so drop the
+    // between-card music transitions and keep only the narration.
+    const segments = preparedStorySegments(story).map((segment) => {
+      const riskFlags = segment.riskFlags.filter((flag) => !flag.startsWith("prepared_transition:"));
+      return persona && !riskFlags.includes("prepared_disclaimer")
+        ? { ...segment, riskFlags, personaId: persona.id, personaName: persona.name }
+        : { ...segment, riskFlags };
+    });
+    meetingWatchSpecialtyForRender = story.input.specialty ?? "";
+    const baseTime = process.env.HOUR_BROADCAST_START ? new Date(process.env.HOUR_BROADCAST_START) : new Date();
+    const slots = buildMeetingWatchSlots({
+      segments,
+      baseTime,
+      meetingWatchBroadcastId: `story-file-${story.sourceHash.slice(0, 12)}`,
+      meetingLabel: story.input.topic,
+      showSeconds: durationSeconds
+    });
+    return { cards: slotsToCards(slots), unusedApproved: [] };
+  }
   const broadcastId = process.env.MEETING_WATCH_BROADCAST_ID;
   if (!broadcastId) {
     throw new Error("MEETING_WATCH_BROADCAST_ID is required when HOUR_BROADCAST_MODE=meeting_watch30");
@@ -2214,7 +2247,7 @@ async function main() {
       total: cards.length,
       isOpening: cards[index].riskFlags?.includes("prepared_opening"),
       seriesHeadline: isPreparedStoryRender
-        ? "BREAKING"
+        ? process.env.STORY_SERIES_HEADLINE || "BREAKING"
         : isMeetingWatchMode
           ? meetingWatchDisplayLabel ?? "MEETING WATCH"
         : isBreakingMode
@@ -2366,6 +2399,10 @@ async function main() {
   );
   await reportMeetingWatchPhase("video-encoding");
   await run(ffmpeg, args);
+  if (process.env.HOUR_BROADCAST_SKIP_UPLOAD === "1") {
+    console.log(`HOUR_BROADCAST_SKIP_UPLOAD=1: rendered ${outputPath}; not uploading.`);
+    return;
+  }
   await reportMeetingWatchPhase("youtube-upload");
 
   await uploadRenderedBroadcast(cards, usedSegmentIds, broadcastMode);
