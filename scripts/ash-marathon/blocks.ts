@@ -40,8 +40,8 @@ export const BLOCKS: Block[] = [
   { id: "evening-2", startEt: "21:00", hours: 3, event: "evening", eventLabel: "Evening", endsEvent: true }
 ];
 
-/** Blocks that do not air on a given date (Central). Fri Dec 11 and Sat Dec 12: off air from 10 PM Eastern. */
-export const SKIPPED_BLOCKS: Record<string, BlockId[]> = { "2026-12-11": ["evening-2"], "2026-12-12": ["evening-2"] };
+/** Blocks that do not air on a given date (Central). Fri Dec 11: off air from 10 PM Eastern. */
+export const SKIPPED_BLOCKS: Record<string, BlockId[]> = { "2026-12-11": ["evening-2"] };
 /** Per-date changes to a block's start and length. Sat Dec 12: on air from 6 AM Eastern (5 AM Central). */
 export const BLOCK_OVERRIDES: Record<string, Partial<Record<BlockId, { startEt: string; hours: number }>>> = {
   "2026-12-12": { morning: { startEt: "05:00", hours: 4 } }

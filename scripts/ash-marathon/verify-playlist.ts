@@ -82,13 +82,11 @@ assert.deepEqual(times, {
 assert.equal(resolveBlock("morning", new Date("2026-12-11T10:00:00Z")).date, "2026-12-11", "Friday 6 AM CT block prepares from 10:00 UTC");
 assert.equal(resolveBlock("morning", new Date("2026-12-11T10:00:00Z")).title, "Hematology Marathon Broadcast Day 1, Morning | ConferenceHype");
 assert.equal(resolveBlock("morning", new Date("2026-12-12T10:00:00Z")).date, "2026-12-12");
-assert.equal(resolveBlock("evening-2", new Date("2026-12-14T01:00:00Z")).date, "2026-12-13", "01:00 UTC Dec 14 is 7 PM Central Dec 13, evening-2's prep");
-assert.equal(resolveBlock("evening-2", new Date("2026-12-13T01:00:00Z")).go, false, "Saturday is off air from 10 PM Eastern too");
+assert.equal(resolveBlock("evening-2", new Date("2026-12-13T01:00:00Z")).date, "2026-12-12", "01:00 UTC Dec 13 is 7 PM Central Dec 12, evening-2's prep");
 // Fri Dec 11 goes off air at 10 PM Eastern: no evening-2, and evening-1 ends its event.
 assert.equal(resolveBlock("evening-2", new Date("2026-12-12T02:00:00Z")).go, false, "no Friday evening-2");
 assert.equal(resolveBlock("evening-1", new Date("2026-12-12T00:30:00Z")).endsEvent, true, "Friday evening event ends at 10 PM Eastern");
-assert.equal(resolveBlock("evening-1", new Date("2026-12-13T00:30:00Z")).endsEvent, true, "Saturday's evening event ends at 10 PM Eastern");
-assert.equal(resolveBlock("evening-1", new Date("2026-12-14T00:30:00Z")).endsEvent, false, "Sunday's evening event spans both runs");
+assert.equal(resolveBlock("evening-1", new Date("2026-12-13T00:30:00Z")).endsEvent, false, "Saturday's evening event spans both runs");
 assert.equal(resolveBlock("evening-2", new Date("2026-12-16T02:40:00Z")).date, "2026-12-15");
 assert.equal(resolveBlock("evening-2", new Date("2026-12-16T02:40:00Z")).title, "Hematology Marathon Broadcast #ASH2026 Day 5, Evening | ConferenceHype");
 assert.equal(resolveBlock("evening-1", new Date("2026-12-14T22:00:00Z")).title, resolveBlock("evening-2", new Date("2026-12-15T01:00:00Z")).title, "both evening runs share one event");
