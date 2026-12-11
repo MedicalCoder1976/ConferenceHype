@@ -1,7 +1,8 @@
 name: Hematology marathon broadcast
 
 # Streams the Hematology Marathon Broadcast live to the ConferenceHype YouTube
-# channel and X on each day of the ASH meeting (Dec 12-15, 2026), in four
+# channel and X on Fri Dec 11 (lead-in day) and each day of the ASH meeting
+# (Dec 12-15, 2026), in four
 # 3-hour blocks (New Orleans time, US Central, UTC-6; see
 # scripts/ash-marathon/blocks.ts):
 #
@@ -47,10 +48,10 @@ on:
   schedule:
     # Keep each block's firings in ONE cron string: the block is looked up
     # from github.event.schedule, and that string is also its concurrency key.
-    - cron: "*/20 10,11 12-15 12 *"   # morning    (starts 12:00 UTC)
-    - cron: "*/20 16,17 12-15 12 *"  # afternoon  (starts 18:00 UTC)
-    - cron: "*/20 22,23 12-15 12 *"  # evening-1  (starts 00:00 UTC the next UTC day)
-    - cron: "*/20 1,2 13-16 12 *"    # evening-2  (starts 03:00 UTC the next UTC day)
+    - cron: "*/20 10,11 11-15 12 *"   # morning    (starts 12:00 UTC)
+    - cron: "*/20 16,17 11-15 12 *"  # afternoon  (starts 18:00 UTC)
+    - cron: "*/20 22,23 11-15 12 *"  # evening-1  (starts 00:00 UTC the next UTC day)
+    - cron: "*/20 1,2 12-16 12 *"    # evening-2  (starts 03:00 UTC the next UTC day)
 
 concurrency:
   group: hematology-marathon-${{ github.event.schedule || inputs.block }}
@@ -80,10 +81,10 @@ jobs:
         id: block
         run: |
           case "${{ github.event.schedule }}" in
-            "*/20 10,11 12-15 12 *") BLOCK=morning ;;
-            "*/20 16,17 12-15 12 *") BLOCK=afternoon ;;
-            "*/20 22,23 12-15 12 *") BLOCK=evening-1 ;;
-            "*/20 1,2 13-16 12 *") BLOCK=evening-2 ;;
+            "*/20 10,11 11-15 12 *") BLOCK=morning ;;
+            "*/20 16,17 11-15 12 *") BLOCK=afternoon ;;
+            "*/20 22,23 11-15 12 *") BLOCK=evening-1 ;;
+            "*/20 1,2 12-16 12 *") BLOCK=evening-2 ;;
             "") BLOCK="${{ inputs.block }}" ;;
             *) echo "::error::Unknown schedule '${{ github.event.schedule }}'"; exit 1 ;;
           esac
@@ -91,7 +92,7 @@ jobs:
             echo "::error::$PLAYLIST_PATH is missing. Run the 'Hematology marathon broadcast playlist' workflow first."; exit 1
           fi
           if [ "${{ inputs.dry_run }}" = "true" ]; then
-            npx tsx scripts/ash-marathon/blocks.ts resolve "$BLOCK" "" 2026-12-12 | grep -v '^go=' > "$RUNNER_TEMP/block.env"
+            npx tsx scripts/ash-marathon/blocks.ts resolve "$BLOCK" "" 2026-12-11 | grep -v '^go=' > "$RUNNER_TEMP/block.env"
             echo "go=true" >> "$RUNNER_TEMP/block.env"
           else
             npx tsx scripts/ash-marathon/blocks.ts resolve "$BLOCK" "" "${{ inputs.date }}" > "$RUNNER_TEMP/block.env"

@@ -34,7 +34,8 @@ export type PlaylistDay = {
   items: PlaylistItem[];
 };
 
-export const MEETING_DAYS = ["2026-12-12", "2026-12-13", "2026-12-14", "2026-12-15"];
+// Dec 11 (Friday) was added as an extra lead-in day before the meeting opens.
+export const MEETING_DAYS = ["2026-12-11", "2026-12-12", "2026-12-13", "2026-12-14", "2026-12-15"];
 export const BLOCK_SECONDS = 3 * 60 * 60;
 /** Shorter than this is treated as a Short / promo and left out. */
 export const MIN_VIDEO_SECONDS = 60;

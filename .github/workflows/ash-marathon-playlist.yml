@@ -3,7 +3,7 @@ name: Hematology marathon broadcast playlist
 # Lists every public upload on the ConferenceHype YouTube channel, orders it
 # (ASH coverage, then hematology, then everything else; newest first) and
 # commits content/broadcasts/ash-2026-marathon/playlist.json, which
-# ash-marathon-broadcast.yml streams from on Dec 12-15.
+# ash-marathon-broadcast.yml streams from on Dec 11-15.
 #
 # The committed playlist is the source of truth: edit or reorder it on GitHub
 # and the next broadcast airs the edited version. Re-running this workflow

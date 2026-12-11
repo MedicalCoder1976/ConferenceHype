@@ -1,6 +1,7 @@
 {
   "meeting": "Hematology marathon broadcast (during the 68th ASH Annual Meeting)",
   "meeting_dates": [
+    "2026-12-11",
     "2026-12-12",
     "2026-12-13",
     "2026-12-14",
@@ -18,7 +19,7 @@
   "catalog_seconds": 585084,
   "days": [
     {
-      "date": "2026-12-12",
+      "date": "2026-12-11",
       "label": "Hematology Marathon Broadcast Day 1",
       "program_seconds": 10740,
       "includes_reruns": false,
@@ -296,7 +297,7 @@
       ]
     },
     {
-      "date": "2026-12-13",
+      "date": "2026-12-12",
       "label": "Hematology Marathon Broadcast Day 2",
       "program_seconds": 10741,
       "includes_reruns": false,
@@ -493,7 +494,7 @@
       ]
     },
     {
-      "date": "2026-12-14",
+      "date": "2026-12-13",
       "label": "Hematology Marathon Broadcast Day 3",
       "program_seconds": 10725,
       "includes_reruns": false,
@@ -609,7 +610,7 @@
       ]
     },
     {
-      "date": "2026-12-15",
+      "date": "2026-12-14",
       "label": "Hematology Marathon Broadcast Day 4",
       "program_seconds": 10781,
       "includes_reruns": false,
@@ -711,6 +712,221 @@
           "title": "CTAD 2026 Update 1: Biogen Diranersen Tau Data After Phase 2 Miss, Leqembi 5-Year Results",
           "published_at": "2026-10-30T03:21:54Z",
           "duration_seconds": 222,
+          "group": "general"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "label": "Hematology Marathon Broadcast Day 5",
+      "program_seconds": 10799,
+      "includes_reruns": false,
+      "items": [
+        {
+          "order": 1,
+          "video_id": "FM0AYz8daiU",
+          "url": "https://www.youtube.com/watch?v=FM0AYz8daiU",
+          "title": "JOURNAL CLUB | Oncologists | British Journal of Cancer: Acute Myeloid Leukemia - New Oncology...",
+          "published_at": "2026-07-28T13:30:49Z",
+          "duration_seconds": 1801,
+          "group": "hematology"
+        },
+        {
+          "order": 2,
+          "video_id": "YdPgVRgzPI4",
+          "url": "https://www.youtube.com/watch?v=YdPgVRgzPI4",
+          "title": "JOURNAL CLUB | Internists | Nature Medicine: Multiple Myeloma - New Internal Medicine Research",
+          "published_at": "2026-07-23T03:20:23Z",
+          "duration_seconds": 1694,
+          "group": "hematology"
+        },
+        {
+          "order": 3,
+          "video_id": "hojiTH1g1Zg",
+          "url": "https://www.youtube.com/watch?v=hojiTH1g1Zg",
+          "title": "TRENDING: Summit's Ivonescimab Beats Keytruda in Lung Cancer, 10.4 vs 6.4 Months; FDA OKs Velexbru",
+          "published_at": "2026-12-10T20:06:27Z",
+          "duration_seconds": 313,
+          "group": "general"
+        },
+        {
+          "order": 4,
+          "video_id": "CjNLCEln55o",
+          "url": "https://www.youtube.com/watch?v=CjNLCEln55o",
+          "title": "SABCS 2026 LIVE Update 22: Gene Test Shows Who Gains From Old Chemo Carboplatin in TNBC; Natera",
+          "published_at": "2026-12-10T10:08:24Z",
+          "duration_seconds": 365,
+          "group": "general"
+        },
+        {
+          "order": 5,
+          "video_id": "XzoCRTB86p8",
+          "url": "https://www.youtube.com/watch?v=XzoCRTB86p8",
+          "title": "SABCS 2026 LIVE Update 21: AstraZeneca's Enhertu Shrinks Breast Cancer in the Brain in 39%; Artera",
+          "published_at": "2026-12-10T02:43:51Z",
+          "duration_seconds": 372,
+          "group": "general"
+        },
+        {
+          "order": 6,
+          "video_id": "ghvplUwq3xM",
+          "url": "https://www.youtube.com/watch?v=ghvplUwq3xM",
+          "title": "SABCS 2026 LIVE Update 20: Kelun's Sac-TMT Doubles Time Without Progression in TNBC; Ataraxis AI",
+          "published_at": "2026-12-09T21:37:20Z",
+          "duration_seconds": 346,
+          "group": "general"
+        },
+        {
+          "order": 7,
+          "video_id": "wVMYTWIAaE0",
+          "url": "https://www.youtube.com/watch?v=wVMYTWIAaE0",
+          "title": "SABCS 2026 LIVE Update 19: Boehringer's Zongertinib Shrinks HER2-Mutant Breast Tumors in 40%; Olema",
+          "published_at": "2026-12-09T17:40:19Z",
+          "duration_seconds": 370,
+          "group": "general"
+        },
+        {
+          "order": 8,
+          "video_id": "-IW0eldBe4k",
+          "url": "https://www.youtube.com/watch?v=-IW0eldBe4k",
+          "title": "SABCS 2026 LIVE Update 18: AstraZeneca Breast Cancer Pill Gains 3 Months, Misses Goal; Tempus AI",
+          "published_at": "2026-12-09T10:09:34Z",
+          "duration_seconds": 354,
+          "group": "general"
+        },
+        {
+          "order": 9,
+          "video_id": "HnwuTW-F9xM",
+          "url": "https://www.youtube.com/watch?v=HnwuTW-F9xM",
+          "title": "SABCS 2026 LIVE Update 17: AI Reads One Slide to Predict Breast Cancer Return; Caris, Agendia",
+          "published_at": "2026-12-09T00:38:49Z",
+          "duration_seconds": 347,
+          "group": "general"
+        },
+        {
+          "order": 10,
+          "video_id": "2LFNUKkGCps",
+          "url": "https://www.youtube.com/watch?v=2LFNUKkGCps",
+          "title": "SABCS 2026 LIVE Update 16: Blood Test Flags Breast Cancer Relapse 2 Years Early; Natera, Abbott",
+          "published_at": "2026-12-08T23:33:31Z",
+          "duration_seconds": 317,
+          "group": "general"
+        },
+        {
+          "order": 11,
+          "video_id": "6IDICwO1BlM",
+          "url": "https://www.youtube.com/watch?v=6IDICwO1BlM",
+          "title": "SABCS 2026 LIVE Update 15: AstraZeneca's Enhertu Clears Tumor DNA Faster; Merck's Keytruda Misses OS",
+          "published_at": "2026-12-08T18:35:00Z",
+          "duration_seconds": 321,
+          "group": "general"
+        },
+        {
+          "order": 12,
+          "video_id": "myjmZGc0Nck",
+          "url": "https://www.youtube.com/watch?v=myjmZGc0Nck",
+          "title": "SABCS 2026 Update 14: Pfizer's Ibrance Holds Off Breast Cancer 14 Extra Months; Jazz, Menarini",
+          "published_at": "2026-12-08T09:09:47Z",
+          "duration_seconds": 344,
+          "group": "general"
+        },
+        {
+          "order": 13,
+          "video_id": "2RQxvaGZKQs",
+          "url": "https://www.youtube.com/watch?v=2RQxvaGZKQs",
+          "title": "Lilly's Retatrutide Beats Zepbound Head to Head in Obesity: 25.7% vs 20.3% Weight Loss",
+          "published_at": "2026-12-07T16:10:15Z",
+          "duration_seconds": 321,
+          "group": "general"
+        },
+        {
+          "order": 14,
+          "video_id": "fy2Z26JtOUs",
+          "url": "https://www.youtube.com/watch?v=fy2Z26JtOUs",
+          "title": "AES 2026 Update 7: UCB's Fintepla Holds Seizure Cuts a Year in Rare CDKL5 Epilepsy; Praxis, Neurelis",
+          "published_at": "2026-12-07T12:25:26Z",
+          "duration_seconds": 333,
+          "group": "general"
+        },
+        {
+          "order": 15,
+          "video_id": "_Bh3IJPqhyI",
+          "url": "https://www.youtube.com/watch?v=_Bh3IJPqhyI",
+          "title": "ESMO Asia 2026 Update 7: Afternoon Immunotherapy Matches Morning in 4,899 Roche Trial Patients",
+          "published_at": "2026-12-06T22:10:59Z",
+          "duration_seconds": 402,
+          "group": "general"
+        },
+        {
+          "order": 16,
+          "video_id": "qFyyRQFbfNs",
+          "url": "https://www.youtube.com/watch?v=qFyyRQFbfNs",
+          "title": "FDA Approves Roche's Gazyva for Lupus: 77% vs 54% Respond in Phase 3 Allegory Trial",
+          "published_at": "2026-12-06T16:09:06Z",
+          "duration_seconds": 323,
+          "group": "general"
+        },
+        {
+          "order": 17,
+          "video_id": "y2H-D4kNOIM",
+          "url": "https://www.youtube.com/watch?v=y2H-D4kNOIM",
+          "title": "SUO 2026 Update 1: CG Oncology Bladder Cancer Drug Keeps 78% Free of High-Grade Return at 1 Year",
+          "published_at": "2026-12-06T10:09:00Z",
+          "duration_seconds": 327,
+          "group": "general"
+        },
+        {
+          "order": 18,
+          "video_id": "MYWwFox2nFY",
+          "url": "https://www.youtube.com/watch?v=MYWwFox2nFY",
+          "title": "NACLC 2026 Update 1: Verastem Lung Cancer Pill Shrinks Tumors in 46%; Jazz Trial Misses Survival",
+          "published_at": "2026-12-06T04:10:25Z",
+          "duration_seconds": 330,
+          "group": "general"
+        },
+        {
+          "order": 19,
+          "video_id": "Fx4_8GTPHCc",
+          "url": "https://www.youtube.com/watch?v=Fx4_8GTPHCc",
+          "title": "AES 2026 Update 6: Jazz Epilepsy Pill Cuts Seizures 96.9% in 11 Patients With Rare KCNT1 Gene Form",
+          "published_at": "2026-12-05T16:08:22Z",
+          "duration_seconds": 337,
+          "group": "general"
+        },
+        {
+          "order": 20,
+          "video_id": "_nrfwrAe9qg",
+          "url": "https://www.youtube.com/watch?v=_nrfwrAe9qg",
+          "title": "ESMO Asia 2026 Update 6: Henlius' HLX43 Shrinks Lung Tumors in 1 in 3 Patients Outside China",
+          "published_at": "2026-12-05T14:25:44Z",
+          "duration_seconds": 463,
+          "group": "general"
+        },
+        {
+          "order": 21,
+          "video_id": "WY8cDj-ht4k",
+          "url": "https://www.youtube.com/watch?v=WY8cDj-ht4k",
+          "title": "San Raffaele Retreat 2026: CatalYm Bladder Cancer Drug Lifts Complete Response to 33% From 8%",
+          "published_at": "2026-12-05T10:08:12Z",
+          "duration_seconds": 376,
+          "group": "general"
+        },
+        {
+          "order": 22,
+          "video_id": "yFEqS1bpeQQ",
+          "url": "https://www.youtube.com/watch?v=yFEqS1bpeQQ",
+          "title": "SUO 2026: CG Oncology Bladder Cancer Therapy Cuts Recurrence Risk 68% in Phase 3",
+          "published_at": "2026-12-05T04:07:56Z",
+          "duration_seconds": 315,
+          "group": "general"
+        },
+        {
+          "order": 23,
+          "video_id": "8AKXOYSmsdE",
+          "url": "https://www.youtube.com/watch?v=8AKXOYSmsdE",
+          "title": "AES 2026 Update 5: NeuroPace Brain Implant Misses Main Goal in Epilepsy Trial; Rapport Pill Cuts 80%",
+          "published_at": "2026-12-04T16:08:32Z",
+          "duration_seconds": 328,
           "group": "general"
         }
       ]
@@ -6136,5 +6352,6 @@
       "group": "general"
     }
   ],
-  "air_schedule": "Daily Dec 12-15, New Orleans time (US Central): 6-9 AM (own YouTube event), 12-3 PM (own event), 6 PM-12 AM (one event, two 3-hour runs). 9 AM-12 PM and 3-6 PM are left free for separate programs."
+  "air_schedule": "Daily Dec 11-15, New Orleans time (US Central): 6-9 AM (own YouTube event), 12-3 PM (own event), 6 PM-12 AM (one event, two 3-hour runs). 9 AM-12 PM and 3-6 PM are left free for separate programs.",
+  "reallocated_at": "2026-12-11T02:05:51.308Z"
 }

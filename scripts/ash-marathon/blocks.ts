@@ -1,6 +1,6 @@
 // The Hematology Marathon Broadcast's daily air blocks, in New Orleans time
 // (US Central; the meeting is in New Orleans).
-// Each meeting day (Dec 12-15, 2026):
+// Each broadcast day (Fri Dec 11, the lead-in day, through Tue Dec 15, 2026):
 //
 //   06:00-09:00  morning      own YouTube live event
 //   09:00-12:00  (break: reserved for a separate 3-hour program)
@@ -35,7 +35,7 @@ export const BLOCKS: Block[] = [
 
 /** Human-readable schedule, written into playlist.json. */
 export const AIR_SCHEDULE =
-  "Daily Dec 12-15, New Orleans time (US Central): 6-9 AM (own YouTube event), 12-3 PM (own event), 6 PM-12 AM (one event, two 3-hour runs). 9 AM-12 PM and 3-6 PM are left free for separate programs.";
+  "Daily Dec 11-15, New Orleans time (US Central): 6-9 AM (own YouTube event), 12-3 PM (own event), 6 PM-12 AM (one event, two 3-hour runs). 9 AM-12 PM and 3-6 PM are left free for separate programs.";
 
 /** How long before a block's start a run may begin preparing (download + normalize). */
 export const PREP_WINDOW_MS = 150 * 60 * 1000;

@@ -45,7 +45,8 @@ assert.deepEqual(
 );
 
 const days = allocateDays(catalog);
-assert.equal(days.length, 4);
+assert.equal(days.length, 5);
+assert.equal(days[0].date, "2026-12-11", "Friday Dec 11 is the lead-in Day 1");
 // Day 1: ash-new 60 + ash-old 60 + heme 30 = 150, gen-new 60 does not fit, gen-old 45 doesn't fit (195) -> 150
 assert.deepEqual(days[0].items.map((i) => i.video_id.replace(/x+$/, "")), ["ash-new", "ash-old", "heme"]);
 assert.equal(days[0].program_seconds, 150 * 60);
@@ -75,10 +76,12 @@ assert.deepEqual(times, {
   "evening-2": ["2026-12-13T03:00:00Z", "2026-12-13T06:00:00Z"]
 });
 // Each cron firing in the workflow resolves to the right meeting day.
+assert.equal(resolveBlock("morning", new Date("2026-12-11T10:00:00Z")).date, "2026-12-11", "Friday 6 AM CT block prepares from 10:00 UTC");
+assert.equal(resolveBlock("morning", new Date("2026-12-11T10:00:00Z")).title, "Hematology Marathon Broadcast Day 1, Morning | ConferenceHype");
 assert.equal(resolveBlock("morning", new Date("2026-12-12T10:00:00Z")).date, "2026-12-12");
 assert.equal(resolveBlock("evening-2", new Date("2026-12-13T01:00:00Z")).date, "2026-12-12", "01:00 UTC Dec 13 is 7 PM Central Dec 12, evening-2's prep");
 assert.equal(resolveBlock("evening-2", new Date("2026-12-16T02:40:00Z")).date, "2026-12-15");
-assert.equal(resolveBlock("evening-2", new Date("2026-12-16T02:40:00Z")).title, "Hematology Marathon Broadcast Day 4, Evening | ConferenceHype");
+assert.equal(resolveBlock("evening-2", new Date("2026-12-16T02:40:00Z")).title, "Hematology Marathon Broadcast Day 5, Evening | ConferenceHype");
 assert.equal(resolveBlock("evening-1", new Date("2026-12-14T22:00:00Z")).title, resolveBlock("evening-2", new Date("2026-12-15T01:00:00Z")).title, "both evening runs share one event");
 // A queued duplicate that starts after its block ended does nothing.
 assert.equal(resolveBlock("morning", new Date("2026-12-12T15:01:00Z")).go, false);

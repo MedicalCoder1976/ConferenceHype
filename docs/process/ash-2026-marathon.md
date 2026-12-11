@@ -1,4 +1,4 @@
-# Hematology marathon broadcast (ASH meeting, Dec 12-15, 2026)
+# Hematology marathon broadcast (Dec 11-15, 2026: lead-in day + ASH meeting)
 
 Public name on YouTube: "Hematology Marathon Broadcast Day N | ConferenceHype".
 
@@ -17,7 +17,7 @@ ConferenceHype YouTube channel and X, every day of the ASH meeting.
 
 ## Schedule
 
-Every meeting day, Dec 12-15, in New Orleans time (the meeting is in New
+Every day from Fri Dec 11 (an extra lead-in day) through Tue Dec 15, in New Orleans time (the meeting is in New
 Orleans; US Central, UTC-6 in December):
 
 | New Orleans (CT) | UTC | What | YouTube event |
@@ -36,8 +36,8 @@ Orleans; US Central, UTC-6 in December):
   event has auto-stop off so the hand-over at 9 PM does not end it; evening-2
   ends it at midnight.
 - Cron (UTC), each every 20 minutes from 2 h to 20 min before its block:
-  morning `*/20 10,11 12-15 12 *`, afternoon `*/20 16,17 12-15 12 *`,
-  evening-1 `*/20 22,23 12-15 12 *`, evening-2 `*/20 1,2 13-16 12 *`.
+  morning `*/20 10,11 11-15 12 *`, afternoon `*/20 16,17 11-15 12 *`,
+  evening-1 `*/20 22,23 11-15 12 *`, evening-2 `*/20 1,2 12-16 12 *`.
   GitHub delays or drops scheduled runs in this repo, so there are six
   firings per block. Firings of one block run one at a time, and a run that
   starts after its block has ended does nothing.
@@ -66,7 +66,7 @@ until every video has aired. Time left over is filled with
 GitHub (keep total `duration_seconds` ≤ 10800). The broadcast reads the
 committed file each morning.
 
-## One-time setup (before Dec 12)
+## One-time setup (before the first block, Fri Dec 11 6 AM CT)
 
 1. **Live streaming enabled** on the YouTube channel (Studio → Go live). A
    channel that has never streamed needs up to 24 hours for activation.
