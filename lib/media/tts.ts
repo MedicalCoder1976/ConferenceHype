@@ -202,7 +202,12 @@ export const PHARMA_SPOKEN_PRONUNCIATIONS = [
   ["Bristol Myers Squibb", "Bris-tol Myers Squibb"],
   ["Daiichi Sankyo", "Dye-ee-chee Sank-yoh"],
   ["Eli Lilly", "Ee-ly Lilly"],
-  ["Genentech", "Jen-en-tek"],
+  // 2026-12-11 (operator): "Jen-en-tek" came out choppy, JEN-ENT-EK with every
+  // syllable stressed (ʤˈɛnˈɛntˈɛk). The plain word already reads JEN-un-tek
+  // (ʤˈɛnəntˌɛk) in both voices, so normalize case (ALL-CAPS was spelled out)
+  // and the common "Genentec" misspelling to it.
+  ["Genentech", "Genentech"],
+  ["Genentec", "Genentech"],
   ["Gilead", "Gil-ee-ad"],
   ["GlaxoSmithKline", "Glak-so Smith Kline"],
   ["GSK", "G S K"],
