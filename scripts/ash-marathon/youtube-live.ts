@@ -80,6 +80,10 @@ async function main() {
       token, "/liveBroadcasts?part=id,snippet,status,contentDetails&broadcastStatus=upcoming&maxResults=50");
     const streams = await youtube<{ items?: { id: string; status?: { streamStatus?: string } }[] }>(token, "/liveStreams?part=id,status&mine=true&maxResults=50");
     const active = new Set((streams.items ?? []).filter((item) => item.status?.streamStatus === "active").map((item) => item.id));
+    for (const stream of streams.items ?? []) console.log(`stream ${stream.id}: ${stream.status?.streamStatus}`);
+    const all = await youtube<{ items?: (LiveBroadcast & { snippet?: { title?: string; scheduledStartTime?: string } })[] }>(
+      token, "/liveBroadcasts?part=id,snippet,status,contentDetails&mine=true&maxResults=15");
+    for (const item of all.items ?? []) console.log(`broadcast ${item.id} [${item.status?.lifeCycleStatus}] bound ${item.contentDetails?.boundStreamId}: ${item.snippet?.title}`);
     for (const item of broadcasts.items ?? []) {
       const title = item.snippet?.title ?? "";
       const due = Date.parse(item.snippet?.scheduledStartTime ?? "") <= now;
