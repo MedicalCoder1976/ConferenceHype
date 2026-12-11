@@ -22,9 +22,8 @@ for (const date of dates) {
         if (!personaId || getPersona(personaId).id !== personaId) throw new Error(`unknown personaId ${personaId}`);
         const story = parsePreparedStory(input);
         for (const card of story.cards) assertCleanNarration(card.script);
-        // On air: the narration at the measured pace plus the ~20 s notice card
-        // (no transition or closing card in marathon segments).
-        seconds += story.spokenWords / 1.95 + 22;
+        // Calibrated on the first 55 rendered segments (Dec 11): 48 s of cards plus 0.335 s per word.
+        seconds += 48 + story.spokenWords * 0.335;
         if (personas.at(-1) === personaId) throw new Error(`same voice as the previous segment (${personaId})`);
         personas.push(personaId);
       } catch (error) {
