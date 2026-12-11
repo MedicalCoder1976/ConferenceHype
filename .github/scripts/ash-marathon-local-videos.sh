@@ -42,7 +42,7 @@ while read -r AID; do
     -H "apikey: ${SUPABASE_SERVICE_ROLE_KEY}" -H "Authorization: Bearer ${SUPABASE_SERVICE_ROLE_KEY}" \
     --data-urlencode "select=youtube_video_id" --data-urlencode "id=eq.${BID}" | jq -r '.[0].youtube_video_id // empty')"
   if [ -z "$VID" ]; then echo "artifact $AID: no YouTube id recorded"; rm -rf "$D"; continue; fi
-  if ! grep -qx "$VID" "$TMP/catalog.txt"; then echo "artifact $AID: $VID is not a public catalog video"; rm -rf "$D"; continue; fi
+  if ! grep -qxF -e "$VID" "$TMP/catalog.txt"; then echo "artifact $AID: $VID is not a public catalog video"; rm -rf "$D"; continue; fi
   if [ ! -s "$OUT/$VID.mp4" ]; then
     mv "$MP4" "$OUT/$VID.mp4"
     printf '%s\t%s\n' "$VID" "$(realpath "$OUT/$VID.mp4")" >> "$OUT/index.tsv"
