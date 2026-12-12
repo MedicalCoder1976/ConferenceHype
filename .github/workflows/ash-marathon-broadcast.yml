@@ -266,6 +266,8 @@ jobs:
           echo "Lineup: $DAY from $LIST" | tee -a "$GITHUB_STEP_SUMMARY"
           bash .github/scripts/ash-marathon-prepare.sh "$LIST" "$DAY" "$WORK_DIR"
         env:
+          # Gaps the videos cannot fill show a hematology slate, not the old station loop.
+          FALLBACK_VIDEO: public/rendered/hematology-marathon-slate.mp4
           FILL_TITLE_REGEX: ${{ steps.block.outputs.fill_regex }}
           FILL_EXCLUDE_REGEX: ${{ steps.block.outputs.fill_exclude_regex }}
           MAX_ITEMS: ${{ inputs.dry_run && '2' || '' }}

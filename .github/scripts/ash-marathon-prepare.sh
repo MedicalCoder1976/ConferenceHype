@@ -156,6 +156,24 @@ if [ "$TOTAL" -eq 0 ] && [ -z "${MAX_ITEMS:-}" ]; then
   exit 1
 fi
 
+# Still short (FILL_TITLE_REGEX set, i.e. hematology-only days): replay this
+# block's own videos rather than air minutes of the fallback slate.
+if [ -n "${FILL_TITLE_REGEX:-}" ] && [ "${LOOP_LINEUP:-}" != "1" ] && [ -z "${MAX_ITEMS:-}" ] && [ $((BLOCK_SECONDS - TOTAL)) -gt 300 ]; then
+  echo "Replaying this block's videos to fill $((BLOCK_SECONDS - TOTAL))s"
+  cp "$WORK/concat.txt" "$WORK/concat.first.txt"; cp "$WORK/lineup.tsv" "$WORK/lineup.first.tsv"
+  REPLAYED=1
+  while [ "$REPLAYED" -gt 0 ] && [ $((BLOCK_SECONDS - TOTAL)) -gt 300 ]; do
+    REPLAYED=0
+    while IFS=$'\t' read -r ORDER VIDEO_ID DUR TITLE <&3 && IFS= read -r LINE <&4; do
+      [ "$VIDEO_ID" = "program" ] && continue
+      [ $((BLOCK_SECONDS - TOTAL)) -le 300 ] && break
+      [ $((TOTAL + DUR)) -gt "$BLOCK_SECONDS" ] && continue
+      echo "$LINE" >> "$WORK/concat.txt"; TOTAL=$((TOTAL + DUR)); REPLAYED=1
+      printf '%s\t%s\t%s\t%s\n' "R$ORDER" "$VIDEO_ID" "$DUR" "$TITLE (replay)" >> "$WORK/lineup.tsv"
+    done 3< "$WORK/lineup.first.tsv" 4< "$WORK/concat.first.txt"
+  done
+fi
+
 # Fill the rest of the 3 hours with the station's fallback loop so the stream
 # runs the full block and ends cleanly.
 REMAINING=$((BLOCK_SECONDS - TOTAL))
