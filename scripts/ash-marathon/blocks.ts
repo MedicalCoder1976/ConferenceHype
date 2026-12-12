@@ -47,13 +47,24 @@ export const BLOCK_OVERRIDES: Record<string, Partial<Record<BlockId, { startEt: 
   "2026-12-12": { morning: { startEt: "05:00", hours: 4 } }
 };
 /** Blocks that air the channel's newest ASH uploads (picked at prep time) instead of the day's lineup. */
-export const NEWEST_ASH_BLOCKS: Record<string, BlockId[]> = { "2026-12-12": ["afternoon"] };
+export const NEWEST_ASH_BLOCKS: Record<string, BlockId[]> = {
+  "2026-12-12": ["afternoon"],
+  "2026-12-13": ["afternoon"],
+  "2026-12-14": ["afternoon"],
+  "2026-12-15": ["afternoon"]
+};
 /**
  * Blocks that air a lineup from content/broadcasts/ash-2026-marathon/lineups/<date>.json
  * (its days[].date is the block id) instead of the day's lineup in playlist.json.
  * Sat Dec 12 evening: hematology-only lineups, so the evening does not repeat the morning.
  */
-export const LINEUP_FILE_BLOCKS: Record<string, BlockId[]> = { "2026-12-12": ["evening-1", "evening-2"] };
+export const LINEUP_FILE_BLOCKS: Record<string, BlockId[]> = {
+  "2026-12-12": ["evening-1", "evening-2"],
+  // Sun-Tue: hematology-only lineups for every video block except the newest-ASH afternoon.
+  "2026-12-13": ["morning", "evening-1", "evening-2"],
+  "2026-12-14": ["morning", "evening-1", "evening-2"],
+  "2026-12-15": ["morning", "evening-1", "evening-2"]
+};
 export const LINEUPS_DIR = "content/broadcasts/ash-2026-marathon/lineups";
 /** A narrated program (programs.ts) aired at the start of a video block, before its videos. */
 export const LEAD_PROGRAMS: Record<string, Partial<Record<BlockId, string>>> = { "2026-12-12": { "evening-1": "program-3" } };
