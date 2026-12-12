@@ -1,0 +1,1160 @@
+{
+ "description": "Sat Dec 12 evening (7 PM-1 AM ET) of the Hematology Marathon Broadcast #ASH2026: hematology-only lineups. evening-1 opens with narrated program-3 when it is rendered; evening-2 airs the ASH 2026 abstract updates by disease area. The catalog is hematology-only, so any gap is filled with hematology videos.",
+ "days": [
+  {
+   "date": "evening-1",
+   "items": [
+    {
+     "order": 1,
+     "video_id": "DMGE4ZJ14-A",
+     "url": "https://www.youtube.com/watch?v=DMGE4ZJ14-A",
+     "title": "IMS 2026 in Glasgow: J&J's Cilta-cel, Teclistamab and Talquetamab Headline",
+     "published_at": "2026-09-22T18:22:27Z",
+     "duration_seconds": 312,
+     "group": "general"
+    },
+    {
+     "order": 2,
+     "video_id": "Ekz8GeQBaVw",
+     "url": "https://www.youtube.com/watch?v=Ekz8GeQBaVw",
+     "title": "IMS 26 DAY 1: Myeloma World Debates \"Cure\" as AbbVie's Etentamig Awaits Plenary",
+     "published_at": "2026-09-23T14:24:12Z",
+     "duration_seconds": 277,
+     "group": "hematology"
+    },
+    {
+     "order": 3,
+     "video_id": "BMbhiuKavaI",
+     "url": "https://www.youtube.com/watch?v=BMbhiuKavaI",
+     "title": "IMS26 MYELOMA EVENING EDITION: 100% Response Rates seen!",
+     "published_at": "2026-09-23T22:49:18Z",
+     "duration_seconds": 290,
+     "group": "hematology"
+    },
+    {
+     "order": 4,
+     "video_id": "70kx3ITlGGY",
+     "url": "https://www.youtube.com/watch?v=70kx3ITlGGY",
+     "title": "IMS 2026 Morning Edition: J&J's Ramantamig Trispecific Hits 100% ORR in Naive Patients",
+     "published_at": "2026-09-24T15:21:11Z",
+     "duration_seconds": 237,
+     "group": "general"
+    },
+    {
+     "order": 5,
+     "video_id": "yK4bXCgb1Jo",
+     "url": "https://www.youtube.com/watch?v=yK4bXCgb1Jo",
+     "title": "IMS 2026 EVENING UPDATE: AbbVie's Etentamig Delivers Full Phase 3 Data at Plenary",
+     "published_at": "2026-09-25T03:08:26Z",
+     "duration_seconds": 300,
+     "group": "general"
+    },
+    {
+     "order": 6,
+     "video_id": "pO6RyGEeZJg",
+     "url": "https://www.youtube.com/watch?v=pO6RyGEeZJg",
+     "title": "IMS 2026Biggest Buzz: AbbVie's Randomized Bispecific and Eli Lilly's CAR-T Bet",
+     "published_at": "2026-09-25T18:03:17Z",
+     "duration_seconds": 298,
+     "group": "hematology"
+    },
+    {
+     "order": 7,
+     "video_id": "gfGmBWNmCCY",
+     "url": "https://www.youtube.com/watch?v=gfGmBWNmCCY",
+     "title": "IMS 2026 Wrap-Up: In-Body CAR-T Hits 90% RR, AbbVie's Etentamig SUCCESS",
+     "published_at": "2026-10-02T00:11:39Z",
+     "duration_seconds": 272,
+     "group": "hematology"
+    },
+    {
+     "order": 8,
+     "video_id": "pKJ8lhuufIE",
+     "url": "https://www.youtube.com/watch?v=pKJ8lhuufIE",
+     "title": "ConferenceHype: ASH 2025 Leukemia Highlights - Pirtobrutinib, CLL17 & Venetoclax Breakthroughs",
+     "published_at": "2026-07-27T13:22:43Z",
+     "duration_seconds": 1801,
+     "group": "ash"
+    },
+    {
+     "order": 9,
+     "video_id": "mPt8NACLxhQ",
+     "url": "https://www.youtube.com/watch?v=mPt8NACLxhQ",
+     "title": "ConferenceHype: ASH 2025 Highlights - Teclistamab, Epcoritamab & Myeloma Breakthroughs",
+     "published_at": "2026-07-27T13:22:39Z",
+     "duration_seconds": 1801,
+     "group": "ash"
+    },
+    {
+     "order": 10,
+     "video_id": "qsaqlXigOPg",
+     "url": "https://www.youtube.com/watch?v=qsaqlXigOPg",
+     "title": "In Memoriam: Robert Kyle, Father of Myeloma, Who Named MGUS and Smoldering Myeloma",
+     "published_at": "2026-10-16T19:20:32Z",
+     "duration_seconds": 692,
+     "group": "hematology"
+    },
+    {
+     "order": 11,
+     "video_id": "VJ-02TkDkVo",
+     "url": "https://www.youtube.com/watch?v=VJ-02TkDkVo",
+     "title": "AbbVie Venclexta Plus Azacitidine Outperforms Intense Chemo in Newly Diagnosed AML: PARADIGM Trial",
+     "published_at": "2026-09-03T15:50:10Z",
+     "duration_seconds": 480,
+     "group": "hematology"
+    },
+    {
+     "order": 12,
+     "video_id": "7J0q30nKxnE",
+     "url": "https://www.youtube.com/watch?v=7J0q30nKxnE",
+     "title": "Leukemia Vaccine Galinpepimut-S Cuts AML Death Risk 41% in Phase 3 REGAL Trial",
+     "published_at": "2026-11-20T00:32:38Z",
+     "duration_seconds": 297,
+     "group": "hematology"
+    },
+    {
+     "order": 13,
+     "video_id": "0y4hV9M0XgU",
+     "url": "https://www.youtube.com/watch?v=0y4hV9M0XgU",
+     "title": "Modern Management of Mantle Cell Lymphoma: What the Evidence Actually Supports",
+     "published_at": "2026-07-29T03:40:23Z",
+     "duration_seconds": 1561,
+     "group": "hematology"
+    },
+    {
+     "order": 14,
+     "video_id": "22Dlb7zTEA4",
+     "url": "https://www.youtube.com/watch?v=22Dlb7zTEA4",
+     "title": "ASH 2026 MDS ABSTRACTS Update 12: Taiho Pill Matches Azacitidine Shot; Akeso Drug CR 30% vs 12%",
+     "published_at": "2026-11-26T14:01:08Z",
+     "duration_seconds": 382,
+     "group": "ash"
+    },
+    {
+     "order": 15,
+     "video_id": "xjecypZrAIM",
+     "url": "https://www.youtube.com/watch?v=xjecypZrAIM",
+     "title": "ASH 2026 Update 11: Gilteritinib Beats Midostaurin in AML; Ziftomenib Combo Hits 68% Response",
+     "published_at": "2026-11-25T13:14:09Z",
+     "duration_seconds": 383,
+     "group": "ash"
+    },
+    {
+     "order": 16,
+     "video_id": "XOLYsmSFUmY",
+     "url": "https://www.youtube.com/watch?v=XOLYsmSFUmY",
+     "title": "ASH 2026 Update 10: Golcadomide Hits 100% Complete Response in Lymphoma; Odronextamab 69% in MZL",
+     "published_at": "2026-11-24T23:20:58Z",
+     "duration_seconds": 384,
+     "group": "ash"
+    },
+    {
+     "order": 17,
+     "video_id": "KZOopeGAhd0",
+     "url": "https://www.youtube.com/watch?v=KZOopeGAhd0",
+     "title": "ASH 2026 Update 9: CARTITUDE-4, IsKia, ADVANCE",
+     "published_at": "2026-11-24T12:26:06Z",
+     "duration_seconds": 403,
+     "group": "ash"
+    },
+    {
+     "order": 18,
+     "video_id": "ucZAszSAaA0",
+     "url": "https://www.youtube.com/watch?v=ucZAszSAaA0",
+     "title": "ASH 2026 Update 8: Three-Target Myeloma Drug Hits 85% Response; Mezigdomide Doubles PFS",
+     "published_at": "2026-11-23T00:09:56Z",
+     "duration_seconds": 380,
+     "group": "ash"
+    },
+    {
+     "order": 19,
+     "video_id": "-TnIpwm-wZA",
+     "url": "https://www.youtube.com/watch?v=-TnIpwm-wZA",
+     "title": "ASH 2026 Update 7: BEXMAB Survival, APG-5918 TCL Data",
+     "published_at": "2026-11-19T12:47:33Z",
+     "duration_seconds": 313,
+     "group": "ash"
+    },
+    {
+     "order": 20,
+     "video_id": "TNk8nocWcEw",
+     "url": "https://www.youtube.com/watch?v=TNk8nocWcEw",
+     "title": "ASH 2026 Update 6: AQUILA, DFP-10917, MEASURE MRD",
+     "published_at": "2026-11-16T13:21:40Z",
+     "duration_seconds": 483,
+     "group": "ash"
+    },
+    {
+     "order": 21,
+     "video_id": "09d3VinmKuc",
+     "url": "https://www.youtube.com/watch?v=09d3VinmKuc",
+     "title": "ASH 2026 Update 5: VICEROY, cAMeLot-1, Dual CAR T, FMT for GVHD",
+     "published_at": "2026-11-13T12:18:42Z",
+     "duration_seconds": 429,
+     "group": "ash"
+    },
+    {
+     "order": 22,
+     "video_id": "2JwpOaF3U44",
+     "url": "https://www.youtube.com/watch?v=2JwpOaF3U44",
+     "title": "ASH 2026 Update 4: MonumenTAL-6, MagnetisMM-5, SCD-CARRE",
+     "published_at": "2026-11-12T12:40:00Z",
+     "duration_seconds": 413,
+     "group": "ash"
+    },
+    {
+     "order": 23,
+     "video_id": "weq3_pgDwVc",
+     "url": "https://www.youtube.com/watch?v=weq3_pgDwVc",
+     "title": "ASH 2026 Update 3: Majic and Excaliber Phase 3 Data",
+     "published_at": "2026-11-10T20:13:53Z",
+     "duration_seconds": 371,
+     "group": "ash"
+    },
+    {
+     "order": 24,
+     "video_id": "s5yAezbZGsY",
+     "url": "https://www.youtube.com/watch?v=s5yAezbZGsY",
+     "title": "ASH 2026 Update 2: Orelabrutinib ITP, IKS03, Mangrove",
+     "published_at": "2026-11-05T20:25:17Z",
+     "duration_seconds": 385,
+     "group": "ash"
+    },
+    {
+     "order": 25,
+     "video_id": "qILKiIVVm6Q",
+     "url": "https://www.youtube.com/watch?v=qILKiIVVm6Q",
+     "title": "ASH 2026 Update 1: Lotis-7, Lotis-5, Annamycin, IM-1021",
+     "published_at": "2026-11-05T12:37:28Z",
+     "duration_seconds": 500,
+     "group": "ash"
+    },
+    {
+     "order": 26,
+     "video_id": "UFKjef0Xvzc",
+     "url": "https://www.youtube.com/watch?v=UFKjef0Xvzc",
+     "title": "ASH 2026 Preview: Ivosidenib Plenary Win, Ramantamig in New Myeloma, Sickle Gene Correction",
+     "published_at": "2026-11-04T16:57:44Z",
+     "duration_seconds": 340,
+     "group": "ash"
+    }
+   ]
+  },
+  {
+   "date": "evening-2",
+   "items": [
+    {
+     "order": 1,
+     "video_id": "pZ5k316TmSE",
+     "url": "https://www.youtube.com/watch?v=pZ5k316TmSE",
+     "title": "ASH 2026 ALL ABSTRACTS Update 16: Novartis' Scemblix Combo Puts 17 of 17 in Remission; CAR T 91%",
+     "published_at": "2026-11-27T23:21:31Z",
+     "duration_seconds": 394,
+     "group": "ash"
+    },
+    {
+     "order": 2,
+     "video_id": "pgfWdvbz8v0",
+     "url": "https://www.youtube.com/watch?v=pgfWdvbz8v0",
+     "title": "ASH 2026 MPN ABSTRACTS Update 19: Novartis Pelabresib Holds 3 Years; JNJ-9968 Normalizes Platelets",
+     "published_at": "2026-11-28T16:55:29Z",
+     "duration_seconds": 394,
+     "group": "ash"
+    },
+    {
+     "order": 3,
+     "video_id": "-IcSevXzCho",
+     "url": "https://www.youtube.com/watch?v=-IcSevXzCho",
+     "title": "ASH 2026 CML ABSTRACTS Update 21: Novartis Scemblix Beats Tasigna on Side Effects; Merck's MK-4208",
+     "published_at": "2026-11-28T22:55:26Z",
+     "duration_seconds": 378,
+     "group": "ash"
+    },
+    {
+     "order": 4,
+     "video_id": "NuaPPllZJMU",
+     "url": "https://www.youtube.com/watch?v=NuaPPllZJMU",
+     "title": "ASH 2026 MPN ABSTRACTS Update 27: New PV Pill Wins 33% vs 2%; Incyte ET Antibody; Sanofi's Ayvakit",
+     "published_at": "2026-11-30T00:55:19Z",
+     "duration_seconds": 377,
+     "group": "ash"
+    },
+    {
+     "order": 5,
+     "video_id": "8k973SgFtRk",
+     "url": "https://www.youtube.com/watch?v=8k973SgFtRk",
+     "title": "ASH 2026 Late Breaking Abstract Update 36: Roche's Lunsumio Combo Beats Follicular Lymphoma Standard",
+     "published_at": "2026-12-07T22:09:29Z",
+     "duration_seconds": 293,
+     "group": "ash"
+    },
+    {
+     "order": 6,
+     "video_id": "o3pFM1Jp_sc",
+     "url": "https://www.youtube.com/watch?v=o3pFM1Jp_sc",
+     "title": "ASH 2026 Late Breaking Abstract Update 37: Novo Nordisk Pill Cuts Sickle Cell Crises 27%; Disc",
+     "published_at": "2026-12-08T04:07:31Z",
+     "duration_seconds": 305,
+     "group": "ash"
+    },
+    {
+     "order": 7,
+     "video_id": "6qbJfSXS5v8",
+     "url": "https://www.youtube.com/watch?v=6qbJfSXS5v8",
+     "title": "ASH 2026 Late Breaking Abstract Update 38: Pfizer's Elrexfio Beats Standard Care in Multiple Myeloma",
+     "published_at": "2026-12-08T10:09:07Z",
+     "duration_seconds": 310,
+     "group": "ash"
+    },
+    {
+     "order": 8,
+     "video_id": "mnQixX52tPg",
+     "url": "https://www.youtube.com/watch?v=mnQixX52tPg",
+     "title": "ASH 2026 Late Breaking Abstract Update 39: Transplant First Beats Immune Therapy in Aplastic Anemia",
+     "published_at": "2026-12-08T16:48:58Z",
+     "duration_seconds": 298,
+     "group": "ash"
+    },
+    {
+     "order": 9,
+     "video_id": "jLfuhqhHyi0",
+     "url": "https://www.youtube.com/watch?v=jLfuhqhHyi0",
+     "title": "ASH 2026 Late Breaking Abstract Update 40: All 6 Explained; Roche, Pfizer, Novo Nordisk, Disc",
+     "published_at": "2026-12-08T23:32:57Z",
+     "duration_seconds": 297,
+     "group": "ash"
+    },
+    {
+     "order": 10,
+     "video_id": "xzAjzh8JioE",
+     "url": "https://www.youtube.com/watch?v=xzAjzh8JioE",
+     "title": "ASH 2026 Plenary Session Update 41: Servier's Tibsovo Doubles AML Event-Free Rate; 4 More Papers",
+     "published_at": "2026-12-09T04:07:43Z",
+     "duration_seconds": 332,
+     "group": "ash"
+    },
+    {
+     "order": 11,
+     "video_id": "lO82GYh4VMY",
+     "url": "https://www.youtube.com/watch?v=lO82GYh4VMY",
+     "title": "ASH 2026 CLL ABSTRACTS Update 13: BeOne Combo Leaves No Detectable CLL in 99%; Genmab's Epkinly 83%",
+     "published_at": "2026-11-26T20:55:58Z",
+     "duration_seconds": 357,
+     "group": "ash"
+    },
+    {
+     "order": 12,
+     "video_id": "PPbdg2sArNo",
+     "url": "https://www.youtube.com/watch?v=PPbdg2sArNo",
+     "title": "ASH 2026 Lymphoma ABSTRACTS Update 14: Genmab's Epkinly 94% Complete Response; CRISPR's CAR T 50%",
+     "published_at": "2026-11-27T17:32:36Z",
+     "duration_seconds": 417,
+     "group": "ash"
+    },
+    {
+     "order": 13,
+     "video_id": "C5wX9Kd_Wyk",
+     "url": "https://www.youtube.com/watch?v=C5wX9Kd_Wyk",
+     "title": "ASH 2026 Lymphoma ABSTRACTS Update 18: Venclexta Clears 82% in Mantle Cell; T-Cell, Hodgkin Lymphoma",
+     "published_at": "2026-11-28T14:04:14Z",
+     "duration_seconds": 384,
+     "group": "ash"
+    },
+    {
+     "order": 14,
+     "video_id": "Hr0tchOf8hE",
+     "url": "https://www.youtube.com/watch?v=Hr0tchOf8hE",
+     "title": "ASH 2026 Lymphoma ABSTRACTS Update 20: Chemo-Free Calquence in Mantle Cell; Keytruda in Hodgkin",
+     "published_at": "2026-11-28T18:55:06Z",
+     "duration_seconds": 373,
+     "group": "ash"
+    },
+    {
+     "order": 15,
+     "video_id": "kKDwrqLJ7k4",
+     "url": "https://www.youtube.com/watch?v=kKDwrqLJ7k4",
+     "title": "ASH 2026 Follicular Lymphoma ABSTRACTS Update 23: AstraZeneca's Surovatamig 95% Complete Response",
+     "published_at": "2026-11-29T13:46:44Z",
+     "duration_seconds": 371,
+     "group": "ash"
+    },
+    {
+     "order": 16,
+     "video_id": "U_YCUdwj4EU",
+     "url": "https://www.youtube.com/watch?v=U_YCUdwj4EU",
+     "title": "ASH 2026 Lymphoma ABSTRACTS Update 29: CAR T Made Inside the Body; IASO, Simnova; Kure Cells 81% CR",
+     "published_at": "2026-11-30T14:58:28Z",
+     "duration_seconds": 317,
+     "group": "ash"
+    },
+    {
+     "order": 17,
+     "video_id": "nW_XNhd_rzE",
+     "url": "https://www.youtube.com/watch?v=nW_XNhd_rzE",
+     "title": "ASH 2026 Mantle Cell Lymphoma ABSTRACTS Update 31: Lilly's Jaypirca Combo 96% Complete Response",
+     "published_at": "2026-12-02T10:59:34Z",
+     "duration_seconds": 337,
+     "group": "ash"
+    },
+    {
+     "order": 18,
+     "video_id": "bsQe-ba74j0",
+     "url": "https://www.youtube.com/watch?v=bsQe-ba74j0",
+     "title": "ASH 2026 T-Cell Lymphoma ABSTRACTS Update 32: Vittoria's CD5 CAR-T Hits 75% Complete Response",
+     "published_at": "2026-12-03T00:54:26Z",
+     "duration_seconds": 398,
+     "group": "ash"
+    },
+    {
+     "order": 19,
+     "video_id": "9V2aBEw_qrE",
+     "url": "https://www.youtube.com/watch?v=9V2aBEw_qrE",
+     "title": "ASH 2026 DLBCL ABSTRACTS Update 34: Roche's Columvi Doubles Survival, 45% Alive at 4 Years",
+     "published_at": "2026-12-05T00:10:56Z",
+     "duration_seconds": 382,
+     "group": "ash"
+    },
+    {
+     "order": 20,
+     "video_id": "2o-7kdqm3vs",
+     "url": "https://www.youtube.com/watch?v=2o-7kdqm3vs",
+     "title": "ASH 2026 DLBCL ABSTRACTS Update 35: Roche's Lunsumio-Polivy Triples Time Without Progression",
+     "published_at": "2026-12-05T22:09:08Z",
+     "duration_seconds": 318,
+     "group": "ash"
+    },
+    {
+     "order": 21,
+     "video_id": "t9IiiCSgcEM",
+     "url": "https://www.youtube.com/watch?v=t9IiiCSgcEM",
+     "title": "ASH 2026 Myeloma ABSTRACTS Update 17: Gilead CAR T 96% Response; Regeneron's Lynozyfic Clears MRD",
+     "published_at": "2026-11-28T03:45:07Z",
+     "duration_seconds": 403,
+     "group": "ash"
+    },
+    {
+     "order": 22,
+     "video_id": "JFxKRXlpybw",
+     "url": "https://www.youtube.com/watch?v=JFxKRXlpybw",
+     "title": "ASH 2026 AL Amyloidosis ABSTRACTS Update 24: Johnson and Johnson's Tecvayli: 45% Complete Response",
+     "published_at": "2026-11-29T13:54:02Z",
+     "duration_seconds": 380,
+     "group": "ash"
+    },
+    {
+     "order": 23,
+     "video_id": "8VLo19ZTO4g",
+     "url": "https://www.youtube.com/watch?v=8VLo19ZTO4g",
+     "title": "ASH 2026 Multiple Myeloma ABSTRACTS Update 33: Bristol Myers Dual-Target CAR-T Hits 94% Response",
+     "published_at": "2026-12-04T08:09:36Z",
+     "duration_seconds": 346,
+     "group": "ash"
+    },
+    {
+     "order": 24,
+     "video_id": "6zSWvg7e7JQ",
+     "url": "https://www.youtube.com/watch?v=6zSWvg7e7JQ",
+     "title": "ASH 2026 Update 15: Novartis Abelacimab Loses to Eliquis in Cancer Clots; Novo's Mim8 Protects Kids",
+     "published_at": "2026-11-27T21:01:47Z",
+     "duration_seconds": 425,
+     "group": "ash"
+    },
+    {
+     "order": 25,
+     "video_id": "iKFvsXzaYHA",
+     "url": "https://www.youtube.com/watch?v=iKFvsXzaYHA",
+     "title": "ASH 2026 GVHD ABSTRACTS Update 22: Weekly Rezafungin Matches Daily Pills; Abbisko's Pimicotinib 64%",
+     "published_at": "2026-11-29T03:31:43Z",
+     "duration_seconds": 371,
+     "group": "ash"
+    },
+    {
+     "order": 26,
+     "video_id": "NHp3pth_3VQ",
+     "url": "https://www.youtube.com/watch?v=NHp3pth_3VQ",
+     "title": "ASH 2026 Thalassemia ABSTRACTS Update 25: BMS's Reblozyl 71% vs 0%; Malaria Pill Shields Sickle Cell",
+     "published_at": "2026-11-29T18:51:39Z",
+     "duration_seconds": 390,
+     "group": "ash"
+    },
+    {
+     "order": 27,
+     "video_id": "T86icZn3pSQ",
+     "url": "https://www.youtube.com/watch?v=T86icZn3pSQ",
+     "title": "ASH 2026 Hemophilia A ABSTRACTS Update 26: Novo's Mim8 Holds Bleeds Low for 2.5 Years",
+     "published_at": "2026-11-29T19:00:05Z",
+     "duration_seconds": 364,
+     "group": "ash"
+    },
+    {
+     "order": 28,
+     "video_id": "QTW2d_rh3OY",
+     "url": "https://www.youtube.com/watch?v=QTW2d_rh3OY",
+     "title": "ASH 2026 PNH ABSTRACTS Update 28: Oral Pill Tops Soliris 87% vs 4%; Chia Tai Tianqing, Fosun",
+     "published_at": "2026-11-30T10:56:41Z",
+     "duration_seconds": 365,
+     "group": "ash"
+    },
+    {
+     "order": 29,
+     "video_id": "-Ba-nm9iYxk",
+     "url": "https://www.youtube.com/watch?v=-Ba-nm9iYxk",
+     "title": "ASH 2026 ITP ABSTRACTS Update 30: Lakefront's 3-Week Shot Lifts Platelets in 90%",
+     "published_at": "2026-12-01T17:33:11Z",
+     "duration_seconds": 351,
+     "group": "ash"
+    },
+    {
+     "order": 30,
+     "video_id": "6V5Cg3TzUJo",
+     "url": "https://www.youtube.com/watch?v=6V5Cg3TzUJo",
+     "title": "JOURNAL CLUB | Hematologists | Blood: Acute Myeloid Leukemia - New Hematology Research",
+     "published_at": "2026-08-24T11:15:34Z",
+     "duration_seconds": 724,
+     "group": "hematology"
+    },
+    {
+     "order": 31,
+     "video_id": "VrriILwo86Q",
+     "url": "https://www.youtube.com/watch?v=VrriILwo86Q",
+     "title": "JOURNAL CLUB | Hematologists | Blood: Acute Lymphoblastic Leukemia - New Hematology Research",
+     "published_at": "2026-08-20T11:15:11Z",
+     "duration_seconds": 761,
+     "group": "hematology"
+    },
+    {
+     "order": 32,
+     "video_id": "dNg5NrH-aYo",
+     "url": "https://www.youtube.com/watch?v=dNg5NrH-aYo",
+     "title": "JOURNAL CLUB | Hematologists | Blood: Acute Myeloid Leukemia - New Hematology Research",
+     "published_at": "2026-08-13T11:15:00Z",
+     "duration_seconds": 881,
+     "group": "hematology"
+    },
+    {
+     "order": 33,
+     "video_id": "v0Jktb83ntk",
+     "url": "https://www.youtube.com/watch?v=v0Jktb83ntk",
+     "title": "JOURNAL CLUB | Hematologists | Blood: Chronic Lymphocytic Leukemia - New Hematology Research",
+     "published_at": "2026-08-10T11:15:20Z",
+     "duration_seconds": 913,
+     "group": "hematology"
+    },
+    {
+     "order": 34,
+     "video_id": "SIINj_IJQtY",
+     "url": "https://www.youtube.com/watch?v=SIINj_IJQtY",
+     "title": "JOURNAL CLUB | Hematologists | Blood: Chronic Lymphocytic Leukemia - New Hematology Research",
+     "published_at": "2026-08-05T13:55:13Z",
+     "duration_seconds": 893,
+     "group": "hematology"
+    }
+   ]
+  }
+ ],
+ "catalog": [
+  {
+   "order": 1,
+   "video_id": "xzAjzh8JioE",
+   "url": "https://www.youtube.com/watch?v=xzAjzh8JioE",
+   "title": "ASH 2026 Plenary Session Update 41: Servier's Tibsovo Doubles AML Event-Free Rate; 4 More Papers",
+   "published_at": "2026-12-09T04:07:43Z",
+   "duration_seconds": 332,
+   "group": "ash"
+  },
+  {
+   "order": 2,
+   "video_id": "jLfuhqhHyi0",
+   "url": "https://www.youtube.com/watch?v=jLfuhqhHyi0",
+   "title": "ASH 2026 Late Breaking Abstract Update 40: All 6 Explained; Roche, Pfizer, Novo Nordisk, Disc",
+   "published_at": "2026-12-08T23:32:57Z",
+   "duration_seconds": 297,
+   "group": "ash"
+  },
+  {
+   "order": 3,
+   "video_id": "mnQixX52tPg",
+   "url": "https://www.youtube.com/watch?v=mnQixX52tPg",
+   "title": "ASH 2026 Late Breaking Abstract Update 39: Transplant First Beats Immune Therapy in Aplastic Anemia",
+   "published_at": "2026-12-08T16:48:58Z",
+   "duration_seconds": 298,
+   "group": "ash"
+  },
+  {
+   "order": 4,
+   "video_id": "6qbJfSXS5v8",
+   "url": "https://www.youtube.com/watch?v=6qbJfSXS5v8",
+   "title": "ASH 2026 Late Breaking Abstract Update 38: Pfizer's Elrexfio Beats Standard Care in Multiple Myeloma",
+   "published_at": "2026-12-08T10:09:07Z",
+   "duration_seconds": 310,
+   "group": "ash"
+  },
+  {
+   "order": 5,
+   "video_id": "o3pFM1Jp_sc",
+   "url": "https://www.youtube.com/watch?v=o3pFM1Jp_sc",
+   "title": "ASH 2026 Late Breaking Abstract Update 37: Novo Nordisk Pill Cuts Sickle Cell Crises 27%; Disc",
+   "published_at": "2026-12-08T04:07:31Z",
+   "duration_seconds": 305,
+   "group": "ash"
+  },
+  {
+   "order": 6,
+   "video_id": "8k973SgFtRk",
+   "url": "https://www.youtube.com/watch?v=8k973SgFtRk",
+   "title": "ASH 2026 Late Breaking Abstract Update 36: Roche's Lunsumio Combo Beats Follicular Lymphoma Standard",
+   "published_at": "2026-12-07T22:09:29Z",
+   "duration_seconds": 293,
+   "group": "ash"
+  },
+  {
+   "order": 7,
+   "video_id": "2o-7kdqm3vs",
+   "url": "https://www.youtube.com/watch?v=2o-7kdqm3vs",
+   "title": "ASH 2026 DLBCL ABSTRACTS Update 35: Roche's Lunsumio-Polivy Triples Time Without Progression",
+   "published_at": "2026-12-05T22:09:08Z",
+   "duration_seconds": 318,
+   "group": "ash"
+  },
+  {
+   "order": 8,
+   "video_id": "9V2aBEw_qrE",
+   "url": "https://www.youtube.com/watch?v=9V2aBEw_qrE",
+   "title": "ASH 2026 DLBCL ABSTRACTS Update 34: Roche's Columvi Doubles Survival, 45% Alive at 4 Years",
+   "published_at": "2026-12-05T00:10:56Z",
+   "duration_seconds": 382,
+   "group": "ash"
+  },
+  {
+   "order": 9,
+   "video_id": "8VLo19ZTO4g",
+   "url": "https://www.youtube.com/watch?v=8VLo19ZTO4g",
+   "title": "ASH 2026 Multiple Myeloma ABSTRACTS Update 33: Bristol Myers Dual-Target CAR-T Hits 94% Response",
+   "published_at": "2026-12-04T08:09:36Z",
+   "duration_seconds": 346,
+   "group": "ash"
+  },
+  {
+   "order": 10,
+   "video_id": "bsQe-ba74j0",
+   "url": "https://www.youtube.com/watch?v=bsQe-ba74j0",
+   "title": "ASH 2026 T-Cell Lymphoma ABSTRACTS Update 32: Vittoria's CD5 CAR-T Hits 75% Complete Response",
+   "published_at": "2026-12-03T00:54:26Z",
+   "duration_seconds": 398,
+   "group": "ash"
+  },
+  {
+   "order": 11,
+   "video_id": "nW_XNhd_rzE",
+   "url": "https://www.youtube.com/watch?v=nW_XNhd_rzE",
+   "title": "ASH 2026 Mantle Cell Lymphoma ABSTRACTS Update 31: Lilly's Jaypirca Combo 96% Complete Response",
+   "published_at": "2026-12-02T10:59:34Z",
+   "duration_seconds": 337,
+   "group": "ash"
+  },
+  {
+   "order": 12,
+   "video_id": "-Ba-nm9iYxk",
+   "url": "https://www.youtube.com/watch?v=-Ba-nm9iYxk",
+   "title": "ASH 2026 ITP ABSTRACTS Update 30: Lakefront's 3-Week Shot Lifts Platelets in 90%",
+   "published_at": "2026-12-01T17:33:11Z",
+   "duration_seconds": 351,
+   "group": "ash"
+  },
+  {
+   "order": 13,
+   "video_id": "U_YCUdwj4EU",
+   "url": "https://www.youtube.com/watch?v=U_YCUdwj4EU",
+   "title": "ASH 2026 Lymphoma ABSTRACTS Update 29: CAR T Made Inside the Body; IASO, Simnova; Kure Cells 81% CR",
+   "published_at": "2026-11-30T14:58:28Z",
+   "duration_seconds": 317,
+   "group": "ash"
+  },
+  {
+   "order": 14,
+   "video_id": "QTW2d_rh3OY",
+   "url": "https://www.youtube.com/watch?v=QTW2d_rh3OY",
+   "title": "ASH 2026 PNH ABSTRACTS Update 28: Oral Pill Tops Soliris 87% vs 4%; Chia Tai Tianqing, Fosun",
+   "published_at": "2026-11-30T10:56:41Z",
+   "duration_seconds": 365,
+   "group": "ash"
+  },
+  {
+   "order": 15,
+   "video_id": "NuaPPllZJMU",
+   "url": "https://www.youtube.com/watch?v=NuaPPllZJMU",
+   "title": "ASH 2026 MPN ABSTRACTS Update 27: New PV Pill Wins 33% vs 2%; Incyte ET Antibody; Sanofi's Ayvakit",
+   "published_at": "2026-11-30T00:55:19Z",
+   "duration_seconds": 377,
+   "group": "ash"
+  },
+  {
+   "order": 16,
+   "video_id": "T86icZn3pSQ",
+   "url": "https://www.youtube.com/watch?v=T86icZn3pSQ",
+   "title": "ASH 2026 Hemophilia A ABSTRACTS Update 26: Novo's Mim8 Holds Bleeds Low for 2.5 Years",
+   "published_at": "2026-11-29T19:00:05Z",
+   "duration_seconds": 364,
+   "group": "ash"
+  },
+  {
+   "order": 17,
+   "video_id": "NHp3pth_3VQ",
+   "url": "https://www.youtube.com/watch?v=NHp3pth_3VQ",
+   "title": "ASH 2026 Thalassemia ABSTRACTS Update 25: BMS's Reblozyl 71% vs 0%; Malaria Pill Shields Sickle Cell",
+   "published_at": "2026-11-29T18:51:39Z",
+   "duration_seconds": 390,
+   "group": "ash"
+  },
+  {
+   "order": 18,
+   "video_id": "JFxKRXlpybw",
+   "url": "https://www.youtube.com/watch?v=JFxKRXlpybw",
+   "title": "ASH 2026 AL Amyloidosis ABSTRACTS Update 24: Johnson and Johnson's Tecvayli: 45% Complete Response",
+   "published_at": "2026-11-29T13:54:02Z",
+   "duration_seconds": 380,
+   "group": "ash"
+  },
+  {
+   "order": 19,
+   "video_id": "kKDwrqLJ7k4",
+   "url": "https://www.youtube.com/watch?v=kKDwrqLJ7k4",
+   "title": "ASH 2026 Follicular Lymphoma ABSTRACTS Update 23: AstraZeneca's Surovatamig 95% Complete Response",
+   "published_at": "2026-11-29T13:46:44Z",
+   "duration_seconds": 371,
+   "group": "ash"
+  },
+  {
+   "order": 20,
+   "video_id": "iKFvsXzaYHA",
+   "url": "https://www.youtube.com/watch?v=iKFvsXzaYHA",
+   "title": "ASH 2026 GVHD ABSTRACTS Update 22: Weekly Rezafungin Matches Daily Pills; Abbisko's Pimicotinib 64%",
+   "published_at": "2026-11-29T03:31:43Z",
+   "duration_seconds": 371,
+   "group": "ash"
+  },
+  {
+   "order": 21,
+   "video_id": "-IcSevXzCho",
+   "url": "https://www.youtube.com/watch?v=-IcSevXzCho",
+   "title": "ASH 2026 CML ABSTRACTS Update 21: Novartis Scemblix Beats Tasigna on Side Effects; Merck's MK-4208",
+   "published_at": "2026-11-28T22:55:26Z",
+   "duration_seconds": 378,
+   "group": "ash"
+  },
+  {
+   "order": 22,
+   "video_id": "Hr0tchOf8hE",
+   "url": "https://www.youtube.com/watch?v=Hr0tchOf8hE",
+   "title": "ASH 2026 Lymphoma ABSTRACTS Update 20: Chemo-Free Calquence in Mantle Cell; Keytruda in Hodgkin",
+   "published_at": "2026-11-28T18:55:06Z",
+   "duration_seconds": 373,
+   "group": "ash"
+  },
+  {
+   "order": 23,
+   "video_id": "pgfWdvbz8v0",
+   "url": "https://www.youtube.com/watch?v=pgfWdvbz8v0",
+   "title": "ASH 2026 MPN ABSTRACTS Update 19: Novartis Pelabresib Holds 3 Years; JNJ-9968 Normalizes Platelets",
+   "published_at": "2026-11-28T16:55:29Z",
+   "duration_seconds": 394,
+   "group": "ash"
+  },
+  {
+   "order": 24,
+   "video_id": "C5wX9Kd_Wyk",
+   "url": "https://www.youtube.com/watch?v=C5wX9Kd_Wyk",
+   "title": "ASH 2026 Lymphoma ABSTRACTS Update 18: Venclexta Clears 82% in Mantle Cell; T-Cell, Hodgkin Lymphoma",
+   "published_at": "2026-11-28T14:04:14Z",
+   "duration_seconds": 384,
+   "group": "ash"
+  },
+  {
+   "order": 25,
+   "video_id": "t9IiiCSgcEM",
+   "url": "https://www.youtube.com/watch?v=t9IiiCSgcEM",
+   "title": "ASH 2026 Myeloma ABSTRACTS Update 17: Gilead CAR T 96% Response; Regeneron's Lynozyfic Clears MRD",
+   "published_at": "2026-11-28T03:45:07Z",
+   "duration_seconds": 403,
+   "group": "ash"
+  },
+  {
+   "order": 26,
+   "video_id": "pZ5k316TmSE",
+   "url": "https://www.youtube.com/watch?v=pZ5k316TmSE",
+   "title": "ASH 2026 ALL ABSTRACTS Update 16: Novartis' Scemblix Combo Puts 17 of 17 in Remission; CAR T 91%",
+   "published_at": "2026-11-27T23:21:31Z",
+   "duration_seconds": 394,
+   "group": "ash"
+  },
+  {
+   "order": 27,
+   "video_id": "6zSWvg7e7JQ",
+   "url": "https://www.youtube.com/watch?v=6zSWvg7e7JQ",
+   "title": "ASH 2026 Update 15: Novartis Abelacimab Loses to Eliquis in Cancer Clots; Novo's Mim8 Protects Kids",
+   "published_at": "2026-11-27T21:01:47Z",
+   "duration_seconds": 425,
+   "group": "ash"
+  },
+  {
+   "order": 28,
+   "video_id": "PPbdg2sArNo",
+   "url": "https://www.youtube.com/watch?v=PPbdg2sArNo",
+   "title": "ASH 2026 Lymphoma ABSTRACTS Update 14: Genmab's Epkinly 94% Complete Response; CRISPR's CAR T 50%",
+   "published_at": "2026-11-27T17:32:36Z",
+   "duration_seconds": 417,
+   "group": "ash"
+  },
+  {
+   "order": 29,
+   "video_id": "lO82GYh4VMY",
+   "url": "https://www.youtube.com/watch?v=lO82GYh4VMY",
+   "title": "ASH 2026 CLL ABSTRACTS Update 13: BeOne Combo Leaves No Detectable CLL in 99%; Genmab's Epkinly 83%",
+   "published_at": "2026-11-26T20:55:58Z",
+   "duration_seconds": 357,
+   "group": "ash"
+  },
+  {
+   "order": 30,
+   "video_id": "22Dlb7zTEA4",
+   "url": "https://www.youtube.com/watch?v=22Dlb7zTEA4",
+   "title": "ASH 2026 MDS ABSTRACTS Update 12: Taiho Pill Matches Azacitidine Shot; Akeso Drug CR 30% vs 12%",
+   "published_at": "2026-11-26T14:01:08Z",
+   "duration_seconds": 382,
+   "group": "ash"
+  },
+  {
+   "order": 31,
+   "video_id": "xjecypZrAIM",
+   "url": "https://www.youtube.com/watch?v=xjecypZrAIM",
+   "title": "ASH 2026 Update 11: Gilteritinib Beats Midostaurin in AML; Ziftomenib Combo Hits 68% Response",
+   "published_at": "2026-11-25T13:14:09Z",
+   "duration_seconds": 383,
+   "group": "ash"
+  },
+  {
+   "order": 32,
+   "video_id": "XOLYsmSFUmY",
+   "url": "https://www.youtube.com/watch?v=XOLYsmSFUmY",
+   "title": "ASH 2026 Update 10: Golcadomide Hits 100% Complete Response in Lymphoma; Odronextamab 69% in MZL",
+   "published_at": "2026-11-24T23:20:58Z",
+   "duration_seconds": 384,
+   "group": "ash"
+  },
+  {
+   "order": 33,
+   "video_id": "KZOopeGAhd0",
+   "url": "https://www.youtube.com/watch?v=KZOopeGAhd0",
+   "title": "ASH 2026 Update 9: CARTITUDE-4, IsKia, ADVANCE",
+   "published_at": "2026-11-24T12:26:06Z",
+   "duration_seconds": 403,
+   "group": "ash"
+  },
+  {
+   "order": 34,
+   "video_id": "ucZAszSAaA0",
+   "url": "https://www.youtube.com/watch?v=ucZAszSAaA0",
+   "title": "ASH 2026 Update 8: Three-Target Myeloma Drug Hits 85% Response; Mezigdomide Doubles PFS",
+   "published_at": "2026-11-23T00:09:56Z",
+   "duration_seconds": 380,
+   "group": "ash"
+  },
+  {
+   "order": 35,
+   "video_id": "-TnIpwm-wZA",
+   "url": "https://www.youtube.com/watch?v=-TnIpwm-wZA",
+   "title": "ASH 2026 Update 7: BEXMAB Survival, APG-5918 TCL Data",
+   "published_at": "2026-11-19T12:47:33Z",
+   "duration_seconds": 313,
+   "group": "ash"
+  },
+  {
+   "order": 36,
+   "video_id": "TNk8nocWcEw",
+   "url": "https://www.youtube.com/watch?v=TNk8nocWcEw",
+   "title": "ASH 2026 Update 6: AQUILA, DFP-10917, MEASURE MRD",
+   "published_at": "2026-11-16T13:21:40Z",
+   "duration_seconds": 483,
+   "group": "ash"
+  },
+  {
+   "order": 37,
+   "video_id": "09d3VinmKuc",
+   "url": "https://www.youtube.com/watch?v=09d3VinmKuc",
+   "title": "ASH 2026 Update 5: VICEROY, cAMeLot-1, Dual CAR T, FMT for GVHD",
+   "published_at": "2026-11-13T12:18:42Z",
+   "duration_seconds": 429,
+   "group": "ash"
+  },
+  {
+   "order": 38,
+   "video_id": "2JwpOaF3U44",
+   "url": "https://www.youtube.com/watch?v=2JwpOaF3U44",
+   "title": "ASH 2026 Update 4: MonumenTAL-6, MagnetisMM-5, SCD-CARRE",
+   "published_at": "2026-11-12T12:40:00Z",
+   "duration_seconds": 413,
+   "group": "ash"
+  },
+  {
+   "order": 39,
+   "video_id": "weq3_pgDwVc",
+   "url": "https://www.youtube.com/watch?v=weq3_pgDwVc",
+   "title": "ASH 2026 Update 3: Majic and Excaliber Phase 3 Data",
+   "published_at": "2026-11-10T20:13:53Z",
+   "duration_seconds": 371,
+   "group": "ash"
+  },
+  {
+   "order": 40,
+   "video_id": "s5yAezbZGsY",
+   "url": "https://www.youtube.com/watch?v=s5yAezbZGsY",
+   "title": "ASH 2026 Update 2: Orelabrutinib ITP, IKS03, Mangrove",
+   "published_at": "2026-11-05T20:25:17Z",
+   "duration_seconds": 385,
+   "group": "ash"
+  },
+  {
+   "order": 41,
+   "video_id": "qILKiIVVm6Q",
+   "url": "https://www.youtube.com/watch?v=qILKiIVVm6Q",
+   "title": "ASH 2026 Update 1: Lotis-7, Lotis-5, Annamycin, IM-1021",
+   "published_at": "2026-11-05T12:37:28Z",
+   "duration_seconds": 500,
+   "group": "ash"
+  },
+  {
+   "order": 42,
+   "video_id": "UFKjef0Xvzc",
+   "url": "https://www.youtube.com/watch?v=UFKjef0Xvzc",
+   "title": "ASH 2026 Preview: Ivosidenib Plenary Win, Ramantamig in New Myeloma, Sickle Gene Correction",
+   "published_at": "2026-11-04T16:57:44Z",
+   "duration_seconds": 340,
+   "group": "ash"
+  },
+  {
+   "order": 43,
+   "video_id": "pKJ8lhuufIE",
+   "url": "https://www.youtube.com/watch?v=pKJ8lhuufIE",
+   "title": "ConferenceHype: ASH 2025 Leukemia Highlights - Pirtobrutinib, CLL17 & Venetoclax Breakthroughs",
+   "published_at": "2026-07-27T13:22:43Z",
+   "duration_seconds": 1801,
+   "group": "ash"
+  },
+  {
+   "order": 44,
+   "video_id": "mPt8NACLxhQ",
+   "url": "https://www.youtube.com/watch?v=mPt8NACLxhQ",
+   "title": "ConferenceHype: ASH 2025 Highlights - Teclistamab, Epcoritamab & Myeloma Breakthroughs",
+   "published_at": "2026-07-27T13:22:39Z",
+   "duration_seconds": 1801,
+   "group": "ash"
+  },
+  {
+   "order": 48,
+   "video_id": "7J0q30nKxnE",
+   "url": "https://www.youtube.com/watch?v=7J0q30nKxnE",
+   "title": "Leukemia Vaccine Galinpepimut-S Cuts AML Death Risk 41% in Phase 3 REGAL Trial",
+   "published_at": "2026-11-20T00:32:38Z",
+   "duration_seconds": 297,
+   "group": "hematology"
+  },
+  {
+   "order": 52,
+   "video_id": "qsaqlXigOPg",
+   "url": "https://www.youtube.com/watch?v=qsaqlXigOPg",
+   "title": "In Memoriam: Robert Kyle, Father of Myeloma, Who Named MGUS and Smoldering Myeloma",
+   "published_at": "2026-10-16T19:20:32Z",
+   "duration_seconds": 692,
+   "group": "hematology"
+  },
+  {
+   "order": 53,
+   "video_id": "gfGmBWNmCCY",
+   "url": "https://www.youtube.com/watch?v=gfGmBWNmCCY",
+   "title": "IMS 2026 Wrap-Up: In-Body CAR-T Hits 90% RR, AbbVie's Etentamig SUCCESS",
+   "published_at": "2026-10-02T00:11:39Z",
+   "duration_seconds": 272,
+   "group": "hematology"
+  },
+  {
+   "order": 54,
+   "video_id": "pO6RyGEeZJg",
+   "url": "https://www.youtube.com/watch?v=pO6RyGEeZJg",
+   "title": "IMS 2026Biggest Buzz: AbbVie's Randomized Bispecific and Eli Lilly's CAR-T Bet",
+   "published_at": "2026-09-25T18:03:17Z",
+   "duration_seconds": 298,
+   "group": "hematology"
+  },
+  {
+   "order": 55,
+   "video_id": "BMbhiuKavaI",
+   "url": "https://www.youtube.com/watch?v=BMbhiuKavaI",
+   "title": "IMS26 MYELOMA EVENING EDITION: 100% Response Rates seen!",
+   "published_at": "2026-09-23T22:49:18Z",
+   "duration_seconds": 290,
+   "group": "hematology"
+  },
+  {
+   "order": 56,
+   "video_id": "Ekz8GeQBaVw",
+   "url": "https://www.youtube.com/watch?v=Ekz8GeQBaVw",
+   "title": "IMS 26 DAY 1: Myeloma World Debates \"Cure\" as AbbVie's Etentamig Awaits Plenary",
+   "published_at": "2026-09-23T14:24:12Z",
+   "duration_seconds": 277,
+   "group": "hematology"
+  },
+  {
+   "order": 57,
+   "video_id": "2L1EcNHiMhs",
+   "url": "https://www.youtube.com/watch?v=2L1EcNHiMhs",
+   "title": "JOURNAL CLUB | INDIA JOURNAL ARTICLES | Hematology: Flare-Ups in Chronic ITP: A Proposal for a...",
+   "published_at": "2026-09-11T14:00:37Z",
+   "duration_seconds": 1801,
+   "group": "hematology"
+  },
+  {
+   "order": 58,
+   "video_id": "VJ-02TkDkVo",
+   "url": "https://www.youtube.com/watch?v=VJ-02TkDkVo",
+   "title": "AbbVie Venclexta Plus Azacitidine Outperforms Intense Chemo in Newly Diagnosed AML: PARADIGM Trial",
+   "published_at": "2026-09-03T15:50:10Z",
+   "duration_seconds": 480,
+   "group": "hematology"
+  },
+  {
+   "order": 61,
+   "video_id": "Bhl0yiGElZY",
+   "url": "https://www.youtube.com/watch?v=Bhl0yiGElZY",
+   "title": "JOURNAL CLUB | UNITED KINGDOM JOURNAL ARTICLES | Multiple Myeloma: Presymptomatic plasma...",
+   "published_at": "2026-08-26T17:30:16Z",
+   "duration_seconds": 1801,
+   "group": "hematology"
+  },
+  {
+   "order": 62,
+   "video_id": "6V5Cg3TzUJo",
+   "url": "https://www.youtube.com/watch?v=6V5Cg3TzUJo",
+   "title": "JOURNAL CLUB | Hematologists | Blood: Acute Myeloid Leukemia - New Hematology Research",
+   "published_at": "2026-08-24T11:15:34Z",
+   "duration_seconds": 724,
+   "group": "hematology"
+  },
+  {
+   "order": 65,
+   "video_id": "VrriILwo86Q",
+   "url": "https://www.youtube.com/watch?v=VrriILwo86Q",
+   "title": "JOURNAL CLUB | Hematologists | Blood: Acute Lymphoblastic Leukemia - New Hematology Research",
+   "published_at": "2026-08-20T11:15:11Z",
+   "duration_seconds": 761,
+   "group": "hematology"
+  },
+  {
+   "order": 66,
+   "video_id": "gsRzyo2teNE",
+   "url": "https://www.youtube.com/watch?v=gsRzyo2teNE",
+   "title": "JOURNAL CLUB | Oncologists | Cancer Discovery: Diffuse Large B-Cell Lymphoma - New Oncology Research",
+   "published_at": "2026-08-13T21:10:17Z",
+   "duration_seconds": 828,
+   "group": "hematology"
+  },
+  {
+   "order": 67,
+   "video_id": "dNg5NrH-aYo",
+   "url": "https://www.youtube.com/watch?v=dNg5NrH-aYo",
+   "title": "JOURNAL CLUB | Hematologists | Blood: Acute Myeloid Leukemia - New Hematology Research",
+   "published_at": "2026-08-13T11:15:00Z",
+   "duration_seconds": 881,
+   "group": "hematology"
+  },
+  {
+   "order": 68,
+   "video_id": "XbjnIwJlQZc",
+   "url": "https://www.youtube.com/watch?v=XbjnIwJlQZc",
+   "title": "JOURNAL CLUB | Internists | The Lancet: Chronic Lymphocytic Leukemia - New Internal Medicine...",
+   "published_at": "2026-08-12T11:15:35Z",
+   "duration_seconds": 749,
+   "group": "hematology"
+  },
+  {
+   "order": 69,
+   "video_id": "v0Jktb83ntk",
+   "url": "https://www.youtube.com/watch?v=v0Jktb83ntk",
+   "title": "JOURNAL CLUB | Hematologists | Blood: Chronic Lymphocytic Leukemia - New Hematology Research",
+   "published_at": "2026-08-10T11:15:20Z",
+   "duration_seconds": 913,
+   "group": "hematology"
+  },
+  {
+   "order": 70,
+   "video_id": "SIINj_IJQtY",
+   "url": "https://www.youtube.com/watch?v=SIINj_IJQtY",
+   "title": "JOURNAL CLUB | Hematologists | Blood: Chronic Lymphocytic Leukemia - New Hematology Research",
+   "published_at": "2026-08-05T13:55:13Z",
+   "duration_seconds": 893,
+   "group": "hematology"
+  },
+  {
+   "order": 71,
+   "video_id": "nBOWMVgoZXc",
+   "url": "https://www.youtube.com/watch?v=nBOWMVgoZXc",
+   "title": "JOURNAL CLUB | Internists | Nature Medicine: Multiple Myeloma - New Internal Medicine Research",
+   "published_at": "2026-07-30T21:10:01Z",
+   "duration_seconds": 1801,
+   "group": "hematology"
+  },
+  {
+   "order": 72,
+   "video_id": "0y4hV9M0XgU",
+   "url": "https://www.youtube.com/watch?v=0y4hV9M0XgU",
+   "title": "Modern Management of Mantle Cell Lymphoma: What the Evidence Actually Supports",
+   "published_at": "2026-07-29T03:40:23Z",
+   "duration_seconds": 1561,
+   "group": "hematology"
+  },
+  {
+   "order": 73,
+   "video_id": "FM0AYz8daiU",
+   "url": "https://www.youtube.com/watch?v=FM0AYz8daiU",
+   "title": "JOURNAL CLUB | Oncologists | British Journal of Cancer: Acute Myeloid Leukemia - New Oncology...",
+   "published_at": "2026-07-28T13:30:49Z",
+   "duration_seconds": 1801,
+   "group": "hematology"
+  },
+  {
+   "order": 74,
+   "video_id": "YdPgVRgzPI4",
+   "url": "https://www.youtube.com/watch?v=YdPgVRgzPI4",
+   "title": "JOURNAL CLUB | Internists | Nature Medicine: Multiple Myeloma - New Internal Medicine Research",
+   "published_at": "2026-07-23T03:20:23Z",
+   "duration_seconds": 1694,
+   "group": "hematology"
+  },
+  {
+   "order": 352,
+   "video_id": "yK4bXCgb1Jo",
+   "url": "https://www.youtube.com/watch?v=yK4bXCgb1Jo",
+   "title": "IMS 2026 EVENING UPDATE: AbbVie's Etentamig Delivers Full Phase 3 Data at Plenary",
+   "published_at": "2026-09-25T03:08:26Z",
+   "duration_seconds": 300,
+   "group": "general"
+  },
+  {
+   "order": 355,
+   "video_id": "70kx3ITlGGY",
+   "url": "https://www.youtube.com/watch?v=70kx3ITlGGY",
+   "title": "IMS 2026 Morning Edition: J&J's Ramantamig Trispecific Hits 100% ORR in Naive Patients",
+   "published_at": "2026-09-24T15:21:11Z",
+   "duration_seconds": 237,
+   "group": "general"
+  },
+  {
+   "order": 359,
+   "video_id": "DMGE4ZJ14-A",
+   "url": "https://www.youtube.com/watch?v=DMGE4ZJ14-A",
+   "title": "IMS 2026 in Glasgow: J&J's Cilta-cel, Teclistamab and Talquetamab Headline",
+   "published_at": "2026-09-22T18:22:27Z",
+   "duration_seconds": 312,
+   "group": "general"
+  }
+ ]
+}

@@ -195,6 +195,25 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
 
+      # A video block that opens with a narrated program (blocks.ts LEAD_PROGRAMS):
+      # its rendered segments are aired first, then the block's videos.
+      - name: Load the block's opening narrated program
+        if: steps.targets.outputs.go == 'true' && steps.block.outputs.lead_program != ''
+        run: |
+          set +e
+          bash .github/scripts/ash-marathon-program.sh "${{ steps.block.outputs.date }}" "${{ steps.block.outputs.lead_program }}" "$WORK_DIR/lead-program"
+          CODE=$?
+          if [ "$CODE" -eq 0 ]; then
+            echo "LEAD_CONCAT=$WORK_DIR/lead-program/concat.txt" >> "$GITHUB_ENV"
+          elif [ "$CODE" -eq 3 ]; then
+            echo "::warning::The opening narrated program has no rendered segment yet; airing videos only."
+          else
+            echo "::warning::Could not load the opening narrated program (exit $CODE); airing videos only."
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BLOCK_SECONDS: ${{ steps.block.outputs.seconds || '10800' }}
+
       - name: Install yt-dlp
         if: steps.targets.outputs.go == 'true' && steps.program.outputs.ready != 'true'
         run: |
@@ -237,8 +256,18 @@ jobs:
             npx tsx scripts/ash-marathon/build-playlist.ts newest-ash "$RUNNER_TEMP/newest-ash.json" "$BLOCK_SECONDS" "$PLAYLIST_PATH" 2026-12-11 | tee -a "$GITHUB_STEP_SUMMARY"
             LIST="$RUNNER_TEMP/newest-ash.json"; DAY=lineup
           fi
+          # Some blocks air a committed lineup file (lineup=file:PATH#DAY).
+          case "${{ steps.block.outputs.lineup }}" in
+            file:*) SPEC="${{ steps.block.outputs.lineup }}"; SPEC="${SPEC#file:}"; LIST="${SPEC%%#*}"; DAY="${SPEC#*#}"
+              if ! jq -e --arg d "$DAY" '.days[] | select(.date == $d) | .items | length > 0' "$LIST" > /dev/null; then
+                echo "::warning::No $DAY lineup in $LIST; airing the day's lineup instead."; LIST="$PLAYLIST_PATH"; DAY="${{ steps.block.outputs.date }}"
+              fi ;;
+          esac
+          echo "Lineup: $DAY from $LIST" | tee -a "$GITHUB_STEP_SUMMARY"
           bash .github/scripts/ash-marathon-prepare.sh "$LIST" "$DAY" "$WORK_DIR"
         env:
+          FILL_TITLE_REGEX: ${{ steps.block.outputs.fill_regex }}
+          FILL_EXCLUDE_REGEX: ${{ steps.block.outputs.fill_exclude_regex }}
           MAX_ITEMS: ${{ inputs.dry_run && '2' || '' }}
           BLOCK_SECONDS: ${{ steps.block.outputs.seconds || '10800' }}
           YOUTUBE_OAUTH_CLIENT_ID: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID }}

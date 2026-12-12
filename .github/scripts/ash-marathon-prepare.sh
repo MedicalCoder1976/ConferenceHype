@@ -103,13 +103,34 @@ add_video() {
   echo "::endgroup::"
 }
 
+# LEAD_CONCAT (optional): a narrated program's concat list (ash-marathon-program.sh)
+# aired before the videos. Its segments are normalized like the videos so the
+# whole list streams with -c copy.
+if [ -n "${LEAD_CONCAT:-}" ] && [ -s "${LEAD_CONCAT}" ]; then
+  mkdir -p "$WORK/lead"; N=0; Q="'"
+  while IFS= read -r LINE; do
+    IN="${LINE#file $Q}"; IN="${IN%$Q}"; N=$((N + 1))
+    OUT="$WORK/lead/$(printf '%03d' "$N").mp4"
+    if normalize "$IN" "$OUT" && [ -s "$OUT" ]; then
+      DUR="$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$OUT" | cut -d. -f1)"
+      TOTAL=$((TOTAL + DUR))
+      echo "file '$(realpath "$OUT")'" >> "$WORK/concat.txt"
+      printf '%s\t%s\t%s\t%s\n' "L$N" "program" "$DUR" "Narrated program segment $N" >> "$WORK/lineup.tsv"
+    else
+      echo "::warning::Narrated segment $N could not be normalized; skipping it."
+    fi
+  done < "$LEAD_CONCAT"
+  echo "Narrated program first: $((TOTAL / 60)) min"
+fi
+
 while IFS=$'\t' read -r ORDER VIDEO_ID TITLE; do
   [ "$ADDED" -ge "$LIMIT" ] && break
   add_video "$ORDER" "$VIDEO_ID" "$TITLE" || true
 done < <(jq -r '.items[] | [.order, .video_id, (.title | gsub("[\t\n]"; " "))] | @tsv' "$WORK/day.json")
 
 # Videos that could not be fetched leave a gap: fill it with other local
-# originals, in catalog order, preferring ones not in any other day's lineup.
+# originals, in catalog order, preferring ones not in any other day's lineup
+# (only titles matching FILL_TITLE_REGEX and not FILL_EXCLUDE_REGEX, when set).
 # LOOP_LINEUP=1 (Breast Cancer Marathon): no fill and no padding; the stream
 # loops this lineup instead (program_seconds tells it the cycle length).
 if [ "${LOOP_LINEUP:-}" != "1" ] && [ $((BLOCK_SECONDS - TOTAL)) -gt 300 ] && [ "${#LOCAL[@]}" -gt 0 ] && [ -z "${MAX_ITEMS:-}" ]; then
@@ -121,9 +142,11 @@ if [ "${LOOP_LINEUP:-}" != "1" ] && [ $((BLOCK_SECONDS - TOTAL)) -gt 300 ] && [ 
       [ -n "${LOCAL[$VIDEO_ID]:-}" ] || continue
       FILL=$((FILL + 1))
       add_video "$FILL" "$VIDEO_ID" "$TITLE" || true
-    done < <(jq -r --arg d "$DAY" --arg pass "$PASS" '
+    done < <(jq -r --arg d "$DAY" --arg pass "$PASS" --arg re "${FILL_TITLE_REGEX:-}" --arg ex "${FILL_EXCLUDE_REGEX:-}" '
       ([.days[] | select(.date != $d) | .items[].video_id]) as $other
       | .catalog[] | select((.video_id as $v | any($other[]; . == $v)) == ($pass == "scheduled"))
+      | select($re == "" or (.title | test($re; "i")))
+      | select($ex == "" or ((.title | test($ex; "i")) | not))
       | [.video_id, (.title | gsub("[\t\n]"; " "))] | @tsv' "$PLAYLIST")
   done
 fi

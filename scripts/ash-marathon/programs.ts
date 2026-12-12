@@ -24,7 +24,8 @@ import path from "node:path";
 export const NARRATIVES_DIR = "content/broadcasts/hematology-marathon/narratives";
 // breast-b: the narrated opening of the Breast Cancer Marathon Broadcast's
 // 2-6 PM part on Dec 11 (.github/workflows/breast-cancer-marathon-broadcast.yml).
-export const PROGRAM_BLOCKS = ["program-1", "program-2", "breast-b"] as const;
+// program-3: Sat Dec 12, aired at the start of the 7 PM Eastern evening block (blocks.ts LEAD_PROGRAMS).
+export const PROGRAM_BLOCKS = ["program-1", "program-2", "breast-b", "program-3"] as const;
 export const SHARD_SIZE = 6;
 // Bump to re-render every shard after a change to how segments are rendered.
 const RENDER_VERSION = "1";
