@@ -229,10 +229,21 @@ jobs:
 
       - name: Download and normalize the day's videos
         if: steps.targets.outputs.go == 'true' && steps.program.outputs.ready != 'true'
-        run: bash .github/scripts/ash-marathon-prepare.sh "$PLAYLIST_PATH" "${{ steps.block.outputs.date }}" "$WORK_DIR"
+        run: |
+          LIST="$PLAYLIST_PATH"; DAY="${{ steps.block.outputs.date }}"
+          # Some blocks air the channel's newest ASH uploads, picked now, instead
+          # of the committed day lineup (falls back to Friday's newest-ASH lineup).
+          if [ "${{ steps.block.outputs.lineup }}" = "newest-ash" ]; then
+            npx tsx scripts/ash-marathon/build-playlist.ts newest-ash "$RUNNER_TEMP/newest-ash.json" "$BLOCK_SECONDS" "$PLAYLIST_PATH" 2026-12-11 | tee -a "$GITHUB_STEP_SUMMARY"
+            LIST="$RUNNER_TEMP/newest-ash.json"; DAY=lineup
+          fi
+          bash .github/scripts/ash-marathon-prepare.sh "$LIST" "$DAY" "$WORK_DIR"
         env:
           MAX_ITEMS: ${{ inputs.dry_run && '2' || '' }}
           BLOCK_SECONDS: ${{ steps.block.outputs.seconds || '10800' }}
+          YOUTUBE_OAUTH_CLIENT_ID: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID }}
+          YOUTUBE_OAUTH_CLIENT_SECRET: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET }}
+          YOUTUBE_OAUTH_REFRESH_TOKEN: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN }}
 
       - name: Wait for the block start
         if: steps.targets.outputs.go == 'true' && inputs.dry_run != true

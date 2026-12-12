@@ -46,6 +46,8 @@ export const SKIPPED_BLOCKS: Record<string, BlockId[]> = { "2026-12-11": ["eveni
 export const BLOCK_OVERRIDES: Record<string, Partial<Record<BlockId, { startEt: string; hours: number }>>> = {
   "2026-12-12": { morning: { startEt: "05:00", hours: 4 } }
 };
+/** Blocks that air the channel's newest ASH uploads (picked at prep time) instead of the day's lineup. */
+export const NEWEST_ASH_BLOCKS: Record<string, BlockId[]> = { "2026-12-12": ["afternoon"] };
 /** Hashtag in the event titles from Sat Dec 12 on. */
 const TITLE_TAG_FROM = "2026-12-12";
 
@@ -117,6 +119,7 @@ if (process.argv[2] === "resolve") {
     event: r.block.event,
     ends_event: String(r.endsEvent),
     program: String(Boolean(r.block.program)),
+    lineup: r.date && (NEWEST_ASH_BLOCKS[r.date] ?? []).includes(r.block.id) ? "newest-ash" : "day",
     seconds: r.start && r.end ? String(Math.round((r.end.getTime() - r.start.getTime()) / 1000)) : "",
     title: r.title
   };

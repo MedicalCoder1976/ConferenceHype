@@ -88,7 +88,49 @@ async function listChannelVideos(token: string) {
   return { channelId: channel.id, channelTitle: channel.snippet?.title ?? "", uploadsFound: ids.length, videos };
 }
 
+// `newest-ash OUT SECONDS [FALLBACK_PLAYLIST FALLBACK_DAY]`: writes a one-day
+// playlist ({ days: [{ date: "lineup", items }] }) of the channel's newest ASH
+// uploads, newest first, filling SECONDS with whole videos. Used at prep time
+// so a block can air uploads newer than the committed playlist. If the API
+// fails, it copies FALLBACK_DAY from FALLBACK_PLAYLIST instead.
+async function newestAsh(out: string, seconds: number, fallbackPath?: string, fallbackDay?: string) {
+  let items: { duration_seconds: number; group: string }[] = [];
+  try {
+    const { videos } = await listChannelVideos(await accessToken());
+    const ash = orderCatalog(videos).filter((item) => item.group === "ash");
+    let total = 0;
+    for (const item of ash) {
+      if (total >= seconds) break;
+      if (total + item.duration_seconds > seconds + 600) continue;
+      items.push(item);
+      total += item.duration_seconds;
+    }
+    console.log(`Newest ASH lineup: ${items.length} videos, ${(total / 60).toFixed(1)} min`);
+  } catch (error) {
+    console.log(`::warning::Could not list the channel's uploads (${(error as Error).message.slice(0, 200)}); using ${fallbackDay} from ${fallbackPath}.`);
+  }
+  if (items.length === 0 && fallbackPath && fallbackDay) {
+    const { readFile } = await import("node:fs/promises");
+    const playlist = JSON.parse(await readFile(fallbackPath, "utf8")) as { days: { date: string; items: typeof items }[] };
+    items = playlist.days.find((day) => day.date === fallbackDay)?.items ?? [];
+  }
+  if (items.length === 0) throw new Error("No ASH videos for the newest-ASH lineup.");
+  const ordered = items.map((item, index) => ({ ...item, order: index + 1 }));
+  for (const item of ordered as unknown as { order: number; title: string; published_at: string }[]) console.log(`  ${item.order}. ${item.published_at?.slice(0, 16)} ${item.title}`);
+  // Keep the committed catalog: the prep step fills any shortfall from it.
+  let catalog: unknown[] = [];
+  if (fallbackPath) {
+    const { readFile } = await import("node:fs/promises");
+    catalog = (JSON.parse(await readFile(fallbackPath, "utf8")) as { catalog?: unknown[] }).catalog ?? [];
+  }
+  await writeFile(out, `${JSON.stringify({ days: [{ date: "lineup", items: ordered }], catalog }, null, 2)}\n`);
+}
+
 async function main() {
+  if (process.argv[2] === "newest-ash") {
+    const [, , , out, seconds, fallbackPath, fallbackDay] = process.argv;
+    return newestAsh(out, Number(seconds) || BLOCK_SECONDS, fallbackPath, fallbackDay);
+  }
   const token = await accessToken();
   const { channelId, channelTitle, uploadsFound, videos } = await listChannelVideos(token);
   const catalog = orderCatalog(videos);
