@@ -103,7 +103,7 @@ assert.equal(fullNarrativeSegments.filter((segment) => segment.riskFlags.include
 assert.equal(fullNarrativeSegments.filter((segment) => segment.riskFlags.some((flag) => flag === "prepared_transition:16")).length, 11);
 assert.equal(fullNarrativeSegments.filter((segment) => segment.riskFlags.includes("prepared_closing")).length, 1);
 assert.equal(fullNarrativeSegments.filter((segment) => segment.riskFlags.includes("prepared_disclaimer")).length, 1);
-assert.equal(fullNarrativeSegments.at(-1)?.script, `${fullNarrativePackage.disclaimer} ${fullNarrativePackage.closing}`);
+assert.equal(fullNarrativeSegments.at(-1)?.script, `${fullNarrativePackage.closing} ${fullNarrativePackage.disclaimer}`);
 const fullNarrativeSlots = buildMeetingWatchSlots({ segments: fullNarrativeSegments, baseTime: new Date("2026-09-01T12:00:00Z"), meetingWatchBroadcastId: "full-narrative-test", meetingLabel: "ERS Congress 2026", showSeconds: fullNarrative.durationSeconds });
 const fullNarrativeMusic = fullNarrativeSlots.filter((slot) => slot.kind === "music");
 assert.equal(fullNarrativeMusic.length, 12);

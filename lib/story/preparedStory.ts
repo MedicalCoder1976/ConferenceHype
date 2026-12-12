@@ -137,15 +137,14 @@ export function preparedStorySegments(story: ReturnType<typeof parsePreparedStor
       ...(card.position === 1 ? ["prepared_opening", `prepared_thumbnail:${story.input.thumbnailHeadline}`] : []),
       ...transition
     ]));
-    if (card.position === 6) {
-      result.push(makeSegment("Important ConferenceHype notice", broadcastDisclaimer, ["prepared_disclaimer", "prepared_card:6.5"]));
-    }
   }
   result.push(makeSegment(
     "The story in perspective",
     `That is the story of ${story.input.topic}. Add your perspective in the comments, share this story with a colleague, and subscribe for the next ConferenceHype narrative.`,
     ["prepared_closing", `prepared_card:${story.cards.length + 1}`]
   ));
+  // The disclaimer is the last thing said, never in the middle of the story.
+  result.push(makeSegment("Important ConferenceHype notice", broadcastDisclaimer, ["prepared_disclaimer", `prepared_card:${story.cards.length + 2}`]));
   return result;
 }
 

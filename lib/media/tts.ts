@@ -242,8 +242,16 @@ function applyPharmaSpokenPronunciations(text: string) {
   }, text);
 }
 
+// House style: the abbreviation ALL is always read as "acute lymphocytic
+// leukemia" (also when the script spells out "acute lymphoblastic leukemia (ALL)").
+export function expandAllAbbreviation(script: string) {
+  return script
+    .replace(/acute lympho(?:blastic|cytic) leuka?emia \(ALL\)/gi, "acute lymphocytic leukemia")
+    .replace(/\bALL\b/g, "acute lymphocytic leukemia");
+}
+
 export function applySpokenPronunciations(script: string, sourceContext: string | ReadonlyMap<string, string> = script) {
-  script = cleanNarrationText(script);
+  script = expandAllAbbreviation(cleanNarrationText(script));
   assertCleanNarration(script);
   const definitions = typeof sourceContext === "string" ? extractSpokenAbbreviationDefinitions(sourceContext) : sourceContext;
   return applyPharmaSpokenPronunciations(expandMonthAbbreviations(expandRomanNumerals(expandDefinedAbbreviations(expandClockTimes(script), definitions))))

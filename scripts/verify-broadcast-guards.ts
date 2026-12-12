@@ -221,7 +221,8 @@ assert.equal(applySpokenPronunciations("Trispecific antibodies and a tri-specifi
 assert.equal(applySpokenPronunciations("Two trispecifics and a bispecific antibody."), "Two try-specifics and a bispecific antibody.");
 // "myelofibrosis" must be read MY-uh-low fye-BRO-sis (operator, 2026-11-28).
 assert.equal(applySpokenPronunciations("Myelofibrosis and primary myelofibrosis, or MYELOFIBROSIS."), "Myalo fibrosis and primary myalo fibrosis, or myalo fibrosis.");
-assert.equal(applySpokenPronunciations("Light-chain, or AL, amyloidosis; AL amyloidosis; ALL; Al-Samkari."), "Light-chain, or A-L, amyloidosis; A-L amyloidosis; ALL; Al-Samkari.");
+assert.equal(applySpokenPronunciations("Light-chain, or AL, amyloidosis; AL amyloidosis; ALL; Al-Samkari."), "Light-chain, or A-L, amyloidosis; A-L amyloidosis; acute lymphocytic leukemia; Al-Samkari.");
+assert.equal(applySpokenPronunciations("Adults with B-cell ALL and acute lymphoblastic leukemia (ALL) were enrolled."), "Adults with B-cell acute lymphocytic leukemia and acute lymphocytic leukemia were enrolled.");
 assert.equal(applySpokenPronunciations("Daratumumab, teclistamab and TECLISTAMAB."), "Darra-toomumab, tek-lissta-mab and tek-lissta-mab.");
 assert.equal(applySpokenPronunciations("Pemetrexed, pemetrexed and PEMETREXED."), "Pemma-trexid, pemma-trexid and pemma-trexid.");
 assert.equal(applySpokenPronunciations("Genentech, GENENTECH and Genentec."), "Genentech, Genentech and Genentech.");

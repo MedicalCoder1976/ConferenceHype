@@ -68,7 +68,7 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: read
+  contents: write # commit grok/x-posts/<date>/<block>.json (links for Grok's scheduled X posts)
   actions: read   # download the channel's original Story renders (artifacts)
 
 jobs:
@@ -145,6 +145,31 @@ jobs:
           YOUTUBE_OAUTH_CLIENT_ID: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID }}
           YOUTUBE_OAUTH_CLIENT_SECRET: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET }}
           YOUTUBE_OAUTH_REFRESH_TOKEN: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN }}
+
+      # Links for Grok, which schedules the X posts (grok/README.md). Never blocks the broadcast.
+      - name: Share the block's links for X posts
+        if: steps.block.outputs.go == 'true' && inputs.dry_run != true && steps.youtube.outputs.youtube_watch_url != ''
+        continue-on-error: true
+        timeout-minutes: 5
+        run: |
+          npx tsx scripts/ash-marathon/x-post-links.ts
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add grok/x-posts
+          git commit -m "Links for X posts: ${{ steps.block.outputs.date }} ${{ steps.block.outputs.block }}" || exit 0
+          for i in 1 2 3 4; do
+            git pull --rebase --quiet origin "${GITHUB_REF_NAME}" && git push --quiet origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep $((i * 5))
+          done
+          echo "::warning::Could not push the X post links"
+        env:
+          BLOCK: ${{ steps.block.outputs.block }}
+          DAY_DATE: ${{ steps.block.outputs.date }}
+          EVENT_TITLE: ${{ steps.block.outputs.title }}
+          START: ${{ steps.block.outputs.start }}
+          END: ${{ steps.block.outputs.end }}
+          YOUTUBE_WATCH_URL: ${{ steps.youtube.outputs.youtube_watch_url }}
+          LINEUP_SUMMARY: ${{ steps.block.outputs.program == 'true' && 'A narrated program on the day''s ASH 2026 abstracts and meeting news' || steps.block.outputs.lead_program != '' && 'A narrated program on the day''s ASH 2026 abstracts, then hematology videos' || steps.block.outputs.lineup == 'newest-ash' && 'Our newest ASH 2026 abstract updates' || 'ASH 2026, IMS myeloma and other hematology videos' }}
 
       - name: Resolve stream targets
         id: targets
