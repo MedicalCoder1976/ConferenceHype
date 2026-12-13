@@ -1,0 +1,20 @@
+{
+  "title": "DEC3-VEN Superior to AZA-VEN in Older AML",
+  "topic": "AML Therapy",
+  "sourceUrl": "https://doi.org/10.1182/blood-2026-1012",
+  "sourceName": "Blood, ASH 2026 abstract 1012",
+  "articleTitle": "Venetoclax plus three-day multi-frequency decitabine (DEC3-VEN) versus azacitidine plus venetoclax (AZA-VEN) for newly diagnosed AML in older patients: Updated Results of a multicenter randomized trial",
+  "specialty": "Hematology",
+  "descriptionOpening": "Final results of a randomized trial show venetoclax plus three-day multi-frequency decitabine improved complete remission rates, MRD negativity, event-free survival and overall survival compared with azacitidine plus venetoclax in newly diagnosed older patients with AML.",
+  "thumbnailHeadline": "DEC3-VEN Beats AZA-VEN in AML Trial",
+  "narrative": "Updated results from a multicenter randomized trial compared venetoclax plus three-day multi-frequency decitabine, known as DEC3-VEN, against azacitidine plus venetoclax, known as AZA-VEN, in newly diagnosed acute myeloid leukemia. The study enrolled treatment-naive patients aged 60 years or older who were ineligible for intensive chemotherapy.\n\nA total of 154 patients were randomized one to one to either the DEC3-VEN group or the AZA-VEN group. Eight patients withdrew consent before treatment, leaving 146 who received therapy, 72 on DEC3-VEN and 74 on AZA-VEN. The median age was 72.5 years in the DEC3-VEN group with 61.1 percent male and 71 years in the AZA-VEN group with 68.0 percent male.\n\nAccording to ELN 2022 risk classification, the AZA-VEN group had 17.6 percent favorable, 28.4 percent intermediate, and 54.0 percent adverse risk. The DEC3-VEN group had 12.5 percent favorable, 23.6 percent intermediate, and 63.9 percent adverse risk. Four patients in the DEC3-VEN group and six in the AZA-VEN group died during induction, leaving 68 patients in each arm evaluable for efficacy.\n\nThe composite complete remission rate after one induction cycle was 79.4 percent with DEC3-VEN versus 55.9 percent with AZA-VEN, a risk difference of 23.5 percentage points. Complete remission rates were 75.0 percent versus 45.6 percent. Among those achieving composite complete remission, measurable residual disease negativity by multiparameter flow cytometry was 74.1 percent in the DEC3-VEN group and 52.6 percent in the AZA-VEN group.\n\nAt a median follow-up of 18.0 months, DEC3-VEN significantly prolonged event-free survival with a median of 12.4 months versus 7.2 months. The hazard ratio for AZA-VEN versus DEC3-VEN was 1.66. Overall survival medians were 12.8 months versus 9.4 months with a hazard ratio of 1.57 favoring DEC3-VEN.\n\nSafety findings showed higher rates of grade 3 or greater hematologic toxicity with DEC3-VEN, including anemia at 93.1 percent versus 66.2 percent and thrombocytopenia at 86.1 percent versus 70.3 percent. However, gastrointestinal adverse events were substantially lower, with nausea at 13.9 percent versus 35.1 percent and anorexia at 16.7 percent versus 44.6 percent.\n\nThe authors conclude that in this randomized trial, DEC3-VEN significantly improved remission rates, MRD clearance, event-free survival, and overall survival compared with AZA-VEN, with a distinct and manageable toxicity profile. These final results support DEC3-VEN as a new standard-of-care candidate for older unfit patients with newly diagnosed acute myeloid leukemia.\n\nWhen reading this randomized trial it is important to note the relatively short median follow-up of 18.0 months and that the study was conducted exclusively in centers across different provinces in China. The trial enrolled 154 patients total with 146 treated, and while the primary endpoint of event-free survival was met, longer-term data will be needed to confirm durability of benefit.",
+  "personaId": "orion-reed",
+  "status": "draft",
+  "drafted_by": "claude-auto",
+  "drafted_at": "2026-12-13T03:40:18.606Z",
+  "grok": {
+    "added": [],
+    "sources": [],
+    "updated_at": null
+  }
+}

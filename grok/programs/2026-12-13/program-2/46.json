@@ -1,0 +1,20 @@
+{
+  "title": "Avapritinib in SM-CMML from PATHFINDER",
+  "topic": "SM-CMML Treatment",
+  "sourceUrl": "https://doi.org/10.1182/blood-2026-5534",
+  "sourceName": "Blood, ASH 2026 abstract 5534",
+  "articleTitle": "Avapritinib treatment in systemic mastocytosis with an associated chronic myelomonocytic leukemia: Outcomes from PATHFINDER",
+  "specialty": "Hematology",
+  "descriptionOpening": "PATHFINDER study results show avapritinib produced responses in 74 percent of patients with systemic mastocytosis and associated CMML, with deep reductions in disease burden measures.",
+  "thumbnailHeadline": "Avapritinib Benefits in SM-CMML",
+  "narrative": "Researchers presented outcomes with avapritinib in patients with systemic mastocytosis and associated chronic myelomonocytic leukemia from the PATHFINDER study. This was an international multicenter open-label single-arm phase 2 clinical trial assessing the efficacy and safety of avapritinib in adults with centrally confirmed advanced systemic mastocytosis.\n\nOf the 107 patients enrolled in PATHFINDER, 31 patients, or 29 percent, had systemic mastocytosis with CMML. These patients were centrally adjudicated as CMML-0 in 25 patients, or 81 percent, and CMML-1 in 6 patients, or 19 percent, by fourth edition WHO criteria. All 31 patients were classified as CMML-1 by fifth edition criteria. Eighteen of the 31 patients, or 58 percent, were male, and the median age was 71 years. Myelodysplastic and myeloproliferative CMML were diagnosed in 21 patients, or 68 percent, and 10 patients, or 32 percent, respectively.\n\nTwo patients, or 6 percent, had previously been treated with hypomethylating agents and two patients, or 6 percent, with hydroxyurea. One previously treated patient, or 3 percent, had received both. KIT D816V mutations were detected by digital droplet polymerase chain reaction in 30 of 31 patients, or 97 percent.\n\nNext-generation sequencing in 30 patients detected additional mutations most commonly in TET2 in 80 percent, SRSF2 in 50 percent, ASXL1 and RUNX1 in 23 percent each, and EZH2 and BCOR in 20 percent each. At baseline the median absolute monocyte count was 1.99 times 10 to the 9 per liter, serum tryptase was 181 nanograms per milliliter, KIT D816V variant allele frequency was 10.67 percent, and spleen volume was 784 milliliters.\n\nThe median duration of follow-up was 39 months. Among 27 response-evaluable patients, or 87 percent, the overall response rate was 20 patients, or 74 percent, using modified International Working Group-Myeloproliferative Neoplasms Research and Treatment-European Competence Network on Mastocytosis criteria. This included complete response in 4 patients, or 15 percent, complete response with partial hematologic recovery in 3 patients, or 11 percent, partial response in 11 patients, or 41 percent, and clinical improvement in 2 patients, or 7 percent.\n\nCompared with baseline, treatment with avapritinib led to a median percentage change in absolute monocyte count of negative 81 percent, in serum tryptase of negative 93 percent, in KIT D816V variant allele frequency of negative 96 percent, and in spleen volume of negative 51 percent, based on lowest recorded values. Safety of the overall PATHFINDER population is well characterized with no new concerns.\n\nThe authors concluded that avapritinib demonstrated clinical benefit across multiple measures of disease burden in patients with systemic mastocytosis and CMML, consistent with previously reported data in the overall PATHFINDER population. These findings highlight the importance of evaluating for concomitant systemic mastocytosis in patients with CMML.\n\nThis was a single-arm study with a relatively small number of patients with systemic mastocytosis and CMML. The median follow-up of 39 months represents early data for this subset.",
+  "personaId": "luna-vale",
+  "status": "draft",
+  "drafted_by": "claude-auto",
+  "drafted_at": "2026-12-13T03:41:15.992Z",
+  "grok": {
+    "added": [],
+    "sources": [],
+    "updated_at": null
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "title": "VAA Regimen in Relapsed/Refractory AML",
+  "topic": "R/R AML Therapy",
+  "sourceUrl": "https://doi.org/10.1182/blood-2026-3410",
+  "sourceName": "Blood, ASH 2026 abstract 3410",
+  "articleTitle": "Venetoclax combined with decitabine/azacitidine and aclarubicin (VAA) in relapsed/refractory acute myeloid leukemia: A prospective, multicenter, phase II trial",
+  "specialty": "Hematology",
+  "descriptionOpening": "A phase II trial tested venetoclax plus decitabine or azacitidine and aclarubicin in patients with relapsed or refractory acute myeloid leukemia, reporting a composite complete remission rate of 51.9 percent after one cycle.",
+  "thumbnailHeadline": "VAA Yields 51.9 Percent CRc in R/R AML",
+  "narrative": "Researchers presented results from a prospective multicenter single-arm phase II trial evaluating venetoclax combined with decitabine or azacitidine and aclarubicin in patients with relapsed or refractory acute myeloid leukemia. The trial enrolled 27 patients with a median age of 56 years ranging from 18 to 75 years. Seventy point four percent of participants were male and 59.3 percent had refractory disease. According to ELN 2022 risk classification 74.1 percent had adverse risk. KMT2A rearrangements were present in two patients while FLT3-ITD occurred in six patients representing 22.2 percent and TP53 mutations were also found in six patients or 22.2 percent.\n\nThe regimen consisted of venetoclax escalated to 400 milligrams on days three through 21, decitabine 20 milligrams per square meter per day on days one through five or azacitidine 75 milligrams per square meter per day on days one through seven according to patient preference, and aclarubicin 10 milligrams per square meter per day on days one through four. Response was assessed after one cycle. The primary endpoint was the composite complete remission rate after one cycle defined as complete remission plus complete remission with incomplete hematologic recovery.\n\nAfter one cycle the composite complete remission rate reached 51.9 percent with 14 out of 27 patients achieving this outcome. The partial response rate was 14.8 percent producing an overall response rate of 66.7 percent. Among those attaining composite complete remission 71.4 percent or 10 out of 14 achieved measurable residual disease negativity.\n\nWith a median follow-up of 13.3 months the median overall survival was 4.9 months. The six-month overall survival rate was 42.8 percent the one-year rate was 33.3 percent and the two-year rate was 33.3 percent. Median disease-free survival stood at 6.1 months with six-month disease-free survival at 50.4 percent one-year at 42.0 percent and two-year at 42.0 percent.\n\nGrade three or higher adverse events were mainly hematologic. Neutropenia occurred in 81.5 percent of patients anemia in 70.4 percent and thrombocytopenia in 85.2 percent. Febrile neutropenia affected 48.1 percent and pneumonia 29.6 percent. Non-hematologic toxicities were described as mild.\n\nThe authors concluded that in this heavily adverse-risk relapsed or refractory acute myeloid leukemia cohort with 74.1 percent adverse risk and 22.2 percent TP53 mutated the VAA regimen achieved a composite complete remission rate of 51.9 percent and measurable residual disease negativity in 71.4 percent of responders. They noted durable one-year and two-year overall survival rates of 33.3 percent. The addition of aclarubicin exploits its chromatin-damaging mechanism with minimal cardiotoxicity. Grade three to four cytopenias were common but manageable and the regimen bridged some patients to allogeneic hematopoietic stem cell transplant.\n\nLimitations of the study include its single-arm design small sample size of 27 patients and limited follow-up. The authors stated that randomized studies are warranted to confirm these findings.",
+  "personaId": "miles-carter",
+  "status": "draft",
+  "drafted_by": "claude-auto",
+  "drafted_at": "2026-12-13T03:39:52.240Z",
+  "grok": {
+    "added": [],
+    "sources": [],
+    "updated_at": null
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "title": "Meta-Analysis Shows Anti-CD38 Quadruplets Boost MRD Negativity",
+  "topic": "Multiple Myeloma",
+  "sourceUrl": "https://doi.org/10.1182/blood-2026-8086",
+  "sourceName": "Blood, ASH 2026 abstract 8086",
+  "articleTitle": "Adding anti-CD38 monoclonal antibodies to matched triplet backbones in newly diagnosed multiple myeloma: A meta-analysis of phase 3 randomized trials",
+  "specialty": "Hematology",
+  "descriptionOpening": "A meta-analysis of six phase 3 trials finds that adding anti-CD38 monoclonal antibodies to matched triplet backbones in newly diagnosed multiple myeloma significantly improves MRD negativity rates at 10 to the minus 5 and 10 to the minus 6 thresholds while raising rates of grade 3/4 neutropenia, thrombocytopenia and infection.",
+  "thumbnailHeadline": "Anti-CD38 Quadruplets Increase MRD Negativity",
+  "narrative": "Researchers conducted a meta-analysis of phase 3 randomized controlled trials comparing daratumumab or isatuximab based quadruplets with the identical VRd, KRd or VTd triplet backbone in newly diagnosed multiple myeloma. Eligible studies were limited to those with matched backbones. Phase 2 studies, nonmatched backbone comparisons and trials with an anti CD38 monoclonal antibody in the control arm were excluded.\n\nSix trials comprising 3599 randomized participants met the eligibility criteria. These included IMROZ, CEPHEUS, IsKia, GMMG HD7, PERSEUS and CASSIOPEIA. Two trials enrolled transplant ineligible or transplant deferred populations and four enrolled transplant eligible populations.\n\nCo primary efficacy outcomes were MRD negativity at sensitivity thresholds of 10 to the minus 5 and 10 to the minus 6. Safety outcomes were grade 3/4 neutropenia, thrombocytopenia and infection.\n\nAdding an anti CD38 monoclonal antibody increased MRD negativity at 10 to the minus 5 with a risk ratio of 1.48 and 95 percent confidence interval of 1.30 to 1.69 across six trials. The I squared value was 76 percent and P less than 0.0001. For MRD negativity at 10 to the minus 6 the risk ratio was 1.77 with 95 percent confidence interval of 1.57 to 1.99 across three trials. The I squared value was 72 percent and P less than 0.0001.\n\nBoth estimates remained significant in all leave one out analyses with risk ratio ranges of 1.41 to 1.55 and 1.53 to 1.92 respectively.\n\nQuadruplet therapy also increased grade 3/4 neutropenia with a risk ratio of 1.62 and 95 percent confidence interval of 1.48 to 1.78 across six trials. The I squared value was 83 percent and P less than 0.0001. It increased thrombocytopenia with a risk ratio of 1.50 and 95 percent confidence interval of 1.24 to 1.80 across four trials. The I squared value was 0 percent and P less than 0.0001. Infection rates rose with a risk ratio of 1.40 and 95 percent confidence interval of 1.09 to 1.80 across five trials. The I squared value was 58 percent and P equal to 0.0093.\n\nSafety estimates remained significant in leave one out analyses. Although heterogeneity was substantial for MRD negativity and neutropenia every contributing trial favored quadruplet therapy for MRD negativity.\n\nThe authors conclude that across phase 3 trials spanning transplant eligible and transplant ineligible or transplant deferred populations adding an anti CD38 monoclonal antibody to a matched triplet backbone consistently increased MRD negativity at both sensitivity thresholds but also increased grade 3/4 hematologic and infectious adverse events.\n\nDifferences in treatment backbone, MRD assay and assessment timepoint limit direct comparisons and progression free and overall survival were not pooled. These findings support deeper responses with anti CD38 quadruplets while underscoring the need to balance efficacy against toxicity. Standardized MRD landmarks and longer follow up are needed to determine whether improved MRD negativity translates into a survival benefit.",
+  "personaId": "riley-knox",
+  "status": "draft",
+  "drafted_by": "claude-auto",
+  "drafted_at": "2026-12-13T03:38:01.625Z",
+  "grok": {
+    "added": [],
+    "sources": [],
+    "updated_at": null
+  }
+}
