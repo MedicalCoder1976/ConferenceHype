@@ -1,0 +1,20 @@
+{
+  "title": "Tazemetostat Plus CAR T Shows No Short-Term Clonal Hematopoiesis Expansion",
+  "topic": "Lymphoma and CLL",
+  "sourceUrl": "https://doi.org/10.1182/blood-2026-3514",
+  "sourceName": "Blood, ASH 2026 abstract 3514",
+  "articleTitle": "A phase 1b trial of the EZH2 inhibitor tazemetostat combined with CAR T cell therapy in B cell lymphomas shows no short-term expansion of clonal hematopoiesis",
+  "specialty": "Hematology",
+  "descriptionOpening": "A phase 1b trial of tazemetostat combined with CAR T cell therapy in relapsed or refractory B cell lymphomas found no short-term expansion of clonal hematopoiesis in early follow-up.",
+  "thumbnailHeadline": "No CH Expansion With Tazemetostat Plus CAR T",
+  "narrative": "A phase 1b trial found that combining the EZH2 inhibitor tazemetostat with CAR T cell therapy in patients with relapsed or refractory B cell lymphomas produced no short-term expansion of clonal hematopoiesis.\n\nThe study enrolled 13 patients with relapsed or refractory diffuse large B cell lymphoma, follicular lymphoma, or mantle cell lymphoma who received standard of care CAR T cell therapy. Tazemetostat 800 milligrams twice daily was given for at least 7 days before leukapheresis and continued until lymphodepletion, then resumed after count recovery for up to 6 months in patients with complete response and 12 months in those with partial response.\n\nAll 13 patients completed CAR T infusion. Toxicities were consistent with those expected with CAR T cell therapy. Cytokine release syndrome and immune effector cell associated neurotoxicity syndrome occurred in 10 patients or 77 percent and 6 patients or 46 percent. Grade 3 or higher neutropenia and anemia after day 30 occurred in 10 patients or 77 percent and 2 patients or 15 percent. Overall response rate was 100 percent and complete response rate was 77 percent. No patient developed myelodysplastic syndrome or acute myeloid leukemia.\n\nAt a median follow up of 18 months, 54 percent remained progression free and 77 percent were alive. Adverse events are detailed in Blood 2025 volume 146 supplement 1 page 1011.\n\nTo assess clonal hematopoiesis the investigators analyzed circulating tumor DNA using CAncer Personalized Profiling by deep Sequencing on plasma collected before tazemetostat initiation, before lymphodepletion, and at the latest post CAR T timepoint. Median unique on target coverage was 848 times. The mantle cell lymphoma patient was excluded from clonal hematopoiesis analysis.\n\nAmong 12 evaluable patients, 34 samples were analyzed. 12 out of 12 patients or 100 percent, 11 out of 12 or 92 percent, and 11 out of 12 or 92 percent had samples before tazemetostat, before lymphodepletion, and after CAR T infusion. The latest timepoint occurred at a mean 90 days after CAR T, with range 30 to 180 days.\n\nHigh confidence clonal hematopoiesis was detected in 5 out of 12 patients or 42 percent, with 9 variants and median 2 per carrier. The most frequently mutated clonal hematopoiesis genes were TET2 with 3 variants or 33 percent, TP53 with 2 or 22 percent, and DNMT3A, ASXL1, CHEK2, and CBL with 1 each. 6 clonal hematopoiesis clones declined and 3 were stable. No clonal hematopoiesis clones expanded.\n\nThe authors conclude that in this small cohort, tazemetostat plus CAR T was feasible with expected CAR T toxicities. Circulating tumor DNA profiling did not identify a pattern of emerging or expanding myeloid associated clones in early follow up. Additional analyses of transcriptional and inflammatory changes will be presented at the meeting.\n\nThis was a single arm study with small numbers of 13 treated patients and only 12 evaluable for clonal hematopoiesis. Median follow up was 18 months and the latest clonal hematopoiesis assessment occurred at a mean of 90 days after CAR T infusion, so these are early data with short follow up.",
+  "personaId": "miles-carter",
+  "status": "draft",
+  "drafted_by": "claude-auto",
+  "drafted_at": "2026-12-13T04:40:01.138Z",
+  "grok": {
+    "added": [],
+    "sources": [],
+    "updated_at": null
+  }
+}

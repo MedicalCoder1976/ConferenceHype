@@ -1,0 +1,20 @@
+{
+  "title": "Romiplostim N01 Plus Steroids as First-Line ITP Therapy",
+  "topic": "Immune Thrombocytopenia",
+  "sourceUrl": "https://doi.org/10.1182/blood-2026-6607",
+  "sourceName": "Blood, ASH 2026 abstract 6607",
+  "articleTitle": "A prospective single-arm phase II trial of romiplostim N01 combined with corticosteroids as first-line therapy for primary immune thrombocytopenia",
+  "specialty": "Hematology",
+  "descriptionOpening": "A phase 2 trial tested romiplostim N01 combined with corticosteroids as first-line treatment for adults with newly diagnosed primary immune thrombocytopenia, showing rapid responses and high overall response rates with no grade 3 or higher treatment-related adverse events.",
+  "thumbnailHeadline": "100 Percent Response at Week 8 With Romiplostim N01 Plus…",
+  "narrative": "A prospective single-arm phase 2 trial found that combining romiplostim N01 with corticosteroids produced rapid platelet recovery and high response rates when used as first-line therapy for primary immune thrombocytopenia.\n\nThe study enrolled 30 treatment-naive adult patients with baseline platelet counts below 30 times 10 to the 9 per liter. Participants received romiplostim N01 starting at 3 micrograms per kilogram along with either a 4-day pulse of 40 milligrams dexamethasone once daily or prednisone at 1 milligram per kilogram per day. Dose adjustments followed serial platelet counts.\n\nThe primary endpoint was the proportion of patients achieving platelet response at week 8, defined as a platelet count of at least 30 times 10 to the 9 per liter with at least a twofold increase from baseline and no active bleeding. At week 8 all 9 evaluable patients reached an overall response rate of 100 percent, including 8 complete responses and 1 partial response. The median on-treatment platelet count was 194 times 10 to the 9 per liter with a range of 179 to 302 times 10 to the 9 per liter.\n\nEarlier time points showed strong activity. At week 2 the overall response rate was 90.5 percent among 21 evaluable patients with a complete response rate of 57.1 percent and median platelet count of 138 times 10 to the 9 per liter ranging from 2 to 526 times 10 to the 9 per liter. At week 4 all 17 evaluable patients achieved a 100 percent overall response rate with a 76.5 percent complete response rate and median platelet count of 188.5 times 10 to the 9 per liter ranging from 30 to 446 times 10 to the 9 per liter.\n\nAcross all 30 enrolled patients 26 or 86.7 percent met response criteria, 2 or 6.7 percent did not respond, and 2 or 6.7 percent were unevaluable due to missing data. Median time to initial platelet response among responders was 3 days with a range of 1 to 21 days. Median patient age was 59.5 years with a range of 30 to 79 years, 66.7 percent were male, and median baseline platelet count was 6 times 10 to the 9 per liter ranging from 0 to 26 times 10 to the 9 per liter. Median follow-up was 4 weeks ranging from 1 to 8 weeks.\n\nSafety assessments showed no grade 3 or higher treatment-related adverse events. The authors conclude that first-line combination therapy with romiplostim N01 and corticosteroids elicits rapid platelet recovery, near-universal high response rates, and sustained platelet elevation with excellent tolerability in treatment-naive patients with primary immune thrombocytopenia.\n\nClinicians should note important limitations when reading the abstract. This was a single-arm study with small numbers, only 30 patients enrolled, and short follow-up with a median of 4 weeks. The primary endpoint analysis included only 9 evaluable patients at week 8, so these are early data that require confirmation in larger randomized trials.",
+  "personaId": "riley-knox",
+  "status": "draft",
+  "drafted_by": "claude-auto",
+  "drafted_at": "2026-12-13T04:42:15.867Z",
+  "grok": {
+    "added": [],
+    "sources": [],
+    "updated_at": null
+  }
+}

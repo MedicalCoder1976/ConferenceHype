@@ -1,0 +1,20 @@
+{
+  "title": "Prevalence of AAV5 Neutralizing Antibodies in Hemophilia B",
+  "topic": "Hemophilia B Gene Therapy",
+  "sourceUrl": "https://doi.org/10.1182/blood-2026-8503",
+  "sourceName": "Blood, ASH 2026 abstract 8503",
+  "articleTitle": "Assessing adeno-associated virus serotype 5 neutralizing antibody demographics of people with hemophilia B interested in receiving gene therapy in the United States",
+  "specialty": "Hematology",
+  "descriptionOpening": "Two thirds of adults with hemophilia B interested in gene therapy had undetectable pre-existing adeno-associated virus serotype 5 neutralizing antibodies according to real-world testing data presented at ASH 2026.",
+  "thumbnailHeadline": "AAV5 NAb Prevalence in Hemophilia B",
+  "narrative": "Two thirds of people with hemophilia B interested in gene therapy had undetectable pre-existing adeno-associated virus serotype 5 neutralizing antibodies. Positive titers occurred in one third of those tested and high positive titers appeared in only 2 percent.\n\nThis real-world analysis examined pre-existing adeno-associated virus serotype 5 neutralizing antibody titers among adult males 18 years and older with hemophilia B in the United States who expressed interest in receiving gene therapy. Researchers collated data from 212 individuals tested through June 10 2026 using either the 7-point assay or the 9-point assay.\n\nFifty individuals underwent testing with the 7-point assay that served as the basis for the phase 3 HOPE-B clinical trial. One hundred sixty-two individuals were tested with the 9-point assay introduced in 2024 that provides greater accuracy at high titers through two additional dilution steps. A titer of 898 in the 9-point assay is approximately equal to 678 in the 7-point assay.\n\nOverall 140 of 212 individuals or 66 percent had undetectable neutralizing antibody titers while 72 of 212 or 34 percent had positive titers. Undetectable titers were defined as below 7.0 in the 7-point assay or below 18.5 in the 9-point assay.\n\nThe geometric mean of positive titer values was 13 with a range from below 7.0 to 738 for the 7-point assay based on 19 individuals. For the 9-point assay the geometric mean was 129.2 with a range from below 18.5 to 4401 based on 53 individuals. High positive titers from above 900 to 4401 occurred in 5 of 212 individuals or 2 percent.\n\nThe majority of individuals in each United States region had undetectable titers. These included 38 of 49 in the Midwest 28 of 34 in the Northeast 41 of 81 in the South and 33 of 48 in the West.\n\nThe phase 3 HOPE-B trial of etranacogene dezaparvovec-drlb demonstrated bleed protection and sustained factor IX activity over 5 years in participants with and without pre-existing adeno-associated virus serotype 5 neutralizing antibodies up to a titer of 678 using the 7-point assay. Efficacy occurred in all participants who received a full dose except for one with a titer of 3212 who did not respond.\n\nThe authors concluded that 66 percent of tested individuals had undetectable pre-existing adeno-associated virus serotype 5 neutralizing antibodies while positive titers appeared in 34 percent a finding consistent with reported literature. Only 2 percent had high positive titers.\n\nThis analysis carries limitations common to real-world data including its observational nature. The study examined a selected group interested in gene therapy and included a total of 212 individuals. These factors warrant cautious interpretation when considering the broader population of adults with hemophilia B.",
+  "personaId": "kai-lennox",
+  "status": "draft",
+  "drafted_by": "claude-auto",
+  "drafted_at": "2026-12-13T04:42:07.433Z",
+  "grok": {
+    "added": [],
+    "sources": [],
+    "updated_at": null
+  }
+}
