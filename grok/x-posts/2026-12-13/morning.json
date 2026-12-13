@@ -7,15 +7,21 @@
   "starts_at_utc": "2026-12-13T12:00:00.000Z",
   "ends_at_utc": "2026-12-13T15:00:00.000Z",
   "youtube_watch_url": "https://www.youtube.com/watch?v=0eBRwdw9LdQ",
-  "x_broadcast_url": null,
+  "x_broadcast_url": "https://x.com/i/broadcasts/2OdnjenJWkMlAQ",
   "what_airs": "ASH 2026, IMS myeloma and other hematology videos",
   "draft_posts": [
     "Live now: Hematology Marathon Broadcast #ASH2026 Day 3, Morning. ASH 2026, IMS myeloma and other hematology videos. Watch: https://www.youtube.com/watch?v=0eBRwdw9LdQ #ASH2026 @ASH_hematology",
     "Still streaming: the Hematology Marathon Broadcast from ASH 2026 in New Orleans. Watch on YouTube: https://www.youtube.com/watch?v=0eBRwdw9LdQ or on X: {x_broadcast_url} #ASH2026 @ASH_hematology"
   ],
   "grok": {
-    "status": "pending",
-    "scheduled_posts": []
+    "status": "scheduled",
+    "scheduled_posts": [
+      {
+        "send_at_et": "2026-12-13 09:05",
+        "text": "Still streaming: #ASH2026 Hematology Marathon Day 3 Morning, with ASH 2026 and IMS myeloma coverage from New Orleans. YouTube: https://www.youtube.com/watch?v=0eBRwdw9LdQ X: https://x.com/i/broadcasts/2OdnjenJWkMlAQ @ASH_hematology @BloodJournal",
+        "x_post_id": null
+      }
+    ]
   },
   "written_at": "2026-12-13T10:11:47.688Z"
 }
