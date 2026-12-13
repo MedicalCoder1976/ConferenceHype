@@ -34,8 +34,8 @@ type Theme = { label: string; topics: [string, number][] };
 /** What each program covers. Topic shares are filled in order; leftovers come from the first topic. */
 export const PROGRAM_PLAN: Record<string, Record<string, Theme>> = {
   "2026-12-13": {
-    "program-1": { label: "multiple myeloma, amyloidosis and cell therapy", topics: [["myeloma", 40], ["cell-therapy", 8]] },
-    "program-2": { label: "acute myeloid leukemia and myelodysplastic syndromes", topics: [["aml", 32], ["mds", 16]] }
+    "program-1": { label: "multiple myeloma and amyloidosis", topics: [["myeloma", 48]] },
+    "program-2": { label: "acute myeloid leukemia and myelodysplastic syndromes", topics: [["aml", 34], ["mds", 14]] }
   },
   "2026-12-14": {
     "program-1": { label: "lymphoma and chronic lymphocytic leukemia", topics: [["lymphoma", 34], ["cll", 14]] },
@@ -98,6 +98,8 @@ Rules:
 - Use only facts in the abstract. Every number you write must appear in the abstract. Do not name investigators or institutions unless the abstract does. Do not say what day or session it is presented in.
 - Write numbers as digits the way the abstract gives them ("51.4 percent", "hazard ratio 0.62"); write "percent", not "%".
 - No patient advice and nothing addressed to patients; never tell anyone to consult or talk to a physician, doctor or care team. No disclaimers. No URLs, no bullet points, no ® or ™.
+- Open with the main finding in one or two sentences, then explain the study. Do not copy the abstract's wording or its Background/Methods/Results headings.
+- Say abbreviations as a listener needs them: spell out each one on first use (except AML, ALL, CAR T, DNA), and avoid obscure ones in the title and headline.
 - Write the abbreviation for acute lymphoblastic leukemia as "ALL" only.
 - Spoken English in full sentences and short paragraphs separated by blank lines, 450 to 600 words. Do not greet the audience or sign off.
 
