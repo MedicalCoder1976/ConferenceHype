@@ -67,7 +67,10 @@ export const LINEUP_FILE_BLOCKS: Record<string, BlockId[]> = {
 };
 export const LINEUPS_DIR = "content/broadcasts/ash-2026-marathon/lineups";
 /** A narrated program (programs.ts) aired at the start of a video block, before its videos. */
-export const LEAD_PROGRAMS: Record<string, Partial<Record<BlockId, string>>> = { "2026-12-12": { "evening-1": "program-3" } };
+export const LEAD_PROGRAMS: Record<string, Partial<Record<BlockId, string>>> = {
+  "2026-12-12": { "evening-1": "program-3" },
+  "2026-12-13": { afternoon: "program-4", "evening-1": "program-4" }
+};
 /** From this date only hematology videos fill gaps left by videos that could not be fetched. */
 const HEMATOLOGY_FILL_FROM = "2026-12-12";
 export const HEMATOLOGY_TITLE_REGEX =
