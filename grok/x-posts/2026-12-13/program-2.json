@@ -7,15 +7,22 @@
   "starts_at_utc": "2026-12-13T21:00:00.000Z",
   "ends_at_utc": "2026-12-14T00:00:00.000Z",
   "youtube_watch_url": "https://www.youtube.com/watch?v=_EOfbciY4_w",
-  "x_broadcast_url": null,
+  "x_broadcast_url": "https://x.com/i/broadcasts/2dKEQPedWjeekj",
   "what_airs": "A narrated program on the day's ASH 2026 abstracts and meeting news",
   "draft_posts": [
     "Live now: Hematology Marathon Broadcast #ASH2026 Day 3, Afternoon. A narrated program on the day's ASH 2026 abstracts and meeting news. Watch: https://www.youtube.com/watch?v=_EOfbciY4_w #ASH2026 @ASH_hematology",
     "Still streaming: the Hematology Marathon Broadcast from ASH 2026 in New Orleans. Watch on YouTube: https://www.youtube.com/watch?v=_EOfbciY4_w or on X: {x_broadcast_url} #ASH2026 @ASH_hematology"
   ],
   "grok": {
-    "status": "pending",
-    "scheduled_posts": []
+    "status": "scheduled",
+    "scheduled_posts": [
+      {
+        "send_at_et": "2026-12-13 17:50",
+        "text": "🔴 LIVE: Hematology Marathon Broadcast #ASH2026, Day 3 from New Orleans. On air through 7 PM ET: 3 hours on AML & MDS, covering VHAA vs DA, azacitidine-venetoclax, gilteritinib combinations & AK117.\n▶️ YouTube: https://www.youtube.com/watch?v=_EOfbciY4_w\n𝕏: https://x.com/i/broadcasts/2dKEQPedWjeekj\n@ASH_hematology @DanyNassar @aditisahak62 @TheElfLab @TalhaBadarMD @Dr_AmerZeidan @MDSFoundation @MeDucationai",
+        "x_post_id": null,
+        "note": "Only one slot fits: the 3:50 PM ET afternoon draft and the 2-hour spacing rule leave 5:50 PM ET as the single window while this block is on air (4-7 PM ET). X broadcast URL is the Day 3 Afternoon live broadcast posted by @ConferenceHype at 12:59 PM ET (post 2132173686274969812); replace it if a newer broadcast for this block appears."
+      }
+    ]
   },
   "written_at": "2026-12-13T19:06:42.603Z"
 }
