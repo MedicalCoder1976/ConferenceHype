@@ -9,12 +9,14 @@
   "thumbnailHeadline": "AML Trials Drop Age Caps",
   "narrative": "Nearly four in five contemporary US acute myeloid leukemia trials have no upper age limit. That is the main finding from a cross sectional analysis of clinicaltrials.gov data covering studies started between 2015 and 2026.\n\nResearchers examined 707 eligible acute myeloid leukemia treatment trials. These were phase 1 through phase 3 interventional studies that enrolled adults aged 18 years or older and had at least one site in the United States. The team extracted details on sponsor type, study phase, enrollment period, and age eligibility criteria. Their primary outcome was an upper age limit below 75 years.\n\nAmong the 707 trials, 555 or 78.5 percent had no upper age limit. Restrictive upper age criteria remained common with 71 trials or 10.0 percent excluding patients aged 75 years or older. Another 115 trials or 16.3 percent limited enrollment to patients aged 75 years or younger. In addition, 117 trials or 16.5 percent excluded patients aged 80 years or older. Among studies with an upper age restriction the median maximum eligible age was 75 years with an interquartile range of 68.2 to 75 years.\n\nMultivariable logistic regression identified several independent associations. Industry sponsored trials were significantly less likely than academic or other sponsored trials to impose an upper age limit below 75 years with an adjusted odds ratio of 0.47 and a 95 percent confidence interval of 0.24 to 0.86. Phase 2 trials were independently associated with greater odds of restrictive age eligibility compared with phase 1 studies with an adjusted odds ratio of 2.45 and a 95 percent confidence interval of 1.37 to 4.44. Neither study period nor National Institutes of Health sponsorship was independently associated with age restrictions.\n\nThe authors conclude that explicit upper age restrictions were uncommon in contemporary US accessible acute myeloid leukemia trials with nearly four in five studies reporting no maximum age. Industry sponsored studies were significantly less likely to impose age limits below 75 years. However the absence of a numerical age cap may not ensure meaningful accessibility for older adults because performance status, organ function, and comorbidity criteria may continue to restrict enrollment. They say further evaluation of these functional eligibility barriers is warranted.\n\nThis was a cross sectional analysis relying on registry data from clinicaltrials.gov so it could not assess how often older adults actually enrolled. The study examined only explicit numerical age limits and did not measure the impact of other eligibility requirements such as performance status or organ function that often exclude older patients in practice. No safety data or patient outcomes were reported in this analysis of trial design features.",
   "personaId": "luna-vale",
-  "status": "draft",
+  "status": "grok-ready",
   "drafted_by": "claude-auto",
   "drafted_at": "2026-12-13T04:37:50.075Z",
   "grok": {
-    "added": [],
+    "added": [
+      "No day-of update found"
+    ],
     "sources": [],
-    "updated_at": null
+    "updated_at": "2026-12-13T15:34:06Z"
   }
 }
