@@ -1,0 +1,20 @@
+{
+  "title": "IKZF1 Alterations in Blinatumomab-Treated B-ALL",
+  "topic": "Blinatumomab and IKZF1",
+  "sourceUrl": "https://doi.org/10.1182/blood-2026-7045",
+  "sourceName": "Blood, ASH 2026 abstract 7045",
+  "articleTitle": "IKZF1 deletion-associated outcomes in blinatumomab-treated B-cell acute lymphoblastic leukemia: A cohort study",
+  "specialty": "Hematology",
+  "descriptionOpening": "New data from a cohort of 67 blinatumomab-treated B-ALL patients show that IKZF1 alterations were not linked to inferior survival overall or by Philadelphia chromosome status.",
+  "thumbnailHeadline": "No IKZF1 Impact on Blinatumomab Outcomes",
+  "narrative": "Researchers examined outcomes for patients with B-cell acute lymphocytic leukemia who received blinatumomab and had complete IKZF1 testing. The study included 67 consecutive patients treated between 2020 and 2026 who received at least one cycle of blinatumomab. Median age was 39 years with an interquartile range of 26 to 57 years. 39 patients or 58 percent were male. At blinatumomab initiation 56 patients or 84 percent had no prior relapse while 11 patients or 16 percent had refractory or relapsed disease.\n\nIKZF1 alterations were identified in 26 patients or 39 percent. Of these 12 patients or 46 percent had IKZF1 deletions without the IKZF1plus profile, 6 patients or 23 percent had IKZF1plus, and 8 patients or 31 percent had IKZF1 mutations. The remaining 41 patients had wild-type IKZF1. The cohort included 33 patients or 49 percent with Philadelphia chromosome-positive disease, 8 patients or 12 percent with Ph-like disease, and 26 patients or 39 percent with other Ph-negative molecular subtypes.\n\nIn the overall cohort the 1-year overall survival rates were 95.0 percent in the IKZF1-altered group and 90.9 percent in the wild-type group with a P value of 0.506. The 1-year event-free survival rates were 79.5 percent and 70.4 percent respectively with a P value of 0.495. In multivariable analyses adjusted for age, sex, disease subtype, relapsed or refractory status, and subsequent cellular therapy, IKZF1 alterations were not significantly associated with overall survival with an adjusted hazard ratio of 0.76 and 95 percent confidence interval of 0.12 to 5.00 with a P value of 0.780. The adjusted hazard ratio for event-free survival was 1.20 with 95 percent confidence interval of 0.38 to 3.80 and a P value of 0.751.\n\nAmong the 33 patients with Ph-positive disease, 21 had IKZF1 alterations and 12 had wild-type IKZF1. The 1-year overall survival rates were 100.0 percent and 81.8 percent respectively with a P value of 0.410. The 1-year event-free survival rates were 89.4 percent and 73.3 percent with a P value of 0.552. Among patients with Ph-negative disease, 5 had IKZF1 alterations and 29 had wild-type IKZF1. The 1-year overall survival rates were 80.0 percent and 95.8 percent with a P value of 0.828 while the 1-year event-free survival rates were 40.0 percent and 69.2 percent with a P value of 0.253. No statistically significant differences in overall survival or event-free survival were observed according to IKZF1 status within either Ph subgroup.\n\nThe authors conclude that in blinatumomab-treated B-ALL, IKZF1 alterations were not associated with inferior overall survival or event-free survival overall or within Ph-defined subgroups. They suggest that earlier blinatumomab use may mitigate IKZF1-associated risk. This finding requires validation in larger prospective multicenter and randomized studies.\n\nWhen reading this report it is important to note the limitations. The study was a single-arm cohort with small numbers totaling only 67 patients. Follow-up appears limited given that only 1-year survival rates are presented and the data remain early.",
+  "personaId": "sage-harlan",
+  "status": "draft",
+  "drafted_by": "claude-auto",
+  "drafted_at": "2026-12-13T03:46:47.862Z",
+  "grok": {
+    "added": [],
+    "sources": [],
+    "updated_at": null
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "title": "Six-Year Outcomes of Remestemcel-L in Pediatric SR-aGVHD",
+  "topic": "Transplantation",
+  "sourceUrl": "https://doi.org/10.1182/blood-2026-2467",
+  "sourceName": "Blood, ASH 2026 abstract 2467",
+  "articleTitle": "Six-year outcomes of the msb-GVHD001 trial: Long-term efficacy and safety of remestemcel-l-rknd in pediatric steroid-refractory acute graft-versus-host disease (SR-aGVHD)",
+  "specialty": "Hematology",
+  "descriptionOpening": "Long-term follow-up from the MSB-GVHD001 trial shows 6-year overall survival of 44.1 percent with remestemcel-L in children with steroid-refractory acute graft-versus-host disease.",
+  "thumbnailHeadline": "Remestemcel-L 6-Year OS in SR-aGVHD",
+  "narrative": "Researchers have now reported six-year outcomes from the MSB-GVHD001 trial evaluating remestemcel-L-rknd in pediatric patients with steroid-refractory acute graft-versus-host disease. The original phase three single-arm prospective study enrolled children with IBMTR Severity Index groups B, C, and D.\n\nThis retrospective observational cohort analysis examined clinical outcomes reported to the Center for International Blood and Marrow Transplant Research. A total of 55 pediatric patients were enrolled of whom 54 received at least one infusion of remestemcel-L. At a median follow-up of 71.7 months ranging from 15.1 to 97.6 months, 92.7 percent were eligible for the CIBMTR analysis. Four patients were not eligible for the CIBMTR analysis. One patient did not receive remestemcel-L and three patients did not participate in the CIBMTR Research Database.\n\nAt the six-year data cut, patients with steroid-refractory acute graft-versus-host disease treated with remestemcel-L had an overall survival probability of 44.1 percent with a 95 percent confidence interval of 30.6 to 58. Overall survival probability by IBMTR Severity Index at six years showed 50 percent for group B with a 95 percent confidence interval of 14.1 to 85.9, 43.3 percent for group C with a 95 percent confidence interval of 23.2 to 64.7, and 43.55 percent for group D with a 95 percent confidence interval of 24.3 to 63.7.\n\nFor patients achieving a day 28 response, overall survival probability at six years was 100 percent for IBMTR Severity Index group B, 65.5 percent with a 95 percent confidence interval of 39.9 to 87 for group C, and 41.2 percent with a 95 percent confidence interval of 19.6 to 64.7 for group D. For day 28 non-responders the six-year survival probability was not evaluated due to death for IBMTR Severity Index groups B and C and 50 percent with a 95 percent confidence interval of 14.1 to 85.9 for group D.\n\nCause of death analysis at the six-year follow-up by day 28 responder subsets and by IBMTR Severity Index groups continued to show no long-term safety signals. The authors conclude that the data suggest remestemcel-L may provide durable clinical benefit and an acceptable safety profile with no late-onset safety concerns observed in pediatric steroid-refractory acute graft-versus-host disease at the six-year follow-up. Patients who achieved a day 28 response appeared to experience sustained long-term clinical benefits compared with non-responders.\n\nThis was a single-arm study with a relatively small number of patients. The analysis carries the inherent limitations of any retrospective observational cohort drawn from a prospective single-arm trial. These factors matter when interpreting the long-term efficacy and safety results for this cellular therapy approach in children with steroid-refractory acute graft-versus-host disease after allogeneic hematopoietic stem cell transplantation. The views expressed in this article are those of the authors and do not reflect the position of the Center for International Blood and Marrow Transplant Research. Conference coverage of this abstract highlights the need to consider the study design when assessing these extended results.",
+  "personaId": "luna-vale",
+  "status": "draft",
+  "drafted_by": "claude-auto",
+  "drafted_at": "2026-12-13T03:45:43.751Z",
+  "grok": {
+    "added": [],
+    "sources": [],
+    "updated_at": null
+  }
+}

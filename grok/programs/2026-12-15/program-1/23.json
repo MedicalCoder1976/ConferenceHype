@@ -1,0 +1,20 @@
+{
+  "title": "Time-Dependent Prognostic Value of sCD25-to-Ferritin Ratio in CAEBV-HLH",
+  "topic": "CAEBV-HLH Prognosis",
+  "sourceUrl": "https://doi.org/10.1182/blood-2026-1204",
+  "sourceName": "Blood, ASH 2026 abstract 1204",
+  "articleTitle": "Time-dependent prognostic value of sCD25-to-ferritin ratio in chronic active Epstein–Barr Virus–Associated hemophagocytic lymphohistiocytosis",
+  "specialty": "Hematology",
+  "descriptionOpening": "Researchers evaluated the baseline sCD25-to-ferritin ratio as a time-dependent prognostic marker in patients with chronic active Epstein-Barr virus-associated hemophagocytic lymphohistiocytosis.",
+  "thumbnailHeadline": "sCD25-to-Ferritin Ratio Predicts CAEBV-HLH Mortality",
+  "narrative": "A multicenter retrospective study included 108 patients diagnosed with CAEBV-HLH between January 2015 and February 2026. The median age was 29 years with a range of 1 to 77. 69 patients or 63.9 percent were male. 42 patients or 38.9 percent underwent allo-HSCT. 43 patients or 39.8 percent died within 12 months.\n\nBaseline sCD25 and ferritin were measured at diagnosis. The baseline sCD25-to-ferritin ratio was higher in patients who died than in survivors with a median of 12.78 versus 3.92. This difference was driven by higher sCD25 at 25,968 versus 10,295.5 U per mL. Ferritin did not differ significantly at 1,475 versus 1,241 ng per mL.\n\nSeparate time-restricted Cox models were fitted for cumulative mortality at each monthly horizon from 1 to 12 months. The ratio was entered as a continuous variable. In the overall cohort the ratio was not significantly associated with mortality at months 1 or 2. The association emerged at month 3 with a hazard ratio per one-unit increase in ln ratio of 1.23 and a 95 percent confidence interval of 1.02 to 1.47. It remained stable through month 12 with a hazard ratio range of 1.20 to 1.23.\n\nTime-dependent AUCs ranged from 0.614 to 0.710 with an early maximum at month 4 at an AUC of 0.690. Conventional 4-month ROC analysis showed an AUC of 0.705 and an optimal cutoff of 27.98 with sensitivity of 50.0 percent and specificity of 84.9 percent. Patients above this cutoff had inferior overall survival.\n\nAmong 66 patients who did not undergo allo-HSCT the association became significant at month 4 with a hazard ratio of 1.23 and a 95 percent confidence interval of 1.05 to 1.43. It remained stable thereafter with a hazard ratio range of 1.23 to 1.26. Four-month discrimination improved to an AUC of 0.766 with a 95 percent confidence interval of 0.647 to 0.885. The optimal cutoff was 22.80 with sensitivity of 60.9 percent and specificity of 82.1 percent. Survival was significantly worse above this cutoff. Time-dependent AUCs exceeded 0.80 from month 7 onward.\n\nThe authors conclude that the baseline sCD25-to-ferritin ratio has a time-dependent prognostic association in CAEBV-HLH. Its limited value during the first 2 months suggests that it is less informative for immediate mortality from HLH whereas its stable association thereafter supports its use for post-acute risk stratification. The stronger performance in patients not undergoing allo-HSCT suggests that transplantation modifies the prognostic information carried by baseline inflammation. This readily available ratio may help identify patients at increased subsequent mortality risk particularly when the disease course is not altered by transplantation.\n\nLimitations include the retrospective design the sample size of 108 patients and the 12-month follow-up period. 38.9 percent of patients received allo-HSCT which modified the observed prognostic performance.",
+  "personaId": "miles-carter",
+  "status": "draft",
+  "drafted_by": "claude-auto",
+  "drafted_at": "2026-12-13T03:46:11.080Z",
+  "grok": {
+    "added": [],
+    "sources": [],
+    "updated_at": null
+  }
+}
