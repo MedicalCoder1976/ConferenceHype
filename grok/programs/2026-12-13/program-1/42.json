@@ -1,0 +1,20 @@
+{
+  "title": "Race and Ethnicity Reporting Low in Myeloma Trials",
+  "topic": "Health Equity",
+  "sourceUrl": "https://doi.org/10.1182/blood-2026-6160",
+  "sourceName": "Blood, ASH 2026 abstract 6160",
+  "articleTitle": "Reporting of race, ethnicity and social determinants of health in ASCO multiple myeloma guidelines",
+  "specialty": "Hematology",
+  "descriptionOpening": "Only 39.5 percent of randomized controlled trials informing recent ASCO multiple myeloma guidelines reported race or ethnicity of participants, with non-White patients remaining underrepresented.",
+  "thumbnailHeadline": "Low Race Reporting in Myeloma RCTs",
+  "narrative": "Only 39.5 percent of trials informing recent evidence based guidelines on multiple myeloma reported race or ethnicity of participants. Non White patients were underrepresented in those trials and no trial reported other social determinants of health.\n\nResearchers examined the 177 publications from 161 unique randomized controlled trials that informed the American Society of Clinical Oncology multiple myeloma treatment guidelines. They developed a standardized data extraction tool to collect information on reporting of race, ethnicity and social determinants of health. Two independent reviewers assessed each study with a third reviewer resolving any discrepancies. Data were analyzed with descriptive statistics.\n\nAcross the 177 articles reporting of race, ethnicity and social determinants of health was infrequent. Overall 70 studies or 39.5 percent reported race or ethnicity in the results section and 12 studies or 6.8 percent reported it in the methods section or methods referenced supplement. Only 2 studies stated any reason for assessing race or ethnicity and 12 discussed its implications. No trial reported other social determinants of health domains including education, socioeconomic status, employment, housing or health insurance.\n\nReporting of race or ethnicity improved over time from 11.5 percent of trials published in 2005 to 2009, 17.1 percent in 2010 to 2014, 52.1 percent in 2015 to 2019 and 52.2 percent in 2020 to 2024. Among the trials reporting participation by race or ethnicity enrollment was predominantly White in every time period with a median of 82.8 percent White. The interquartile range was 74.9 to 89.5 percent. 59.7 percent of trials had 80 percent or more White participants and none had below 56 percent White participants.\n\nThe authors conclude that although multiple myeloma disproportionately impacts Black patients a minority of only 39.5 percent of trials informing recent evidence based guidelines on myeloma included information on race or ethnicity of participants. There was a trend to increasing reporting of race or ethnicity over time. Other social determinants of health were not reported at all. Among trials reporting on race or ethnicity non White participants were underrepresented. Although clinical trials are increasingly reporting on race and ethnicity underreporting remains an important issue and social determinants of health is not reported contributing to healthcare inequity and the generalizability of trial results.\n\nLimitations of this analysis include its focus solely on trials informing the American Society of Clinical Oncology guidelines which may not represent all multiple myeloma randomized controlled trials. The study relied on published reports and supplements so any unreported data in those documents would not have been captured. It did not assess whether race or ethnicity based subgroup analyses were conducted beyond noting that implications were discussed in only 12 studies.",
+  "personaId": "sage-harlan",
+  "status": "draft",
+  "drafted_by": "claude-auto",
+  "drafted_at": "2026-12-13T04:36:53.237Z",
+  "grok": {
+    "added": [],
+    "sources": [],
+    "updated_at": null
+  }
+}

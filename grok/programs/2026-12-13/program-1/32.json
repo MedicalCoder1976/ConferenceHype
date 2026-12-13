@@ -1,0 +1,20 @@
+{
+  "title": "THRIVE-MM App Reduces Fatigue and Depression in Myeloma",
+  "topic": "Multiple Myeloma",
+  "sourceUrl": "https://doi.org/10.1182/blood-2026-154",
+  "sourceName": "Blood, ASH 2026 abstract 154",
+  "articleTitle": "Randomized controlled trial of a psychosocial digital application (THRIVE-MM) for patients living with multiple myeloma",
+  "specialty": "Hematology",
+  "descriptionOpening": "A randomized trial of the THRIVE-MM digital app showed reductions in fatigue and depression symptoms among patients with multiple myeloma, with greater benefits observed in those with relapsed disease.",
+  "thumbnailHeadline": "THRIVE-MM Cuts Fatigue, Depression",
+  "narrative": "A randomized controlled trial found that the psychosocial digital application known as THRIVE-MM reduced fatigue and depression symptoms in patients living with multiple myeloma. Quality of life scores did not improve after eight weeks of access to the app.\n\nResearchers studied adults with multiple myeloma. Eligible participants included those with newly diagnosed multiple myeloma receiving first line therapy, relapsed multiple myeloma receiving second or third line therapy, or multiple myeloma on maintenance therapy. The single center trial enrolled one hundred twenty patients between December two thousand twenty three and June two thousand twenty five. Mean age was sixty eight point two years and forty nine point two percent were women.\n\nParticipants were randomly assigned one to one to THRIVE-MM or usual care. Randomization was stratified by line of therapy. Those assigned to the intervention received access to the THRIVE-MM digital app for up to eight weeks after enrollment. The app comprises five modules that deliver psychoeducation and evidence based self management skills training through interactive activities, educational games, and videos. Mean use time for THRIVE-MM was two hundred twenty one point nine minutes.\n\nPatients completed self report measures at enrollment, week eight, and week fifteen. The primary endpoint was quality of life at week eight assessed by the Functional Assessment of Cancer Therapy multiple myeloma scale. Secondary outcomes included fatigue measured by the Functional Assessment of Cancer Therapy Fatigue scale, depression and anxiety symptoms measured by the Hospital Anxiety and Depression Scale, and symptoms of posttraumatic stress disorder measured by the Posttraumatic Stress Disorder Checklist.\n\nWeek eight quality of life did not differ between groups. The THRIVE-MM group scored one hundred twenty five point two compared with one hundred twenty five point one in the usual care group. However, THRIVE-MM participants reported lower fatigue with scores of forty point six versus thirty seven point six in usual care. They also reported lower depression symptoms with scores of two point five versus three point four. These group differences in fatigue and depression were sustained at week fifteen.\n\nAnxiety and posttraumatic stress symptoms did not differ between the two groups over time. Moderation analyses showed greater intervention related improvements in quality of life, depression, and fatigue at week eight among participants with relapsed multiple myeloma. There were no significant moderation effects among participants with newly diagnosed multiple myeloma.\n\nThe authors conclude that THRIVE-MM decreased fatigue and depression symptoms but did not improve quality of life after eight weeks of app access. Patients with relapsed disease appear to benefit the most from the intervention compared with patients with newly diagnosed multiple myeloma.\n\nLimitations of this study include its single center design and enrollment of only one hundred twenty participants, which represents fifty nine point one percent of eligible patients. Follow up was relatively short at fifteen weeks. These factors should be considered when interpreting the findings.",
+  "personaId": "riley-knox",
+  "status": "draft",
+  "drafted_by": "claude-auto",
+  "drafted_at": "2026-12-13T04:36:31.626Z",
+  "grok": {
+    "added": [],
+    "sources": [],
+    "updated_at": null
+  }
+}
