@@ -9,12 +9,14 @@
   "thumbnailHeadline": "Naxtarubicin Hits 43 Percent CR in R/R AML",
   "narrative": "The first interim analysis of the pivotal phase 2/3 MB-108 trial found higher complete remission rates with naxtarubicin plus cytarabine than with placebo plus cytarabine as second-line treatment for patients with relapsed or refractory acute myeloid leukemia.\n\nInvestigators studied adults with European LeukemiaNet defined relapsed or refractory acute myeloid leukemia after one prior line of therapy. Patients were randomized to receive placebo, naxtarubicin at 190 milligrams per square meter, or naxtarubicin at 230 milligrams per square meter, each for 3 consecutive days combined with cytarabine at 2 grams per square meter for 5 consecutive days.\n\nThe primary endpoint is the complete remission rate after one treatment cycle. In part A of the study this endpoint selects the optimal naxtarubicin dose. In part B it compares the selected dose against placebo, each with cytarabine. The trial has 80 percent power assuming complete remission rates of 20 percent in the placebo arm and 35 percent in the optimal naxtarubicin arm using a one-sided alpha of 0.0249 with an O'Brien-Fleming adjustment for two interim analyses.\n\nThe prespecified first interim analysis included 45 randomized patients. Seventy six percent were aged over 60 years. Prior therapies included 7 plus 3 in 56 percent and venetoclax plus azacitidine in 31 percent.\n\nFollowing a single treatment cycle, complete remission rates were 12 percent in the placebo arm with 2 out of 17 patients, 43 percent in the naxtarubicin 190 milligrams per square meter arm with 6 out of 14 patients, and 36 percent in the naxtarubicin 230 milligrams per square meter arm with 5 out of 14 patients. The p-value was 0.158. Composite complete remission rates were 29 percent with 5 out of 17, 50 percent with 7 out of 14, and 57 percent with 8 out of 14. The p-value was 0.293.\n\nNo signs, symptoms or echocardiographic findings suggestive of cardiotoxicity were observed through the data cutoff, consistent with the entire naxtarubicin clinical program to date.\n\nThe independent data monitoring committee recommended that the trial continue without amendment with all three arms maintained. Data from the second interim analysis are expected in early 2027.\n\nThe authors conclude that the first interim evaluation of data from the initial 45 patients is consistent with prior MB-106 clinical trial results. These initial results documented an efficacy rate in the control arm less than was assumed and in the naxtarubicin arms greater than was assumed for the protocol power calculations. Statistical optimism appears justified and the study will therefore continue without amendments.\n\nLimitations include that these are early data from only 45 patients after a single treatment cycle with short follow-up. The trial remains blinded and ongoing. The complete remission rate in the placebo arm was 12 percent rather than the assumed 20 percent, and the rates in the naxtarubicin arms were 43 percent and 36 percent rather than the assumed 35 percent. Larger numbers from part B will be needed to confirm these findings.",
   "personaId": "amara-sol",
-  "status": "draft",
+  "status": "grok-ready",
   "drafted_by": "claude-auto",
   "drafted_at": "2026-12-13T04:37:23.233Z",
   "grok": {
-    "added": [],
+    "added": [
+      "No day-of update found"
+    ],
     "sources": [],
-    "updated_at": null
+    "updated_at": "2026-12-13T15:34:06Z"
   }
 }
