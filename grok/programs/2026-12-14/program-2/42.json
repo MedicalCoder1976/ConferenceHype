@@ -1,0 +1,20 @@
+{
+  "title": "Probiotics With Iron for Pediatric IDA",
+  "topic": "Iron Deficiency Anemia",
+  "sourceUrl": "https://doi.org/10.1182/blood-2026-6419",
+  "sourceName": "Blood, ASH 2026 abstract 6419",
+  "articleTitle": "Effectiveness of probiotic supplementation in enhancing iron therapy for iron deficiency anemia in children.a systemic review and meta analysis",
+  "specialty": "Hematology",
+  "descriptionOpening": "A new meta-analysis of six randomized trials finds probiotic supplementation with iron therapy significantly improves resolution of iron deficiency in children with iron deficiency anemia.",
+  "thumbnailHeadline": "Probiotics Boost Iron Deficiency Resolution",
+  "narrative": "Researchers performed a systematic review and meta-analysis to evaluate the effectiveness and safety of probiotic supplementation combined with iron therapy versus iron therapy alone in children with iron deficiency anemia. The analysis included data from a systematic literature search of Pubmed, Embase, Scopus, Clinical trials and Cochrane library conducted from inception until 12 July 2026.\n\nSix studies comprising 695 children met the inclusion criteria. The studies were randomized controlled trials comparing probiotic-supplemented iron therapy versus iron therapy alone.\n\nCompared with iron therapy alone, probiotic co-supplementation significantly improved resolution of iron deficiency with a risk ratio of 1.17 and 95 percent confidence interval of 1.01 to 1.35 with P equal to 0.040. No significant differences were observed for change in hemoglobin with a mean difference of 0.61 and 95 percent confidence interval of minus 0.77 to 1.98 with P equal to 0.39.\n\nChange in serum ferritin showed a mean difference of 3.30 with 95 percent confidence interval of minus 1.66 to 8.25 and P equal to 0.19. Resolution or prevalence of iron deficiency anemia had a risk ratio of 0.74 with 95 percent confidence interval of 0.53 to 1.03 and P equal to 0.074, showing a trend favoring probiotic supplementation.\n\nRates of overall adverse events were comparable between groups with a risk ratio of 0.74 and 95 percent confidence interval of 0.53 to 1.03 with P equal to 0.074. Gastrointestinal adverse events also showed comparable rates with a risk ratio of 0.68 and 95 percent confidence interval of 0.30 to 1.54 with P equal to 0.357.\n\nThe authors concluded that probiotic supplementation added to iron therapy significantly improves resolution of iron deficiency in children with iron deficiency anemia but does not show a statistically significant benefit for hemoglobin improvement or iron deficiency anemia resolution itself and does not increase adverse events. These findings suggest that probiotics may support iron repletion without added harm.\n\nHowever the authors noted that current evidence is insufficient to confirm a clinically meaningful enhancement of anemia-specific outcomes. Considerable heterogeneity was observed across several outcomes with I squared values up to 96 percent. Larger high-quality trials with standardized outcome reporting are needed.\n\nWhen reading this meta-analysis clinicians should consider the limitations inherent in the data. The analysis pooled only six studies totaling 695 children. Heterogeneity reached as high as 96 percent for some outcomes indicating substantial variability across the included trials. The confidence intervals for several key anemia outcomes crossed the null value reflecting uncertainty in the estimates.\n\nThe findings on resolution of iron deficiency reached statistical significance yet the effect size remained modest and the broader impact on hemoglobin change and iron deficiency anemia resolution did not achieve significance. These factors highlight the need for caution when interpreting the clinical relevance of adding probiotics to iron therapy in children.",
+  "personaId": "sage-harlan",
+  "status": "draft",
+  "drafted_by": "claude-auto",
+  "drafted_at": "2026-12-13T03:45:14.138Z",
+  "grok": {
+    "added": [],
+    "sources": [],
+    "updated_at": null
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "title": "Nipocalimab Improves Quality of Life in wAIHA",
+  "topic": "wAIHA Therapy",
+  "sourceUrl": "https://doi.org/10.1182/blood-2026-4449",
+  "sourceName": "Blood, ASH 2026 abstract 4449",
+  "articleTitle": "Health-related quality of life outcomes with nipocalimab in warm autoimmune hemolytic anemia: Results from the double-blind phase 2/3 energy study",
+  "specialty": "Hematology",
+  "descriptionOpening": "Results from the double-blind phase 2/3 ENERGY study show nipocalimab improved patient-reported fatigue and health-related quality of life measures versus placebo in adults with warm autoimmune hemolytic anemia.",
+  "thumbnailHeadline": "Nipocalimab Boosts HRQoL in wAIHA",
+  "narrative": "In the double-blind phase 2/3 ENERGY study, adults with warm autoimmune hemolytic anemia were randomized one to one to one to receive intravenous nipocalimab thirty milligrams per kilogram every four weeks, fifteen milligrams per kilogram every two weeks, or placebo for twenty four weeks. The trial enrolled thirty eight patients in each nipocalimab arm and thirty nine in the placebo group. Fatigue was measured using the FACIT-Fatigue scale as a key secondary endpoint along with single item Patient Global Impressions of Severity and Change for fatigue. General health-related quality of life was assessed with the SF-36v2 Acute and the EQ-5D VAS.\n\nFACIT-Fatigue total scores improved by week two in both nipocalimab arms. The thirty milligrams per kilogram every four weeks group sustained that improvement throughout the double-blind period to week twenty four. Patient Global Impressions of Severity and Change results showed greater patient-reported improvement in fatigue with nipocalimab versus placebo.\n\nOn the SF-36v2 Acute both nipocalimab dose groups reported greater mean improvements from baseline to week twenty four in physical and mental component scores compared with placebo. The physical component score changes were one point zero five with standard deviation six point four two for the thirty milligrams per kilogram every four weeks arm, one point one six with standard deviation four point six six for the fifteen milligrams per kilogram every two weeks arm, and minus zero point six eight with standard deviation three point nine four for placebo. Mental component score changes were two point one five with standard deviation nine point zero seven, zero point seven three with standard deviation seven point four eight, and minus zero point one two with standard deviation five point six two respectively.\n\nNipocalimab groups also reported better scores in all eight domains of the SF-36v2 Acute than placebo. For the EQ-5D VAS the mean change from baseline to week twenty four was six point zero with standard deviation sixteen point one three in the thirty milligrams per kilogram every four weeks group, three point one with standard deviation ten point eight one in the fifteen milligrams per kilogram every two weeks group, and one point eight with standard deviation seven point three eight in the placebo group.\n\nThe authors conclude that nipocalimab treatment was associated with greater improvements in patient-reported health-related quality of life compared with placebo at week twenty four, including improvements in overall fatigue as well as in physical and mental component scores. These findings suggest that nipocalimab may provide patient-perceived benefits in addition to its clinical effects.\n\nThis was a randomized double-blind placebo-controlled trial so it does provide comparative data. However the relatively small numbers of thirty eight or thirty nine patients per arm and the twenty four week double-blind follow-up represent limitations when interpreting these patient-reported outcomes. Longer term data will be needed to confirm durability of the health-related quality of life benefits.",
+  "personaId": "orion-reed",
+  "status": "draft",
+  "drafted_by": "claude-auto",
+  "drafted_at": "2026-12-13T03:43:59.603Z",
+  "grok": {
+    "added": [],
+    "sources": [],
+    "updated_at": null
+  }
+}

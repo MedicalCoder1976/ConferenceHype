@@ -1,0 +1,20 @@
+{
+  "title": "Prehospital Whole Blood vs Components in Traumatic Hemorrhagic Shock",
+  "topic": "Trauma Transfusion",
+  "sourceUrl": "https://doi.org/10.1182/blood-2026-1350",
+  "sourceName": "Blood, ASH 2026 abstract 1350",
+  "articleTitle": "Prehospital whole blood versus blood components for traumatic hemorrhagic shock: A systematic review and frequentist-Bayesian meta-analysis with reconstructed individual-patient-data survival analysis",
+  "specialty": "Hematology",
+  "descriptionOpening": "A new meta-analysis of four studies finds prehospital whole blood does not reduce mortality compared with blood components in traumatic hemorrhagic shock.",
+  "thumbnailHeadline": "Whole Blood No Mortality Benefit",
+  "narrative": "Researchers performed a systematic review and frequentist Bayesian meta analysis of prehospital whole blood versus blood components for traumatic hemorrhagic shock. The analysis included both randomized and observational evidence from studies of adult civilian traumatic hemorrhage where transfusion began before hospital arrival.\n\nFour studies met eligibility criteria, three randomized trials and one cohort, for a total of 2059 patients. Trials were assessed with RoB 2 and the cohort with ROBINS I. Outcomes were pooled as risk ratios or mean differences using random effects models, with Hartung Knapp Sidik Jonkman for three or more studies and Bayesian methods for two. Kaplan Meier curves were reconstructed for a pooled individual patient data survival curve. Certainty was rated with GRADE.\n\nAll cause mortality did not differ between whole blood and components at the primary 28 to 30 day endpoint, with a risk ratio of 1.10 and 95 percent confidence interval of 0.75 to 1.60. Certainty was rated moderate. Mortality also showed no difference at 6 hours, with a risk ratio of 1.34 and 95 percent confidence interval of 0.77 to 2.34, or at 24 hours, with a risk ratio of 1.11 and 95 percent confidence interval of 0.76 to 1.64.\n\nWhole blood showed 0.89 fewer restricted mean survival days over 30 days, with a 95 percent confidence interval of negative 1.86 to 0.08, a difference that was not statistically significant. The reconstructed pooled survival curve produced a hazard ratio of 1.10 with 95 percent confidence interval of 0.91 to 1.33. This curve showed an early hazard that eased after about a week, described as a hypothesis generating signal rather than a confirmed effect.\n\nRed cell units were numerically lower with whole blood, with a mean difference of negative 0.88 and 95 percent confidence interval of negative 2.11 to 0.34. There were no differences in plasma or platelet volumes. Safety outcomes showed no differences for acute respiratory distress syndrome, stroke, transfusion reactions, thromboembolic events, or other events.\n\nThe authors conclude that prehospital whole blood was not associated with reduced mortality compared with blood components at any timepoint through 30 days, though confidence intervals could not exclude a clinically important effect. The findings support clinical equipoise and a prehospital specific randomized trial rather than a practice change.\n\nWhen reading this analysis, several limitations matter. The evidence combines three randomized trials and one cohort study, with varying risk of bias. The total of 2059 patients yields confidence intervals that remain wide enough to include clinically meaningful benefit or harm. Follow up focused on 30 days, and the early hazard signal on the survival curve remains hypothesis generating only. These factors leave the field in equipoise pending dedicated prehospital randomized data.",
+  "personaId": "grant-ivey",
+  "status": "draft",
+  "drafted_by": "claude-auto",
+  "drafted_at": "2026-12-13T03:44:06.816Z",
+  "grok": {
+    "added": [],
+    "sources": [],
+    "updated_at": null
+  }
+}

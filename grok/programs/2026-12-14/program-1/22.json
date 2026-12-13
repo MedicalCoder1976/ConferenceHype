@@ -1,0 +1,20 @@
+{
+  "title": "Pola-R-CHP in Elderly Japanese DLBCL Patients",
+  "topic": "DLBCL Real-World Data",
+  "sourceUrl": "https://doi.org/10.1182/blood-2026-1943",
+  "sourceName": "Blood, ASH 2026 abstract 1943",
+  "articleTitle": "Real-world effectiveness and safety of polatuzumab vedotin plus R-CHP in elderly and unfit/frail Japanese patients with diffuse large B-cell lymphoma",
+  "specialty": "Hematology",
+  "descriptionOpening": "Real-world data from 166 elderly Japanese patients with newly diagnosed diffuse large B-cell lymphoma show Pola-R-CHP achieved higher response rates and better progression-free survival than R-CHOP, including in unfit and frail individuals.",
+  "thumbnailHeadline": "Pola-R-CHP in Elderly and Frail DLBCL",
+  "narrative": "Researchers presented real-world effectiveness and safety data for polatuzumab vedotin plus R-CHP in elderly and unfit or frail Japanese patients with diffuse large B-cell lymphoma. The analysis focused on patients aged 70 years or older with newly diagnosed disease.\n\nInvestigators retrospectively reviewed 166 consecutive patients treated at a single institution between November 2014 and January 2026. Of these, 49 received Pola-R-CHP starting from August 2022 onward while 117 received R-CHOP or related regimens. Median age was 77 years in the Pola-R-CHP group and 79 years in the R-CHOP group.\n\nPirarubicin replaced doxorubicin in 12 percent of Pola-R-CHP cases compared with 62 percent of R-CHOP cases. Other baseline characteristics were comparable between groups. Frailty was assessed using the Simplified Frailty Score with prespecified subgroup analyses in fit and unfit or frail patients.\n\nTreatment completion rates were similar at 82 percent for Pola-R-CHP versus 77 percent for R-CHOP. After a median follow-up of 23.2 months, Pola-R-CHP demonstrated an overall response rate of 92 percent compared with 78 percent for R-CHOP and a complete response rate of 88 percent versus 67 percent. Two-year progression-free survival reached 85.6 percent with Pola-R-CHP against 65.2 percent with R-CHOP.\n\nIn the unfit and frail subgroup of 29 patients on Pola-R-CHP and 81 on R-CHOP, baseline characteristics were generally balanced except for anthracycline selection. Delivered dose intensity remained similar between groups. Despite this, Pola-R-CHP produced a complete response rate of 86 percent compared with 72 percent for R-CHOP. Two-year progression-free survival was 76.9 percent versus 55.9 percent although the difference did not reach statistical significance.\n\nA multivariate Cox proportional hazards model identified performance status of 2 or higher with a hazard ratio of 2.24 and fit status according to the Simplified Frailty Score with a hazard ratio of 0.368 as independent predictors for progression-free survival. Median relative dose intensity of cyclophosphamide and anthracycline was significantly higher with Pola-R-CHP among fit patients while relative dose intensity was comparable in unfit or frail patients.\n\nThe authors concluded that in this real-world cohort of elderly Japanese patients with diffuse large B-cell lymphoma, Pola-R-CHP was associated with significantly improved response rates and progression-free survival compared with R-CHOP. They noted that Pola-R-CHP maintained a higher complete response rate in unfit and frail patients despite comparable delivered dose intensity, supporting its clinical utility in this vulnerable population.\n\nThe absence of a significant progression-free survival advantage in unfit or frail patients highlights the need for larger multicenter studies with longer follow-up to define the survival benefit of Pola-R-CHP in frailty-defined elderly patients. Interpretation of these findings is limited by the retrospective single-center design and imbalance in anthracycline selection between treatment groups.",
+  "personaId": "luna-vale",
+  "status": "draft",
+  "drafted_by": "claude-auto",
+  "drafted_at": "2026-12-13T03:42:15.914Z",
+  "grok": {
+    "added": [],
+    "sources": [],
+    "updated_at": null
+  }
+}
