@@ -1,0 +1,21 @@
+{
+  "schema": "conferencehype_x_post_links_v1",
+  "date": "2026-12-13",
+  "block": "program-2",
+  "event_title": "Hematology Marathon Broadcast #ASH2026 Day 3, Afternoon | ConferenceHype",
+  "airs_et": "Sun 4:00 PM - Sun 7:00 PM",
+  "starts_at_utc": "2026-12-13T21:00:00.000Z",
+  "ends_at_utc": "2026-12-14T00:00:00.000Z",
+  "youtube_watch_url": "https://www.youtube.com/watch?v=_EOfbciY4_w",
+  "x_broadcast_url": null,
+  "what_airs": "A narrated program on the day's ASH 2026 abstracts and meeting news",
+  "draft_posts": [
+    "Live now: Hematology Marathon Broadcast #ASH2026 Day 3, Afternoon. A narrated program on the day's ASH 2026 abstracts and meeting news. Watch: https://www.youtube.com/watch?v=_EOfbciY4_w #ASH2026 @ASH_hematology",
+    "Still streaming: the Hematology Marathon Broadcast from ASH 2026 in New Orleans. Watch on YouTube: https://www.youtube.com/watch?v=_EOfbciY4_w or on X: {x_broadcast_url} #ASH2026 @ASH_hematology"
+  ],
+  "grok": {
+    "status": "pending",
+    "scheduled_posts": []
+  },
+  "written_at": "2026-12-13T19:06:42.603Z"
+}
