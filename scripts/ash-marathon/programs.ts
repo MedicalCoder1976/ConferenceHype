@@ -81,9 +81,16 @@ export function hasProgram(date: string, block: string, root = process.cwd()) {
 export const OFF_LIMITS_SENTENCE = /medical advice|care team|consult (?:your|their|a) |(?:talk|speak) (?:to|with) (?:your|their) (?:doctor|physician|oncologist|hematologist|clinician)|ask (?:your|their) (?:doctor|physician)|your own care|anyone's own care|for patients, the take-home|patients should (?:ask|talk|speak|discuss)/i;
 const STORY_KEYS = ["title", "topic", "sourceUrl", "sourceName", "articleTitle", "specialty", "descriptionOpening", "thumbnailHeadline", "narrative", "personaId"] as const;
 
+const FIELD_MAX: Record<string, number> = { title: 100, topic: 160, sourceName: 120, articleTitle: 300, specialty: 80, descriptionOpening: 500, thumbnailHeadline: 58 };
+
 export function renderableSegment(raw: Record<string, unknown>) {
   const out: Record<string, unknown> = {};
   for (const key of STORY_KEYS) if (raw[key] !== undefined) out[key] = raw[key];
+  // Keep within the Story form's limits (lib/story/preparedStory.ts), whoever edited the file.
+  for (const [key, max] of Object.entries(FIELD_MAX)) {
+    const value = out[key];
+    if (typeof value === "string" && value.trim().length > max) out[key] = `${value.trim().slice(0, max - 1).replace(/\s+\S*$/, "")}…`;
+  }
   const narrative = String(raw.narrative ?? "");
   out.narrative = narrative
     .split(/\n{2,}/)
