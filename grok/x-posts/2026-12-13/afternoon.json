@@ -14,8 +14,21 @@
     "Still streaming: the Hematology Marathon Broadcast from ASH 2026 in New Orleans. Watch on YouTube: https://www.youtube.com/watch?v=_EOfbciY4_w or on X: {x_broadcast_url} #ASH2026 @ASH_hematology"
   ],
   "grok": {
-    "status": "pending",
-    "scheduled_posts": []
+    "status": "scheduled",
+    "scheduled_posts": [
+      {
+        "send_at_et": "2026-12-13 13:50",
+        "text": "🔴 LIVE: Hematology Marathon Broadcast #ASH2026, Day 3 from New Orleans. From 1 PM ET: our newest ASH 2026 abstract updates.\n▶️ YouTube: https://www.youtube.com/watch?v=_EOfbciY4_w\n@ASH_hematology @BilalAbidMD @TheElfLab @amjimenezmd @doctorpemm @Daver_Leukemia @MeDucationai",
+        "x_post_id": null,
+        "note": "X broadcast URL was not found yet; add the 𝕏 line if the live X broadcast is found before this draft is surfaced."
+      },
+      {
+        "send_at_et": "2026-12-13 15:50",
+        "text": "🔴 LIVE: Hematology Marathon Broadcast #ASH2026, Day 3 from New Orleans. On air through 4 PM ET: our newest ASH 2026 abstract updates.\n▶️ YouTube: https://www.youtube.com/watch?v=_EOfbciY4_w\n@ASH_hematology @MRDWatchNews @mariana_guarana @kaurdoc28 @APSingh_MD @chadinabhan @CMullighan",
+        "x_post_id": null,
+        "note": "X broadcast URL was not found yet; add the 𝕏 line if the live X broadcast is found before this draft is surfaced."
+      }
+    ]
   },
   "written_at": "2026-12-13T16:14:42.553Z"
 }
