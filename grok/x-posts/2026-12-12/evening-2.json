@@ -7,15 +7,26 @@
   "starts_at_utc": "2026-12-13T03:00:00.000Z",
   "ends_at_utc": "2026-12-13T06:00:00.000Z",
   "youtube_watch_url": "https://www.youtube.com/watch?v=5XWS5IBfIRk",
-  "x_broadcast_url": null,
+  "x_broadcast_url": "https://x.com/i/broadcasts/2MEnRWnbBYWJMB",
   "what_airs": "ASH 2026, IMS myeloma and other hematology videos",
   "draft_posts": [
     "Live now: Hematology Marathon Broadcast #ASH2026 Day 2, Evening. ASH 2026, IMS myeloma and other hematology videos. Watch: https://www.youtube.com/watch?v=5XWS5IBfIRk #ASH2026 @ASH_hematology",
     "Still streaming: the Hematology Marathon Broadcast from ASH 2026 in New Orleans. Watch on YouTube: https://www.youtube.com/watch?v=5XWS5IBfIRk or on X: {x_broadcast_url} #ASH2026 @ASH_hematology"
   ],
   "grok": {
-    "status": "pending",
-    "scheduled_posts": []
+    "status": "scheduled",
+    "scheduled_posts": [
+      {
+        "send_at_et": "2026-12-12 22:00",
+        "text": "Live now: #ASH2026 Hematology Marathon Evening Block—Day 1 oral briefs in myeloma, lymphoma, myelofibrosis & leukemia plus IMS myeloma coverage. YouTube: https://www.youtube.com/watch?v=5XWS5IBfIRk X: https://x.com/i/broadcasts/2MEnRWnbBYWJMB @ASH_hematology @BloodJournal",
+        "x_post_id": null
+      },
+      {
+        "send_at_et": "2026-12-12 23:30",
+        "text": "Still streaming: #ASH2026 Hematology Marathon Evening Block—Day 1 CAR T, bispecific, myelofibrosis & IMS myeloma coverage from New Orleans. YouTube: https://www.youtube.com/watch?v=5XWS5IBfIRk X: https://x.com/i/broadcasts/2MEnRWnbBYWJMB @ASH_hematology @HemOncToday",
+        "x_post_id": null
+      }
+    ]
   },
   "written_at": "2026-12-13T01:16:57.924Z"
 }
