@@ -14,8 +14,14 @@
     "Still streaming: the Hematology Marathon Broadcast from ASH 2026 in New Orleans. Watch on YouTube: https://www.youtube.com/watch?v=0eBRwdw9LdQ or on X: {x_broadcast_url} #ASH2026 @ASH_hematology"
   ],
   "grok": {
-    "status": "pending",
-    "scheduled_posts": []
+    "status": "scheduled",
+    "scheduled_posts": [
+      {
+        "send_at_et": "2026-12-13 11:50",
+        "text": "Live now: #ASH2026 Hematology Marathon Day 3, a narrated program on today's ASH 2026 abstracts and meeting news. Watch: https://www.youtube.com/watch?v=0eBRwdw9LdQ @ASH_hematology @BloodJournal",
+        "x_post_id": null
+      }
+    ]
   },
   "written_at": "2026-12-13T13:09:29.666Z"
 }
