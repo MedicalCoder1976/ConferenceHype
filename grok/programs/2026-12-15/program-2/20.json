@@ -1,0 +1,20 @@
+{
+  "title": "Sustained Exercise Linked to Better Quality of Life in MPN",
+  "topic": "Myeloproliferative Neoplasms",
+  "sourceUrl": "https://doi.org/10.1182/blood-2026-735",
+  "sourceName": "Blood, ASH 2026 abstract 735",
+  "articleTitle": "Sustained physical activity following an exercise intervention is associated with improved patient outcomes in myeloproliferative neoplasms: A 12-month longitudinal study",
+  "specialty": "Hematology",
+  "descriptionOpening": "Patients with myeloproliferative neoplasms who maintained higher physical activity levels 12 months after a structured exercise intervention showed significantly greater improvements in depression and anxiety.",
+  "thumbnailHeadline": "Exercise Sustained 12 Months Post-MPN Trial",
+  "narrative": "Patients with myeloproliferative neoplasms who kept up higher levels of physical activity 12 months after an exercise intervention had significantly better quality of life scores than those with lower activity.\n\nResearchers followed participants from the MPN-FIT pilot randomized controlled trial. These patients had essential thrombocytosis, polycythemia vera, or myelofibrosis. In the original 12-week trial, 17 had been assigned to the FIT intervention with personalized aerobics, resistance, and flexibility training while 18 were in the control group that maintained usual exercise levels. After the intervention all received exercise recommendations.\n\nAt 12 months post-intervention, exercise level was measured with a modified Godin Leisure-Time Exercise Questionnaire. A score of 14 or higher defined high physical activity. The overall group saw median scores rise from 3.00 at baseline to 15.00 at follow-up, a statistically significant increase with p equal to 0.008. The FIT group improved from 3.00 to 17.00 with p equal to 0.02 while the control group moved from 3.00 to 10.50 with p equal to 0.1.\n\nDisease progression to myelofibrosis occurred in one of 17 FIT patients, or 5.9 percent, and in one of 18 control patients, or 5.3 percent. Two major thrombotic or hemorrhagic events occurred, both in the original control group, while none occurred in FIT patients.\n\nPatient-reported outcomes and biomarkers did not differ significantly between the original FIT and control groups. However, patients with high physical activity at follow-up showed significantly greater improvements in depression with p equal to 0.02 and in anxiety with p equal to 0.02 compared with those who had lower exercise levels.\n\nExploratory analysis found that partnered status predicted maintaining high activity levels with an odds ratio of 12.67 and p equal to 0.03. Higher educational status was associated with greater odds of remaining active with an odds ratio of 4.96 and p equal to 0.049. Patients with myelofibrosis had lower odds than those with essential thrombocytosis or polycythemia vera with an odds ratio of 0.17 and p equal to 0.05. Age and sex showed no correlation with activity maintenance.\n\nThe authors conclude that exercise engagement was sustained up to 12 months after the FIT intervention, suggesting a lasting behavioral effect of structured exercise. Achieving higher exercise levels, regardless of original group assignment, was associated with improved quality of life. They note that partnered status, educational level, and myeloproliferative neoplasm subtype may help identify patients who need extra support to sustain activity.\n\nLimitations include the small sample size and the fact that physical activity increased in both groups, which may have limited the ability to detect between-group effects. This was a longitudinal observational follow-up study rather than a new randomized trial, and the 12-month period represents relatively short follow-up for long-term outcomes. Larger controlled studies are needed.",
+  "personaId": "riley-knox",
+  "status": "draft",
+  "drafted_by": "claude-auto",
+  "drafted_at": "2026-12-13T12:38:38.202Z",
+  "grok": {
+    "added": [],
+    "sources": [],
+    "updated_at": null
+  }
+}

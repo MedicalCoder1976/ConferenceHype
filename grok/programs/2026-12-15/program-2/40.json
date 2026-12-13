@@ -1,0 +1,20 @@
+{
+  "title": "Low-Dose Nivolumab Plus AVD in Classical Hodgkin Lymphoma",
+  "topic": "Hodgkin Lymphoma",
+  "sourceUrl": "https://doi.org/10.1182/blood-2026-5344",
+  "sourceName": "Blood, ASH 2026 abstract 5344",
+  "articleTitle": "Low-dose nivolumab plus AVD as front-line therapy for classical Hodgkin's lymphoma: Final analysis of a Phase 2 trial",
+  "specialty": "Hematology",
+  "descriptionOpening": "Final analysis of a phase 2 trial found that low-dose nivolumab combined with AVD achieved an overall response rate of 100 percent and a 2-year progression-free survival of 85 percent as frontline therapy for classical Hodgkin lymphoma.",
+  "thumbnailHeadline": "Low-Dose Nivolumab AVD Shows 100 Percent ORR",
+  "narrative": "Low-dose nivolumab plus AVD produced an overall response rate of 100 percent and a 2-year progression-free survival of 85 percent as front-line therapy for classical Hodgkin lymphoma. All patients remained alive at last follow-up.\n\nInvestigators tested this approach in a phase 2 single-arm open-label clinical trial that enrolled patients 16 years and older with newly diagnosed histologically confirmed classical Hodgkin lymphoma of any stage. The trial included 34 patients with a median age of 27 years. Fifty-three percent were female and 56 percent had advanced-stage disease.\n\nTreatment began with 2 cycles of low-dose nivolumab plus AVD using a flat dose of 40 milligrams of nivolumab on days 1 and 15 of each 28-day cycle. Therapy was then adapted according to interim PET CT using the Deauville 5-point scale. Patients with a negative interim PET continued with AVD alone while those with a positive interim PET continued low-dose nivolumab plus AVD. The total number of cycles was 4 for limited-stage disease and 6 for advanced-stage disease.\n\nThe primary endpoint was overall response rate per the 2014 Lugano Criteria. Secondary outcomes included progression-free survival, overall survival, and toxicity.\n\nThirty-one patients were efficacy-evaluable and 34 were safety-evaluable. Median follow-up was 16.6 months. After 2 cycles of low-dose nivolumab plus AVD the overall response rate was 100 percent with 58.1 percent complete response and 41.9 percent partial response. At end of treatment the overall response rate remained 100 percent with 83.9 percent complete response and 16.1 percent partial response.\n\nThe 2-year progression-free survival was 85 percent. Median nivolumab dose was 0.62 milligrams per kilogram. All patients remained alive at last follow-up.\n\nThe most common adverse event was neutropenia occurring in 91.2 percent of patients with grade 3 to 4 neutropenia in 61.8 percent. Nausea occurred in 25.3 percent, constipation in 25.3 percent, and peripheral neuropathy in 20.6 percent, all grade 1 to 2. No grade 3 or higher immune-related adverse events occurred.\n\nThe authors concluded that low-dose nivolumab plus AVD achieved encouraging efficacy with durable disease control and an acceptable safety profile. Adverse events occurred at lower incidence and severity corresponding to an approximately 77 percent reduction in nivolumab acquisition costs compared with standard 240-milligram dosing. They stated that these results support further evaluation of this strategy in comparative randomized studies.\n\nThis was a single-arm trial with small numbers and relatively short follow-up of 16.6 months. The data remain early. Three patients were excluded from efficacy analysis due to abandonment, severe neurological toxicity, or composite lymphoma diagnosis. These limitations matter when interpreting the encouraging efficacy and safety signals from this phase 2 experience.",
+  "personaId": "orion-reed",
+  "status": "draft",
+  "drafted_by": "claude-auto",
+  "drafted_at": "2026-12-13T12:40:07.650Z",
+  "grok": {
+    "added": [],
+    "sources": [],
+    "updated_at": null
+  }
+}

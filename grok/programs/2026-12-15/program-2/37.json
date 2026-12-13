@@ -1,0 +1,20 @@
+{
+  "title": "Greater Survival Gains in Older Adults With Primary Myelofibrosis in JAK Inhibitor Era",
+  "topic": "Myeloproliferative Neoplasms",
+  "sourceUrl": "https://doi.org/10.1182/blood-2026-2812",
+  "sourceName": "Blood, ASH 2026 abstract 2812",
+  "articleTitle": "Greater relative survival gains among older adults with primary myelofibrosis during the JAK inhibitor era: A US population-based analysis",
+  "specialty": "Hematology",
+  "descriptionOpening": "Population-level relative survival in primary myelofibrosis improved significantly after JAK inhibitors became available, with adults aged 65 and older experiencing more than twice the gains seen in those under 65.",
+  "thumbnailHeadline": "Larger Survival Gains for Older PMF Patients",
+  "narrative": "Population-level relative survival for primary myelofibrosis improved markedly during the period when JAK inhibitors became available. Gains were substantially larger among older adults than among younger patients.\n\nResearchers examined data from 8013 patients diagnosed with microscopically confirmed primary myelofibrosis as a first primary malignancy between 2001 and 2022. They drew the cases from the SEER 21 registries with follow-up through December 31 2023. Patients diagnosed from 2001 to 2010 formed the pre-JAK inhibitor era group of 2970 cases while those diagnosed from 2011 to 2022 formed the JAK inhibitor era group of 5043 cases.\n\nMedian age at diagnosis was 69 years overall and nearly identical across eras at 68 years versus 69 years. Patients were divided into three age groups at diagnosis: under 65 years, 65 to 74 years, and 75 years or older. Relative survival was calculated with expected survival drawn from United States life tables matched for age, sex, race or ethnicity, socioeconomic status, geographic region, and calendar year.\n\nFive-year relative survival rose from 48.4 percent to 56.8 percent overall while median relative survival increased from 56.6 months to 77.0 months. Improvements occurred in every age group but were largest among older patients.\n\nAmong those under 65 years five-year relative survival increased from 67.5 percent to 72.0 percent for a gain of 4.5 percentage points. In the 65-to-74 age group it rose from 40.6 percent to 52.4 percent for an 11.8-percentage-point gain. Patients aged 75 years or older saw five-year relative survival climb from 26.7 percent to 40.0 percent representing a 13.3-percentage-point increase.\n\nCompared with the under-65 group the gains were significantly greater among patients aged 65 to 74 years by 7.3 percentage points and among those aged 75 years or older by 8.8 percentage points. The magnitude of improvement did not differ significantly between the two older groups. Median relative survival rose from 44.0 months to 65.8 months for the 65-to-74 group and from 31.5 months to 47.8 months for those aged 75 years or older. Median relative survival was not reached in either era for patients under 65 years.\n\nThe authors conclude that population-level relative survival in primary myelofibrosis improved significantly across the era in which JAK inhibitors became available. In both older age groups gains were more than twice those observed among patients aged under 65 years. Patients aged 75 years or older a group underrepresented in pivotal JAK inhibitor trials experienced a 13.3-percentage-point absolute increase corresponding to an approximately 50 percent relative improvement in five-year relative survival.\n\nBecause SEER does not capture treatment exposure these findings may not be solely related to JAK inhibitor use and may also reflect the combined effects of therapeutic advances improved supportive care and evolving disease management. The authors highlight the importance of including this population in future primary myelofibrosis outcomes research and clinical trials.",
+  "personaId": "echo-sage",
+  "status": "draft",
+  "drafted_by": "claude-auto",
+  "drafted_at": "2026-12-13T12:39:20.103Z",
+  "grok": {
+    "added": [],
+    "sources": [],
+    "updated_at": null
+  }
+}
