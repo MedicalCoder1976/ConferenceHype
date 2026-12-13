@@ -78,7 +78,7 @@ export function hasProgram(date: string, block: string, root = process.cwd()) {
 
 // Conference coverage only: no patient advice, no "consult your doctor", and no
 // disclaimer inside the story (the renderer adds one disclaimer at the end).
-const OFF_LIMITS_SENTENCE = /medical advice|care team|consult (?:your|their|a) |(?:talk|speak) (?:to|with) (?:your|their) (?:doctor|physician|oncologist|hematologist|clinician)|ask (?:your|their) (?:doctor|physician)|your own care|anyone's own care|for patients, the take-home|patients should (?:ask|talk|speak|discuss)/i;
+export const OFF_LIMITS_SENTENCE = /medical advice|care team|consult (?:your|their|a) |(?:talk|speak) (?:to|with) (?:your|their) (?:doctor|physician|oncologist|hematologist|clinician)|ask (?:your|their) (?:doctor|physician)|your own care|anyone's own care|for patients, the take-home|patients should (?:ask|talk|speak|discuss)/i;
 const STORY_KEYS = ["title", "topic", "sourceUrl", "sourceName", "articleTitle", "specialty", "descriptionOpening", "thumbnailHeadline", "narrative", "personaId"] as const;
 
 export function renderableSegment(raw: Record<string, unknown>) {
@@ -115,7 +115,7 @@ export function allShards(root = process.cwd()) {
   return [...dates].sort().flatMap((date) => PROGRAM_BLOCKS.flatMap((block) => shards(date, block, root)));
 }
 
-if (process.argv[1]?.endsWith("programs.ts")) {
+if (/(^|[\/])programs\.ts$/.test(process.argv[1] ?? "")) {
   const [, , command, date, block, index] = process.argv;
   if (command === "plan") {
     console.log(JSON.stringify(allShards().map(({ date: d, block: b, index: i, name }) => ({ date: d, block: b, index: i, name }))));

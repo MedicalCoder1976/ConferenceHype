@@ -11,7 +11,12 @@ There are two folders.
 
 ## 1. `grok/programs/<date>/<block>/NN.json`: narrated program scripts
 
-Claude writes each narrated program as numbered segment files (`01.json`, `02.json`, ...),
+Each narrated program is drafted automatically (`.github/workflows/hematology-marathon-drafts.yml`, hourly,
+from `scripts/ash-marathon/draft-programs.ts`): one segment per ASH 2026 abstract, written from the abstract text
+and checked (no number that is not in the abstract, no patient advice, no disclaimer). Themes:
+Sun Dec 13 program-1 myeloma, amyloidosis and cell therapy, program-2 AML and MDS; Mon Dec 14 program-1 lymphoma and CLL,
+program-2 classical hematology; Tue Dec 15 program-1 transplantation and ALL, program-2 MPN, CML and more.
+The drafter writes each program as numbered segment files (`01.json`, `02.json`, ...),
 one file per segment of about 3.5 minutes (430-640 spoken words), status `"draft"`.
 `<date>` is the New Orleans (US Central) date, `<block>` is `program-1` (airs 10 AM-1 PM Eastern)
 or `program-2` (airs 4-7 PM Eastern).
