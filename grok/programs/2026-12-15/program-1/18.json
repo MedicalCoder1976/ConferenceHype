@@ -1,0 +1,20 @@
+{
+  "title": "PATH-C Behavioral Intervention for HSCT Caregivers",
+  "topic": "HSCT Caregivers",
+  "sourceUrl": "https://doi.org/10.1182/blood-2026-8460",
+  "sourceName": "Blood, ASH 2026 abstract 8460",
+  "articleTitle": "A behavioral intervention in caregivers of hematopoietic stem cell transplant recipients (PATH-C): A pilot randomized clinical trial",
+  "specialty": "Hematology",
+  "descriptionOpening": "A phone-delivered behavioral intervention called PATH-C proved feasible and acceptable for caregivers of hematopoietic stem cell transplant recipients, showing preliminary improvements in physical activity, anxiety, quality of life, and caregiver burden.",
+  "thumbnailHeadline": "PATH-C Pilot Trial in HSCT Caregivers",
+  "narrative": "A behavioral intervention in caregivers of hematopoietic stem cell transplant recipients showed promising preliminary effects on physical activity and psychological well-being according to a pilot randomized clinical trial presented at the meeting.\n\nThe Positive AffecT in Hematopoietic Stem Cell Transplantation-Caregiver intervention, known as PATH-C, is a 10-session phone-delivered program that promotes self-management skills for physical activity and psychological well-being. It is led by psychiatrist-trained bachelor-level interventionists.\n\nInvestigators conducted the pilot randomized clinical trial of PATH-C versus usual care. They enrolled 40 percent of 204 eligible caregivers in the first 100 days post hematopoietic stem cell transplantation. The sample mean age was 59.1 with a standard deviation of 13.8, and 66.7 percent were female.\n\nThe primary endpoint was feasibility, defined a priori as at least 60 percent enrollment and at least 60 percent completion of at least 6 sessions. Of those randomized to PATH-C, 78 percent completed at least 6 sessions. Acceptability was defined as mean intervention session ease and utility ratings of at least 7 out of 10. The program achieved 8 out of 10 ease and utility ratings.\n\nBaseline and 10- and 20-week post-baseline assessments included physical activity measured by daily steps and moderate-to-vigorous physical activity, quality of life using the CarGoQOL, anxiety and depression symptoms using the Hospital Anxiety and Depression Scale, and caregiver burden using the Caregiver Reaction Assessment.\n\nPATH-C showed greater week 10 improvements in average daily steps with a difference of 800.1 and effect size of 0.37, total moderate-to-vigorous physical activity with a difference of 35.1 and effect size of 0.30, and anxiety with a difference of minus 0.6 and effect size of minus 0.21. These changes were not sustained at week 20.\n\nImprovements in quality of life with a difference of 4.1 and effect size of 0.42 and caregiver burden with a difference of minus 0.5 and effect size of minus 0.29 emerged at week 20. Depression scores were consistently minimal, showing no intervention-related improvements.\n\nThe authors concluded that a phone-delivered behavioral intervention promoting physical activity and psychological well-being among hematopoietic stem cell transplantation caregivers is feasible and acceptable, with promising preliminary signals for improving physical activity, psychological well-being, quality of life, and caregiver burden. They stated that a fully powered efficacy trial is needed to rigorously test intervention effects on outcomes.\n\nThis was a pilot randomized clinical trial with 81 caregivers enrolled. Key limitations include the 40 percent enrollment rate, which fell short of the 60 percent feasibility threshold, the relatively small numbers enrolled, and the short follow-up of 20 weeks. These factors mean the preliminary effects observed require confirmation in a larger trial.",
+  "personaId": "sage-harlan",
+  "status": "draft",
+  "drafted_by": "claude-auto",
+  "drafted_at": "2026-12-13T04:42:53.639Z",
+  "grok": {
+    "added": [],
+    "sources": [],
+    "updated_at": null
+  }
+}

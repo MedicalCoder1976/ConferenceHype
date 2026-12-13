@@ -1,0 +1,20 @@
+{
+  "title": "Ravulizumab Lowers Biomarkers in Pediatric HSCT-TMA",
+  "topic": "HSCT-TMA Biomarkers",
+  "sourceUrl": "https://doi.org/10.1182/blood-2026-4837",
+  "sourceName": "Blood, ASH 2026 abstract 4837",
+  "articleTitle": "Biomarker analysis of a phase 3, multicenter study of ravulizumab in children with TMA after hematopoietic stem cell transplantation",
+  "specialty": "Hematology",
+  "descriptionOpening": "Biomarker data from a phase 3 trial show ravulizumab reduced markers of complement activation and endothelial injury in children with HSCT-associated thrombotic microangiopathy, with normalization linked to TMA response.",
+  "thumbnailHeadline": "Ravulizumab cuts TMA biomarkers",
+  "narrative": "Ravulizumab treatment reduced levels of complement and endothelial damage biomarkers in children with hematopoietic stem cell transplantation associated thrombotic microangiopathy and biomarker normalization was linked to achievement of TMA response.\n\nThe phase 3 open label single arm trial enrolled 41 children age 28 days to under 18 years who developed this condition after stem cell transplant. Participants received weight based intravenous ravulizumab plus best supportive care for 26 weeks.\n\nExploratory analyses measured urinary complement factors Ba and sC5b-9 corrected for creatinine, plasma complement C5a, and plasma VCAM-1. Reference ranges came from a cohort of pediatric healthy donors. TMA response was defined by renal platelet and lactate dehydrogenase components.\n\nAt baseline urinary sC5b-9 to creatinine levels were elevated above 2.53 nanograms per milligram creatinine in 100 percent of 29 evaluable patients with a median of 97 nanograms per milligram creatinine. By week 26 the median fell to 1.31 nanograms per milligram creatinine in 19 patients for a negative 98.7 percent change from baseline. Of 22 patients who reached post baseline normalization of urinary sC5b-9 anytime through week 26, 19 or 86 percent achieved at least one TMA response and 15 or 68 percent had a renal response.\n\nUrinary factor Ba to creatinine levels were elevated above 55.42 nanograms per milligram creatinine in all 29 evaluable patients at baseline with a median of 2249 nanograms per milligram creatinine. At week 26 the median was 783 nanograms per milligram creatinine in 20 patients representing a negative 72.5 percent change from baseline. All 8 patients who normalized urinary factor Ba to creatinine achieved at least one TMA response and 7 or 88 percent achieved renal response.\n\nPlasma C5a levels exceeded 5.77 nanograms per milliliter in 62 percent of 34 evaluable patients at baseline with a median of 7.50 nanograms per milliliter. By week 26 the median dropped to 4.36 nanograms per milliliter in 19 patients for a negative 32.0 percent change from baseline. Of 21 patients who normalized plasma C5a, 19 or 86 percent achieved at least one TMA response and 13 or 62 percent had renal response.\n\nPlasma VCAM-1 levels were above 905 nanograms per milliliter in 77 percent of 35 evaluable patients at baseline with a median of 2125 nanograms per milliliter. At week 26 the median was 1140 nanograms per milliliter in 26 patients for a negative 38.1 percent change from baseline. Among 15 patients who normalized plasma VCAM-1, 13 or 87 percent achieved at least one TMA response and 12 or 80 percent achieved renal response.\n\nThe authors conclude that baseline elevations in these markers highlight the role of complement activation and endothelial injury in the pathophysiology of hematopoietic stem cell transplantation associated thrombotic microangiopathy. Ravulizumab reduced biomarker levels over 26 weeks and normalization associated with TMA response supporting the benefit of terminal complement inhibition.\n\nLimitations include the single arm design, the small number of 41 patients enrolled, and the 26 week follow up period.",
+  "personaId": "grant-ivey",
+  "status": "draft",
+  "drafted_by": "claude-auto",
+  "drafted_at": "2026-12-13T04:42:41.485Z",
+  "grok": {
+    "added": [],
+    "sources": [],
+    "updated_at": null
+  }
+}

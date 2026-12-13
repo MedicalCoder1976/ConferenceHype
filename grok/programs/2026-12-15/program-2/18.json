@@ -1,0 +1,20 @@
+{
+  "title": "Rusfertide Benefits Newly Diagnosed Polycythemia Vera",
+  "topic": "Polycythemia Vera",
+  "sourceUrl": "https://doi.org/10.1182/blood-2026-5570",
+  "sourceName": "Blood, ASH 2026 abstract 5570",
+  "articleTitle": "Rusfertide in newly diagnosed patients with phlebotomy-dependent polycythemia vera: Post hoc analysis from the phase 3 VERIFY study",
+  "specialty": "Hematology",
+  "descriptionOpening": "Post hoc analysis from the phase 3 VERIFY study shows rusfertide reduced phlebotomy needs and improved hematocrit control in patients with newly diagnosed polycythemia vera, with similar benefits seen in those with longer-duration disease.",
+  "thumbnailHeadline": "Rusfertide in New PV",
+  "narrative": "Rusfertide achieved higher rates of clinical response and better hematocrit control than placebo in patients with newly diagnosed polycythemia vera. The benefits held regardless of disease duration in this post hoc analysis from the phase 3 VERIFY study.\n\nInvestigators examined data from 293 patients with polycythemia vera who required frequent phlebotomy with or without cytoreductive therapies to maintain hematocrit below 45 percent. They compared outcomes in 55 patients with disease duration of one year or less against 238 patients with disease duration greater than one year. All participants were randomized one to one to receive once weekly subcutaneous rusfertide or placebo added to their ongoing therapy for 32 weeks.\n\nAt baseline the median age was 57 years in both subgroups. Median duration of polycythemia vera was 0.7 years in the newly diagnosed group and 4.0 years in the longer duration group. Median number of prior phlebotomies was 5.0 and 4.0 respectively. The proportion with high risk disease was 45.5 percent in the newly diagnosed group and 47.1 percent in the longer duration group. Concurrent cytoreductive therapy use was 45.5 percent and 57.6 percent.\n\nDuring weeks 20 to 32 the clinical response rate, defined as absence of phlebotomy eligibility, was 71.0 percent with rusfertide versus 45.8 percent with placebo in patients with polycythemia vera duration of one year or less. In patients with disease longer than one year the rates were 78.4 percent versus 30.3 percent.\n\nMean number of phlebotomies from baseline to week 32 was 0.4 versus 1.8 in the newly diagnosed subgroup and 0.5 versus 1.8 in the longer duration subgroup. The proportion of patients who maintained hematocrit below 45 percent between weeks 0 and 32 was 61.3 percent with rusfertide versus 12.5 percent with placebo in the newly diagnosed group and 62.9 percent versus 14.8 percent in the longer duration group.\n\nTreatment emergent adverse events occurred in 86.7 percent of rusfertide treated patients and 91.7 percent of placebo treated patients in the newly diagnosed subgroup. In the longer duration subgroup the rates were 91.3 percent and 85.2 percent. Treatment discontinuations due to adverse events occurred in two rusfertide patients in the newly diagnosed group and six in the longer duration group. The most common adverse event with rusfertide was injection site erythema, reported in 33.3 percent of the newly diagnosed subgroup and 33.0 percent of the longer duration subgroup.\n\nThe authors note that the small number of patients in the newly diagnosed subgroup limits the analysis. They conclude that clinical response, hematocrit control, and phlebotomy reduction consistently favored rusfertide compared with placebo regardless of disease duration. Both subgroups had similar safety profiles. These findings support the clinical benefit of rusfertide in patients with newly diagnosed and longer duration polycythemia vera including those receiving concurrent cytoreductive therapy.",
+  "personaId": "amara-sol",
+  "status": "draft",
+  "drafted_by": "claude-auto",
+  "drafted_at": "2026-12-13T04:44:46.077Z",
+  "grok": {
+    "added": [],
+    "sources": [],
+    "updated_at": null
+  }
+}
