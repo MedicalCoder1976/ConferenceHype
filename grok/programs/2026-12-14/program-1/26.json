@@ -9,12 +9,16 @@
   "thumbnailHeadline": "No Effect From CAR T Timing",
   "narrative": "The timing of CAR T cell infusion does not impact outcomes in patients with B cell lymphoma. A large pooled analysis of clinical trial data has settled the question raised by earlier conflicting observational studies.\n\nInvestigators examined anonymized patient level data from 1545 patients across 9 clinical trials. All patients had B cell lymphoma and received CAR T cell therapy. Of these 1545 patients, 1001 had large B cell lymphoma, 185 had mantle cell lymphoma, 266 had follicular lymphoma, and 90 had marginal zone lymphoma.\n\nPatients were divided into two groups based on infusion time, before 12 pm or at or after 12 pm. 554 patients received morning infusions while 988 received afternoon infusions. The median infusion time was 12:30 pm.\n\nBaseline characteristics were generally balanced between the morning and afternoon groups. Median age was 61 years in both groups. Rates of male sex, white race, ECOG score less than or equal to 1, and bulky disease were similar. There were small differences in bridging therapy use and pre lymphodepletion LDH levels.\n\nResponse rates were nearly identical. The complete response rate was 65 percent in the morning group versus 66 percent in the afternoon group. The objective response rate was 83 percent versus 82 percent.\n\nSurvival outcomes were also comparable. Median progression free survival was 26 months in the morning group and 24 months in the afternoon group. Median overall survival was 61 months versus 49 months, though the curves largely overlapped and the apparent difference reflected reduced numbers at risk at later time points.\n\nWhen infusion time was analyzed as a continuous variable, it showed no association with progression free survival or overall survival in either univariate or multivariate models. The multivariate hazard ratio for progression free survival was 1.02, and for overall survival it was 1.04. In contrast, expected clinical factors such as ECOG status greater than 1, bulky disease, number of prior lines of therapy, and aggressive B cell lymphoma were associated with survival.\n\nKey sensitivity analyses confirmed the findings. Results were consistent in the subgroup of patients with aggressive B cell lymphoma and in the subgroup receiving only CD28 costimulatory domain CAR T cell therapy. No significant differences in response rates or survival outcomes appeared in any subgroup.\n\nThe authors conclude that in this pooled analysis of more than 1500 patients with B cell lymphoma enrolled in CAR T clinical trials, the timing of CAR T cell infusion, whether analyzed at the 12 pm cutoff or as a continuous variable, did not significantly impact response rate, progression free survival, or overall survival. In the absence of prospective randomized data, these results suggest that clinical scheduling can follow institutional workflow and logistics rather than circadian timing.\n\nThis study draws strength from its large size and use of clinical trial data, which may reduce residual confounding compared with prior observational reports. However, as a pooled analysis it remains retrospective in nature with all the limitations that implies. The patient population was drawn exclusively from clinical trials, which often feature stricter eligibility than real world practice. Follow up duration, while sufficient to reach median survival estimates, may not capture very late effects. These considerations matter when weighing the findings.",
   "personaId": "kai-lennox",
-  "status": "draft",
+  "status": "grok-ready",
   "drafted_by": "claude-auto",
   "drafted_at": "2026-12-13T04:39:48.742Z",
   "grok": {
-    "added": [],
-    "sources": [],
-    "updated_at": null
+    "added": [
+      "No day-of update found"
+    ],
+    "sources": [
+      "https://doi.org/10.1182/blood-2026-4475"
+    ],
+    "updated_at": "2026-12-14T09:32:52Z"
   }
 }
