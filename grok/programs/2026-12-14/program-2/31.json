@@ -9,12 +9,14 @@
   "thumbnailHeadline": "Hydroxyurea lifts HRQOL in African SCD",
   "narrative": "Hydroxyurea treatment for 12 months raised health related quality of life scores from poor baseline levels into the normal range for children with sickle cell disease and their families in Angola.\n\nThe Prioritizing Utilization and Safety of Hydroxyurea Using Precision trial, known as the PUSH-UP trial, enrolled 400 children ages 6 months through 12 years with sickle cell disease. The study compared a pharmacokinetic guided dosing strategy to a weight based dosing strategy. An exploratory aim examined the impact of hydroxyurea on health related quality of life for patients and their families.\n\nAfter informed consent and before hydroxyurea initiation, families completed the PedsQL sickle cell disease Module for patients age 2 years and older and the PedsQL Family Impact Module. Surveys were repeated every 12 months. Each item was scored on a 0 to 4 scale then transformed to a 0 to 100 scale with higher scores indicating higher health related quality of life. Scores were grouped as good at 80 or above, mild impairment from 70 to 79, moderate impairment from 60 to 69, and severe impairment below 60.\n\nThis analysis included 399 participants with a complete Family Impact Module and 363 participants with a complete PedsQL sickle cell disease Module after excluding those withdrawn before hydroxyurea or below the validated age of 2 years.\n\nAt baseline before hydroxyurea, overall health related quality of life on the PedsQL sickle cell disease Module showed a mean score of 62 plus or minus 16. Most metrics showed poor quality of life with 50 percent rating pain poor or severely poor, 74 percent rating impact of pain on life severely poor, 59 percent rating pain management severely poor, 55 percent rating general worry poor or severely poor, and 61 percent rating emotional well being severely poor. Treatment trust scored 77 plus or minus 23 and communicating with others scored 74 plus or minus 30.\n\nThe Family Impact Module also showed poor baseline quality of life with an overall score of 64 plus or minus 33. Worry scored 27 plus or minus 26 and emotional well being scored 56 plus or minus 28.\n\nAfter 12 months of hydroxyurea treatment, mean scores reached 83 on both the sickle cell disease Module and the Family Impact Module. Notable subcategory improvements included pain plus 30, pain impact plus 31, worry about clinical sequelae plus 20, and emotional well being plus 30.\n\nThese data from the PUSH-UP trial demonstrate for the first time the very poor health related quality of life for children with sickle cell disease and their families in Angola at baseline and the significant positive benefit of hydroxyurea on their lives. The findings support expanding access to hydroxyurea.\n\nWhen reading this abstract, several limitations matter. The study reports 12 month data from a 24 month treatment period. The quality of life analysis is exploratory. The trial took place at a single center in Luanda. Results reflect one geographic setting in sub Saharan Africa.",
   "personaId": "amara-sol",
-  "status": "draft",
+  "status": "grok-ready",
   "drafted_by": "claude-auto",
   "drafted_at": "2026-12-13T04:41:53.029Z",
   "grok": {
-    "added": [],
+    "added": [
+      "No day-of update found"
+    ],
     "sources": [],
-    "updated_at": null
+    "updated_at": "2026-12-14T14:35:59Z"
   }
 }
