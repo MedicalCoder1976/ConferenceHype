@@ -24,7 +24,8 @@ one file per segment of about 3.5 minutes (430-640 spoken words), status `"draft
 Grok adds the day's research and sets `"status": "grok-ready"`. The render pipeline
 (`.github/workflows/hematology-marathon-programs.yml`, every 30 minutes) renders
 each segment as soon as it is `grok-ready`. **Deadline: 4 hours before the program starts**
-(program-1: 5 AM Central / 6 AM Eastern; program-2: 11 AM Central / 12 PM Eastern).
+(program-1: 5 AM Central / 6 AM Eastern; program-2: 11 AM Central / 12 PM Eastern;
+program-3 on Dec 14-15: 2 PM Central / 3 PM Eastern).
 After the deadline every segment is rendered as it stands. Do not edit a segment after its deadline: an edited segment has to be rendered again and can miss its air time.
 
 Segment file format (keep every field; only `narrative`, the `grok` block and `status` change):
@@ -81,7 +82,8 @@ Read `grok/README.md` there first for the file formats.
 **A. Narrated program scripts: `grok/programs/<date>/<block>/NN.json`**
 
 1. Every morning by 5 AM Central (6 AM Eastern), open each segment file for that day
-   whose `status` is `"draft"`. Do the afternoon program (`program-2`) by 11 AM Central (12 PM Eastern).
+   whose `status` is `"draft"`. Do the afternoon program (`program-2`) by 11 AM Central (12 PM Eastern),
+   and on Dec 14-15 the evening program (`program-3`) by 2 PM Central (3 PM Eastern).
 2. Research what is happening at the meeting that day for the study or topic in each segment.
    Use the abstract, the oral or poster presentation, company and institution press releases,
    the ASH press program and briefings, and posts on X from investigators, ASH, journals
@@ -112,6 +114,8 @@ Read `grok/README.md` there first for the file formats.
 1. A new file appears when each broadcast block goes on air (blocks run about 7 AM-1 AM Eastern).
    It holds `youtube_watch_url`, `x_broadcast_url` (fill it in if it is `null` and you can find
    the live X broadcast on @conferencehype), the air time and what airs.
+   Broadcast day numbers: Fri Dec 11 is Day 1, Sat Dec 12 Day 2, Sun Dec 13 Day 3, Mon Dec 14 Day 4,
+   Tue Dec 15 Day 5 (the YouTube event titles use these).
 2. Schedule 2 posts per block from @conferencehype on X: one at the start of the block and one
    at the halfway point. Use the YouTube link, and the X broadcast link when it is known.
    Base the text on that day's meeting news and the segments airing. Each post must be
