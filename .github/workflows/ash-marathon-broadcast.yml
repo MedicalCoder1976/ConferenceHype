@@ -169,7 +169,7 @@ jobs:
           START: ${{ steps.block.outputs.start }}
           END: ${{ steps.block.outputs.end }}
           YOUTUBE_WATCH_URL: ${{ steps.youtube.outputs.youtube_watch_url }}
-          LINEUP_SUMMARY: ${{ steps.block.outputs.program == 'true' && 'A narrated program on the day''s ASH 2026 abstracts and meeting news' || steps.block.outputs.lead_program != '' && 'A narrated program on the day''s ASH 2026 abstracts, then hematology videos' || steps.block.outputs.lineup == 'newest-ash' && 'Our newest ASH 2026 abstract updates' || 'ASH 2026, IMS myeloma and other hematology videos' }}
+          LINEUP_SUMMARY: ${{ steps.block.outputs.program == 'true' && 'A narrated program on the day''s ASH 2026 abstracts and meeting news' || steps.block.outputs.lead_program != '' && 'A narrated program on the day''s ASH 2026 abstracts, then hematology videos' || (steps.block.outputs.lineup == 'newest-ash' || startsWith(steps.block.outputs.lineup, 'fresh:')) && 'Our newest ASH 2026 update videos' || 'ASH 2026, IMS myeloma and other hematology videos' }}
 
       - name: Resolve stream targets
         id: targets
@@ -281,6 +281,12 @@ jobs:
             npx tsx scripts/ash-marathon/build-playlist.ts newest-ash "$RUNNER_TEMP/newest-ash.json" "$BLOCK_SECONDS" "$PLAYLIST_PATH" 2026-12-11 | tee -a "$GITHUB_STEP_SUMMARY"
             LIST="$RUNNER_TEMP/newest-ash.json"; DAY=lineup
           fi
+          # Mon-Tue: the no-repeat day plan, picked now from the channel (blocks.ts freshLineup).
+          case "${{ steps.block.outputs.lineup }}" in
+            fresh:*) SPEC="${{ steps.block.outputs.lineup }}"
+              npx tsx scripts/ash-marathon/build-playlist.ts fresh-ash "$RUNNER_TEMP/fresh-ash.json" "$BLOCK_SECONDS" "${SPEC#fresh:}" | tee -a "$GITHUB_STEP_SUMMARY"
+              LIST="$RUNNER_TEMP/fresh-ash.json"; DAY=lineup ;;
+          esac
           # Some blocks air a committed lineup file (lineup=file:PATH#DAY).
           case "${{ steps.block.outputs.lineup }}" in
             file:*) SPEC="${{ steps.block.outputs.lineup }}"; SPEC="${SPEC#file:}"; LIST="${SPEC%%#*}"; DAY="${SPEC#*#}"

@@ -15,11 +15,11 @@ Each narrated program is drafted automatically (`.github/workflows/hematology-ma
 from `scripts/ash-marathon/draft-programs.ts`): one segment per ASH 2026 abstract, written from the abstract text
 and checked (no number that is not in the abstract, no patient advice, no disclaimer). Themes:
 Sun Dec 13 program-1 myeloma and amyloidosis, program-2 AML and MDS; Mon Dec 14 program-1 lymphoma and CLL,
-program-2 classical hematology; Tue Dec 15 program-1 transplantation and ALL, program-2 MPN, CML and more.
+program-2 classical hematology, program-3 more lymphoma, myeloma and AML; Tue Dec 15 program-1 transplantation and ALL, program-2 MPN, CML and more, program-3 closing myeloma, lymphoma, CLL and classical hematology.
 The drafter writes each program as numbered segment files (`01.json`, `02.json`, ...),
 one file per segment of about 3.5 minutes (430-640 spoken words), status `"draft"`.
-`<date>` is the New Orleans (US Central) date, `<block>` is `program-1` (airs 10 AM-1 PM Eastern)
-or `program-2` (airs 4-7 PM Eastern).
+`<date>` is the New Orleans (US Central) date, `<block>` is `program-1` (airs 10 AM-1 PM Eastern),
+`program-2` (airs 4-7 PM Eastern) or, on Dec 14-15, `program-3` (airs 7-10 PM Eastern; deadline 3 PM Eastern).
 
 Grok adds the day's research and sets `"status": "grok-ready"`. The render pipeline
 (`.github/workflows/hematology-marathon-programs.yml`, every 30 minutes) renders

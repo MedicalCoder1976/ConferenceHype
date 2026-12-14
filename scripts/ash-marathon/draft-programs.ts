@@ -39,11 +39,13 @@ export const PROGRAM_PLAN: Record<string, Record<string, Theme>> = {
   },
   "2026-12-14": {
     "program-1": { label: "lymphoma and chronic lymphocytic leukemia", topics: [["lymphoma", 34], ["cll", 14]] },
-    "program-2": { label: "classical hematology: sickle cell disease, thalassemia, bleeding, thrombosis and anemia", topics: [["benign", 48]] }
+    "program-2": { label: "classical hematology: sickle cell disease, thalassemia, bleeding, thrombosis and anemia", topics: [["benign", 48]] },
+    "program-3": { label: "more trial results in lymphoma, myeloma and acute myeloid leukemia", topics: [["lymphoma", 16], ["myeloma", 16], ["aml", 16]] }
   },
   "2026-12-15": {
     "program-1": { label: "transplantation and acute lymphocytic leukemia", topics: [["transplant", 24], ["all", 24]] },
-    "program-2": { label: "myeloproliferative neoplasms, chronic myeloid leukemia and more lymphoma, myeloma and leukemia", topics: [["mpn", 30], ["lymphoma", 6], ["myeloma", 6], ["aml", 6]] }
+    "program-2": { label: "myeloproliferative neoplasms, chronic myeloid leukemia and more lymphoma, myeloma and leukemia", topics: [["mpn", 30], ["lymphoma", 6], ["myeloma", 6], ["aml", 6]] },
+    "program-3": { label: "closing trial results in myeloma, lymphoma, chronic lymphocytic leukemia and classical hematology", topics: [["myeloma", 12], ["lymphoma", 12], ["cll", 12], ["benign", 12]] }
   }
 };
 /** Abstracts that company releases place on a given day, aired first in that day's matching program. */
@@ -146,10 +148,9 @@ async function draftProgram(client: OpenAI, date: string, block: string, theme: 
   }
   const spare = free.filter((a) => topics.has(a.topic) && !queue.includes(a)).sort((a, b) => b.score - a.score);
   queue.push(...spare);
-  queue.forEach((a) => used.add(a.number));
 
   let next = have + 1; let written = 0;
-  const when = block === "program-1" ? "morning" : "afternoon";
+  const when = block === "program-1" ? "morning" : block === "program-3" ? "evening" : "afternoon";
   async function worker() {
     while (next <= SEGMENTS && queue.length) {
       const index = next++; const ab = queue.shift()!;
@@ -158,6 +159,7 @@ async function draftProgram(client: OpenAI, date: string, block: string, theme: 
       let source = ab;
       while (!seg && queue.length) { source = queue.shift()!; seg = await writeSegment(client, source, theme, position); }
       if (!seg) { console.warn(`${date} ${block} ${index}: no abstract could be drafted.`); continue; }
+      used.add(source.number);
       let narrative = seg.narrative;
       if (index === 1) narrative = `Welcome to the Hematology Marathon Broadcast from the 68th ASH Annual Meeting in New Orleans. This ${when} program covers ${theme.label}, drawn from the abstracts published for the meeting.\n\n${narrative}`;
       if (index === SEGMENTS) narrative = `${narrative}\n\nThat concludes this ${when} program of the Hematology Marathon Broadcast. Our coverage of ASH 2026 continues on this channel.`;

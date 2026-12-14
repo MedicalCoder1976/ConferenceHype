@@ -49,9 +49,7 @@ export const BLOCK_OVERRIDES: Record<string, Partial<Record<BlockId, { startEt: 
 /** Blocks that air the channel's newest ASH uploads (picked at prep time) instead of the day's lineup. */
 export const NEWEST_ASH_BLOCKS: Record<string, BlockId[]> = {
   "2026-12-12": ["afternoon"],
-  "2026-12-13": ["afternoon"],
-  "2026-12-14": ["afternoon"],
-  "2026-12-15": ["afternoon"]
+  "2026-12-13": ["afternoon"]
 };
 /**
  * Blocks that air a lineup from content/broadcasts/ash-2026-marathon/lineups/<date>.json
@@ -62,12 +60,35 @@ export const LINEUP_FILE_BLOCKS: Record<string, BlockId[]> = {
   "2026-12-12": ["evening-1", "evening-2"],
   // Sun-Tue: hematology-only lineups for every video block except the newest-ASH afternoon.
   "2026-12-13": ["morning", "evening-1", "evening-2"],
-  "2026-12-14": ["morning", "evening-1", "evening-2"],
-  "2026-12-15": ["morning", "evening-1", "evening-2"]
+  // Mon-Tue: evening-1 opens with a narrated program; its library lineup only fills what is left.
+  "2026-12-14": ["evening-1"],
+  "2026-12-15": ["evening-1"]
 };
+/**
+ * Mon-Tue no-repeat day plan (build-playlist.ts fresh-ash): every ASH 2026 update
+ * airs once a day and the day's new uploads air in the next block.
+ *   morning    the newest 3 hours of ASH 2026 updates (published before 3:30 AM CT)
+ *   afternoon  uploads since 3:30 AM CT, then the rest of the updates
+ *   evening-2  uploads since 9:30 AM CT, then the hematology library
+ * Each falls back to its library lineup in lineups/<date>.json.
+ */
+export function freshLineup(date: string, block: BlockId): string {
+  if (date !== "2026-12-14" && date !== "2026-12-15") return "";
+  const cutoff = `${date}T09:30:00Z`;
+  const tail = `tail=${LINEUPS_DIR}/${date}.json#${block}`;
+  if (block === "morning") return `fresh:skip=0;cutoff=${cutoff};${tail}`;
+  if (block === "afternoon") return `fresh:skip=10800;cutoff=${cutoff};lead=${cutoff};until=${date}T15:30:00Z;${tail}`;
+  if (block === "evening-2") return `fresh:skip=99999999;lead=${date}T15:30:00Z;${tail}`;
+  return "";
+}
 export const LINEUPS_DIR = "content/broadcasts/ash-2026-marathon/lineups";
 /** A narrated program (programs.ts) aired at the start of a video block, before its videos. */
-export const LEAD_PROGRAMS: Record<string, Partial<Record<BlockId, string>>> = { "2026-12-12": { "evening-1": "program-3" } };
+export const LEAD_PROGRAMS: Record<string, Partial<Record<BlockId, string>>> = {
+  "2026-12-12": { "evening-1": "program-3" },
+  // Mon-Tue: a third narrated program (drafted for Grok) fills the 7-10 PM Eastern block.
+  "2026-12-14": { "evening-1": "program-3" },
+  "2026-12-15": { "evening-1": "program-3" }
+};
 /** From this date only hematology videos fill gaps left by videos that could not be fetched. */
 const HEMATOLOGY_FILL_FROM = "2026-12-12";
 export const HEMATOLOGY_TITLE_REGEX =
@@ -146,6 +167,7 @@ if (process.argv[2] === "resolve") {
     ends_event: String(r.endsEvent),
     program: String(Boolean(r.block.program)),
     lineup: !r.date ? "day"
+      : freshLineup(r.date, r.block.id) ? freshLineup(r.date, r.block.id)
       : (NEWEST_ASH_BLOCKS[r.date] ?? []).includes(r.block.id) ? "newest-ash"
       : (LINEUP_FILE_BLOCKS[r.date] ?? []).includes(r.block.id) ? `file:${LINEUPS_DIR}/${r.date}.json#${r.block.id}`
       : "day",
