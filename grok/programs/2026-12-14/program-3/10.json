@@ -1,0 +1,20 @@
+{
+  "title": "Rituximab Added to ISRT Improves PFS in Early-Stage Follicular Lymphoma",
+  "topic": "Follicular Lymphoma",
+  "sourceUrl": "https://doi.org/10.1182/blood-2026-5320",
+  "sourceName": "Blood, ASH 2026 abstract 5320",
+  "articleTitle": "Randomized trial of involved site radiation therapy with and without rituximab in patients with early-stage follicular lymphoma",
+  "specialty": "Hematology",
+  "descriptionOpening": "A randomized trial found that adding rituximab to involved site radiation therapy significantly improved progression-free survival compared with radiation alone in patients with early-stage follicular lymphoma.",
+  "thumbnailHeadline": "Rituximab Boosts PFS With ISRT",
+  "narrative": "Adding rituximab to involved site radiation therapy improved progression-free survival in patients with early-stage follicular lymphoma.\n\nInvestigators studied 79 patients with stage one or two disease confirmed by PET-CT and negative bone marrow biopsy. All had pathologically confirmed follicular lymphoma grade one, two, or three A. The randomized controlled trial assigned patients to one of two arms. Arm A received involved site radiation therapy to a dose of 24 Gy in 12 fractions. Arm B received the same involved site radiation therapy concurrently with rituximab at 375 milligrams per square meter weekly for four weeks, followed by four consecutive doses given every two months over an eight-month period.\n\nThe primary endpoint was progression-free survival. Between 2013 and 2025, 39 patients were randomized to involved site radiation therapy alone and 40 to involved site radiation therapy plus rituximab. At randomization the median age was 58 years, 37 patients or 47 percent were female, 54 patients or 73 percent had stage one disease, 62 patients or 82 percent had grade one or two disease, the median size of the presenting tumor was 2.4 centimeters, and the median maximum SUV was 7.\n\nWith a median follow-up of 57 months, local complete remission and control reached 95 percent. One local recurrence at the original presenting site occurred in the involved site radiation therapy arm and three occurred in the involved site radiation therapy plus rituximab arm. Recurrence outside the original presenting site was observed in 10 patients in the involved site radiation therapy arm and three patients in the involved site radiation therapy plus rituximab arm, one of whom had both local and systemic recurrence.\n\nThe three-year and five-year progression-free survival rates were 97 percent for both time points in the involved site radiation therapy plus rituximab arm compared with 87 percent at three years and 64 percent at five years in the involved site radiation therapy alone arm. The median overall survival has not been reached. Two patients transformed to large cell lymphoma, both in the involved site radiation therapy plus rituximab arm. One death occurred in each arm, both from unrelated causes.\n\nNo treatment-related grade three or four toxicity was observed. The authors conclude that improved progression-free survival was observed with the addition of rituximab to radiation compared with involved site radiation therapy alone and that this could change the standard of care.\n\nThe trial enrolled a total of 79 patients, which represents a relatively small sample size. Median follow-up stands at 57 months with a range of 40 to 65 months, so these are early data and the last patients enrolled are still being followed. The analysis performed was descriptive.",
+  "personaId": "luna-vale",
+  "status": "draft",
+  "drafted_by": "claude-auto",
+  "drafted_at": "2026-12-14T03:39:51.076Z",
+  "grok": {
+    "added": [],
+    "sources": [],
+    "updated_at": null
+  }
+}

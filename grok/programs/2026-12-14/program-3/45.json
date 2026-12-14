@@ -1,0 +1,20 @@
+{
+  "title": "21-Day Venetoclax in VAG Beats 14 Days for Unfit AML",
+  "topic": "AML Therapy",
+  "sourceUrl": "https://doi.org/10.1182/blood-2026-7172",
+  "sourceName": "Blood, ASH 2026 abstract 7172",
+  "articleTitle": "Venetoclax duration matters: 21-day vag outperforms 14-day schedule in unfit newly diagnosed AML",
+  "specialty": "Hematology",
+  "descriptionOpening": "In unfit patients with newly diagnosed acute myeloid leukemia, 21 days of venetoclax in the VAG regimen delivered an 83 percent composite complete remission rate versus 47 percent with 14 days.",
+  "thumbnailHeadline": "21-Day Venetoclax Boosts CRc in AML",
+  "narrative": "The main finding from this analysis is that longer venetoclax exposure matters. In unfit patients with newly diagnosed acute myeloid leukemia, the 21 day venetoclax schedule in the VAG regimen produced significantly higher composite complete remission and measurable residual disease negativity rates than the 14 day schedule.\n\nInvestigators examined outcomes in 59 unfit newly diagnosed acute myeloid leukemia patients who received the VAG regimen at a single center between January 2023 and May 2026. The regimen combined venetoclax, azacitidine, and granulocyte colony stimulating factor. Induction included venetoclax ramped to 400 milligrams on days three through 14 or three through 21, azacitidine at 75 milligrams per square meter on days one through seven, and granulocyte colony stimulating factor at five micrograms per kilogram on days one through seven. Response was assessed by bone marrow morphology and multiparameter flow cytometry at day 35 plus or minus seven days.\n\nThirty six patients received the 14 day venetoclax schedule during the first induction cycle and 23 received the 21 day schedule. Median age overall was 69 years with a range of 43 to 87 years. By European LeukemiaNet 2024 risk classification, 58 percent had higher benefit disease. The 21 day group was younger with a median age of 65 years versus 70 years and showed more frequent NPM1 mutations at 44 percent versus 19 percent along with fewer K or NRAS mutations at zero percent versus 19 percent. Other baseline characteristics were balanced.\n\nThe overall composite complete remission rate reached 61 percent or 37 out of 59 patients. Of those responders, 70 percent or 26 out of 37 achieved measurable residual disease negativity. Composite complete remission was significantly higher with 21 day venetoclax at 83 percent versus 47 percent with the 14 day schedule. Among responders, measurable residual disease negativity was achieved in 90 percent or 17 out of 19 in the 21 day group versus 53 percent or nine out of 17 in the 14 day group.\n\nThe 30 day mortality rate was five percent or three out of 59 patients. At a median follow up of 28.0 months with a range of 0.6 to 41.0 months, median overall survival was 17.0 months and median event free survival was 8.8 months.\n\nThe authors conclude that in unfit newly diagnosed acute myeloid leukemia, 21 day venetoclax in the VAG induction regimen achieves significantly higher composite complete remission and measurable residual disease negative rates compared with 14 day administration without excess early mortality. They add that sufficient venetoclax exposure is critical for maximizing the therapeutic benefit of this novel regimen and that prospective validation is warranted.\n\nSeveral limitations matter when reading this report. The study was retrospective and single center. The total number of patients was only 59 with just 23 in the 21 day group. Follow up remains relatively short at a median of 28.0 months and these are early data from a nonrandomized comparison.",
+  "personaId": "grant-ivey",
+  "status": "draft",
+  "drafted_by": "claude-auto",
+  "drafted_at": "2026-12-14T03:41:42.853Z",
+  "grok": {
+    "added": [],
+    "sources": [],
+    "updated_at": null
+  }
+}

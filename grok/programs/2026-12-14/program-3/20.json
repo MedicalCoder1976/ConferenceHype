@@ -1,0 +1,20 @@
+{
+  "title": "Pembrolizumab Maintenance After Chemoimmunotherapy in PCNSL",
+  "topic": "PCNSL Pembrolizumab",
+  "sourceUrl": "https://doi.org/10.1182/blood-2026-404",
+  "sourceName": "Blood, ASH 2026 abstract 404",
+  "articleTitle": "Pembrolizumab following chemoimmunotherapy for newly diagnosed primary central nervous system lymphoma (PCNSL): An australasian leukaemia & lymphoma group open label phase II study",
+  "specialty": "Hematology",
+  "descriptionOpening": "An open-label phase 2 trial tested pembrolizumab maintenance after chemoimmunotherapy in newly diagnosed primary central nervous system lymphoma, reporting 1-year progression-free survival of 65 percent.",
+  "thumbnailHeadline": "Pembrolizumab maintenance in PCNSL",
+  "narrative": "Researchers reported that pembrolizumab maintenance following chemoimmunotherapy for newly diagnosed primary central nervous system lymphoma was well tolerated and produced 1-year progression-free survival of 65 percent and overall survival of 84 percent.\n\nThe australasian leukaemia and lymphoma group conducted the open label single arm phase 2 study known as NHL32 or BLOCK PCNSL. Adult patients with treatment naive histologically confirmed central nervous system diffuse large B cell lymphoma were eligible if they had Eastern Cooperative Oncology Group performance status of zero to two after steroids if needed and adequate organ function. Key exclusions were active autoimmune disease and previous PD one inhibition.\n\nForty five patients enrolled between 2022 and 2025. Median age was 67 years with a range of 27 to 82 years. Fifty three percent were male and 24 percent had performance status of two. Twenty eight of the 45 patients, or 62 percent, received R MPV followed by cytarabine while the remainder received MATRix.\n\nThe R MPV cohort was older at 71.9 years versus 54.6 years and had lower baseline cognition with mean mini mental state examination score of 23.3 versus 27.2. After induction chemoimmunotherapy the overall response rate was 64 percent with complete response or unconfirmed complete response in 47 percent.\n\nThirty three of the 45 patients, or 73 percent, proceeded to pembrolizumab maintenance at 200 milligrams intravenously every 21 days for up to 35 cycles. The most common reason for not proceeding was progressive disease in six patients or 13 percent. Six of the 33 patients, or 18 percent, later discontinued pembrolizumab because of progressive disease.\n\nPembrolizumab related adverse events occurred in 19 of 33 patients, or 58 percent, with grade three events in nine patients or 27 percent. These led to treatment cessation in four patients or 12 percent.\n\nAt median follow up of 17 months the 1 year progression free survival was 65 percent with 95 percent confidence interval of 47.9 to 77.6 percent and 1 year overall survival was 84 percent with 95 percent confidence interval of 67.7 to 92.5 percent. Outcomes were similar between the R MPV and MATRix groups with 1 year progression free survival of 63.1 percent versus 68.2 percent and 1 year overall survival of 81.9 percent versus 84.0 percent.\n\nThere were nine deaths, or 20 percent of the cohort. Four occurred before pembrolizumab and five during or after. Seven of the nine deaths were due to progressive disease, one to a cardiovascular event before pembrolizumab, and one to infection in a patient with progressive disease.\n\nThe authors concluded that pembrolizumab maintenance after induction chemoimmunotherapy for primary central nervous system lymphoma was well tolerated and with early follow up yielded comparable survival outcomes to contemporary consolidative treatment strategies. Biomarker studies are underway.\n\nThis was a single arm study with 45 patients and short follow up of 17 months at the time of the planned interim analysis. The data remain early.",
+  "personaId": "riley-knox",
+  "status": "draft",
+  "drafted_by": "claude-auto",
+  "drafted_at": "2026-12-14T03:40:13.308Z",
+  "grok": {
+    "added": [],
+    "sources": [],
+    "updated_at": null
+  }
+}
