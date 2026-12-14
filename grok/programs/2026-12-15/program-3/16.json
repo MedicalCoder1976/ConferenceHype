@@ -1,0 +1,20 @@
+{
+  "title": "Belantamab Maintenance in High-Risk Myeloma",
+  "topic": "Myeloma Maintenance",
+  "sourceUrl": "https://doi.org/10.1182/blood-2026-4022",
+  "sourceName": "Blood, ASH 2026 abstract 4022",
+  "articleTitle": "Maintenance therapy with belantamab, pomalidomide and dexamethasone in high-risk myeloma patients: A Phase 2 study with a safety run-in",
+  "specialty": "Hematology",
+  "descriptionOpening": "Maintenance therapy combining belantamab, pomalidomide, and dexamethasone demonstrated strong efficacy with limited high-grade toxicity in high-risk myeloma patients after autologous stem cell transplant.",
+  "thumbnailHeadline": "BPd Maintenance Shows Promise in High-Risk Myeloma",
+  "narrative": "High-risk myeloma patients maintained on belantamab, pomalidomide, and dexamethasone experienced only one progression event among 43 evaluable patients after a median follow-up of 12 months. The phase 2 study with a safety run-in tested this combination as maintenance after patients achieved at least a partial response following autologous stem cell transplant.\n\nThe trial enrolled newly diagnosed high-risk myeloma patients. High-risk myeloma was defined by the presence of t(4;14), t(14;16), or del17p in the first 30 patients. An expanded cohort of another 30 patients qualifying for the definition of IMS-IMWG high risk were planned to be enrolled. Currently enrolment is ongoing with 43 patients enrolled.\n\nEach cycle lasted 28 days. Belantamab 1.9 mg per square meter intravenously was initially given every 56 days along with pomalidomide 4 mg by mouth on days 1 to 21 and dexamethasone 40 mg by mouth weekly. After the safety run-in was completed, belantamab at a dose of 1.9 mg per kilogram is administered every 12 weeks after the first 2 doses received 8 weeks apart. Ophthalmological evaluations happen per the belantamab dosing schedule. The data cutoff was June 30th 2026.\n\nAfter a median follow-up of 12 months from study entry, only one of the 43 evaluable patients for efficacy had progressed. One patient died due to non-relapse mortality from a colonic volvulus. When patients receive belantamab 1.9 mg per kilogram every 12 weeks, there were a total of 9 grade 3 adverse events reported of which only one event of grade 3 keratitis in one single patient was observed. Pneumonia, reported in 2 patients, febrile neutropenia in 1 patient, hypoxia in 1 patient, arrhythmia in 1 patient, fatigue in 1 patient, gram positive bacteremia in 1 patient, and sigmoid diverticulitis in 1 patient were the other serious adverse events reported. At data cut-off, all 38 patients were still receiving treatment.\n\nThe authors conclude that among patients with high-risk myeloma, this maintenance approach with an extended dosing schedule of belantamab 1.9 mg per kilogram every 12 weeks is not associated with higher grade toxicities and had proven efficacy in this setting. The current study is continuing to enroll high-risk patients per the new IMS-IMWG high-risk definition.\n\nThis is early data from a single-arm study with small numbers and short follow-up of 12 months. The trial has enrolled 43 patients to date with ongoing accrual. Longer observation will be needed to confirm durability of response and the full safety profile of the combination. These initial results nevertheless suggest that the regimen warrants further evaluation in high-risk myeloma.",
+  "personaId": "orion-reed",
+  "status": "draft",
+  "drafted_by": "claude-auto",
+  "drafted_at": "2026-12-14T03:42:47.498Z",
+  "grok": {
+    "added": [],
+    "sources": [],
+    "updated_at": null
+  }
+}
