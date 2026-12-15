@@ -1,0 +1,84 @@
+# ConferenceHype Shorts Engine
+
+Standalone Remotion renderer for ConferenceHype YouTube Shorts: a deterministic
+6-slide, 1080x1920 motion-graphics video driven entirely by a validated JSON
+file (see `src/types.ts`). It is intentionally decoupled from the main
+Next.js app -- its own `package.json`, no shared imports -- so Chromium and
+Remotion's toolchain never touch the production app's dependency tree, and
+so nothing here can affect the live hourly/journal/Story broadcast pipeline.
+
+This directory only renders a video file. Uploading to YouTube is a separate,
+deliberately manual step in the main repo (`scripts/upload-short.ts`), which
+reuses the same production upload code every other ConferenceHype video goes
+through instead of re-implementing the YouTube API here.
+
+## Visual identity
+
+Colors, badge style, and copy hierarchy are copied from the real values in
+`lib/broadcast/evidenceDashboard.ts` and `app/api/youtube-thumbnail/route.tsx`
+in the main app (see `src/brand.ts`) so a Short looks like it belongs to the
+same channel as the long-form broadcasts, not a separate product.
+
+## Requirements
+
+- Node.js 22+ and npm (for the Remotion CLI/renderer)
+- Python 3.11+ with `pip install -r scripts/requirements.txt` (edge-tts, numpy, scipy)
+- `ffmpeg`/`ffprobe` on PATH (used to measure the synthesized voiceover's exact length)
+- On Linux (including GitHub Actions runners), Remotion's headless Chromium
+  needs: `libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2
+  libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1`,
+  plus `libasound2t64` on Ubuntu 24.04+ (the package was renamed from
+  `libasound2`).
+
+None of this is installed on a machine that doesn't already have Node --
+`.github/workflows/youtube-shorts.yml` sets all of it up from scratch on a
+GitHub Actions runner, so that's the easiest way to actually render one.
+
+## Running locally
+
+```bash
+npm install                                   # once
+pip install -r scripts/requirements.txt       # once, in your Python env
+
+python scripts/render_short.py content/2026-12-14-ash-oasis2.json
+```
+
+This writes `public/vo.mp3`, `public/sfx.wav`, `output/<slotId>.mp4`, and
+`output/<slotId>_upload.json` (the manifest the upload step reads).
+
+To preview slides interactively instead of rendering: `npm run dev` (opens
+Remotion Studio against `content/2026-12-14-ash-oasis2.json`'s default props).
+
+## Publishing (manual, from the main repo root)
+
+```bash
+UPLOAD_MANIFEST=shorts-engine/output/2026-12-14-ash-oasis2_upload.json \
+  npx tsx scripts/upload-short.ts
+```
+
+Uploads **private** by default so you can review it in YouTube Studio first.
+Add `PUBLISH=true` to go public immediately. Requires the same
+`YOUTUBE_OAUTH_CLIENT_ID` / `YOUTUBE_OAUTH_CLIENT_SECRET` /
+`YOUTUBE_OAUTH_REFRESH_TOKEN` env vars every other ConferenceHype upload
+script already needs.
+
+The YouTube Data API has no field for a Short's "Related video" panel --
+after upload, set that manually in YouTube Studio using the
+`relatedVideoUrl` from the manifest.
+
+## Or: run it from GitHub Actions instead
+
+`.github/workflows/youtube-shorts.yml` is `workflow_dispatch`-only (no
+`schedule:` trigger -- nothing posts on its own). From the Actions tab, run
+"YouTube Shorts (manual)", pick a content file, and it renders + uploads
+(private by default) using the repo's existing YouTube OAuth secrets.
+
+## Writing a new Short
+
+Add a new JSON file under `content/` matching `src/types.ts`'s `ShortProps`
+shape, grounded in material from an already-aired broadcast (e.g. a card
+under `grok/programs/<date>/<program>/`) so every claim traces back to a
+real source the way every other ConferenceHype format requires -- nothing
+here should invent a statistic, a company sponsor, or a trial result that
+isn't already in the source material. Keep `audio.voiceoverText` around
+60-85 words so the rendered video lands close to its nominal ~26s length.

@@ -1,0 +1,61 @@
+{
+  "meta": {
+    "slotId": "2026-12-14-ash-oasis2",
+    "youtubeTitle": "ASH 2026: Venetoclax Nearly Doubles MRD Clearance in MCL #Shorts",
+    "youtubeDescription": "OASIS-2 (ASH 2026, abstract 1015): adding fixed-duration venetoclax to ibrutinib plus anti-CD20 therapy raised end-of-cycle-6 MRD negativity from 55.0% to 81.5% in previously untreated mantle cell lymphoma (randomized phase 2, n=210). Two-year progression-free survival was 90.3% (venetoclax arm) vs 85.7%; overall survival 94.2% vs 92.3%. Only the venetoclax-containing arm cleared the trial's pre-specified 64% efficacy threshold. Grade 3+ adverse events, including arrhythmia, were more frequent with venetoclax -- see the full video for complete safety data.\n\nSource: Steven Le Gouill et al., Blood, ASH 2026 abstract 1015. https://doi.org/10.1182/blood-2026-1015\n\nAudience: Hematologists, Oncologists, Physicians, Advanced Practice Providers (APPs).\n\n#ASH2026 #OASIS2 #MantleCellLymphoma",
+    "hashtags": ["#Shorts", "#ASH2026", "#MantleCellLymphoma", "#Hematology", "#Oncology"],
+    "relatedVideoTitle": "Hematology Marathon Broadcast #ASH2026 Day 4, Morning | ConferenceHype",
+    "relatedVideoUrl": "https://www.youtube.com/watch?v=t1mkIQPPABg"
+  },
+  "audio": {
+    "voiceoverText": "At ASH 2026, 81.5% of untreated mantle cell lymphoma patients went MRD-negative in the OASIS-2 trial, nearly double the 55% seen with ibrutinib plus anti-CD20 therapy alone. Only the venetoclax-containing arm cleared the trial's 64% efficacy bar. Two-year progression-free survival also favored venetoclax, at 90.3% versus 85.7%. If you want more coverage like this, like this video and subscribe to ConferenceHype, then tap the full OASIS-2 breakdown linked below. ConferenceHype is AI commentary only, not medical advice.",
+    "sfxHitTimestampsSec": [0.05, 3.0, 8.0, 13.0, 18.0, 22.0]
+  },
+  "slide1Hook": {
+    "badgeText": "ASH 2026 • PHASE 2 TRIAL",
+    "metricPrefix": "",
+    "metricTarget": 82,
+    "metricSuffix": "%",
+    "headline": "MRD-NEGATIVE IN UNTREATED MCL",
+    "footerText": "OASIS-2 TRIAL • ASH 2026 HEMATOLOGY MARATHON"
+  },
+  "slide2Chart": {
+    "eyebrow": "HEAD-TO-HEAD",
+    "title": "MRD Negativity at End of Cycle 6",
+    "baselineTopLabel": "55.0%",
+    "baselineBarHeightPx": 243,
+    "baselineBottomLabel": "Ibrutinib + Anti-CD20",
+    "challengerTopLabel": "81.5%",
+    "challengerBarHeightPx": 360,
+    "challengerBottomLabel": "+ Venetoclax (OASIS-2)",
+    "footerText": "Absolute gain: +26.5 percentage points • n=210"
+  },
+  "slide3Mechanism": {
+    "eyebrow": "THERAPY & TARGET",
+    "sponsorTag": "OASIS-2 TRIAL",
+    "title": "Adding Venetoclax to Ibrutinib + Anti-CD20",
+    "description": "Fixed-duration venetoclax (2 years, ramped from 20mg to 400mg daily) layered onto standard ibrutinib plus an anti-CD20 antibody in previously untreated mantle cell lymphoma (MCL).",
+    "footerText": "Randomized phase 2 • 210 patients, ages 18-80"
+  },
+  "slide4ClinicalStakes": {
+    "eyebrow": "CLINICAL STAKES",
+    "tag": "✓ MET EFFICACY THRESHOLD",
+    "title": "Only the Venetoclax Arm Cleared the Bar",
+    "description": "The protocol needed 64% or higher MRD negativity to call an arm effective. Ibrutinib + anti-CD20 alone missed at 55.0%; adding venetoclax hit 81.5%.",
+    "footerText": "Pre-specified efficacy threshold, not a post hoc comparison"
+  },
+  "slide5QualityOfLife": {
+    "eyebrow": "PATIENT IMPACT",
+    "tag": "✓ DURABLE DISEASE CONTROL",
+    "title": "2-Year Survival Also Favored Venetoclax",
+    "description": "Progression-free survival was 90.3% vs 85.7% at 2 years, with comparable overall survival (94.2% vs 92.3%) -- deeper remission tracked with better durability, not just a lab result.",
+    "footerText": "Median follow-up 24 months • longer follow-up still needed"
+  },
+  "slide6Bridge": {
+    "eyebrow": "FULL BREAKDOWN",
+    "title": "FULL OASIS-2 TRIAL BREAKDOWN",
+    "description": "Dive into the complete data, adverse events, and where this fits in the ASH 2026 mantle cell lymphoma landscape.",
+    "ctaText": "TAP LINKED VIDEO BELOW",
+    "likeSubscribeText": "LIKE + SUBSCRIBE"
+  }
+}

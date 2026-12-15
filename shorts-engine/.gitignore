@@ -1,0 +1,7 @@
+node_modules/
+public/*.mp3
+public/*.wav
+output/*.mp4
+output/*_upload.json
+.venv/
+__pycache__/

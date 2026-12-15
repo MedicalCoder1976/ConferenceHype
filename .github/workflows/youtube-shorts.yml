@@ -1,0 +1,89 @@
+name: YouTube Shorts (manual)
+
+# Deliberately workflow_dispatch only -- no `schedule:` trigger. An operator
+# picks a content file and clicks Run; nothing about Shorts posts on its own
+# yet. Uploads default to private so the operator reviews in YouTube Studio
+# before flipping a Short public.
+on:
+  workflow_dispatch:
+    inputs:
+      content_file:
+        description: "Path to a ShortProps JSON under shorts-engine/content/"
+        required: true
+        default: "shorts-engine/content/2026-12-14-ash-oasis2.json"
+      publish:
+        description: "Make the upload public immediately instead of private-for-review"
+        required: true
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
+
+jobs:
+  render-and-upload:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install main repo deps (for the upload script)
+        run: npm ci
+
+      - name: Install shorts-engine deps
+        run: npm install
+        working-directory: shorts-engine
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install ffmpeg/ffprobe
+        run: bash .github/scripts/install-ffmpeg.sh
+
+      - name: Install audio pipeline Python deps
+        run: pip install -r shorts-engine/scripts/requirements.txt
+
+      - name: Install Remotion headless Chromium system deps
+        # Ubuntu 24.04 (noble) renamed libasound2 -> libasound2t64; installing
+        # the old name here hangs the same way plain `apt-get install ffmpeg`
+        # used to (see install-ffmpeg.sh's own comment on mirror timeouts).
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 \
+            libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 \
+            libgbm1 libasound2t64
+
+      - name: Resolve slot id from content file
+        id: content
+        run: |
+          SLOT_ID=$(node -e "console.log(require('./${{ inputs.content_file }}').meta.slotId)")
+          echo "slot_id=${SLOT_ID}" >> "$GITHUB_OUTPUT"
+
+      - name: Render Short
+        run: python shorts-engine/scripts/render_short.py "${{ inputs.content_file }}"
+
+      - name: Upload Short to YouTube
+        env:
+          UPLOAD_MANIFEST: shorts-engine/output/${{ steps.content.outputs.slot_id }}_upload.json
+          PUBLISH: ${{ inputs.publish }}
+          YOUTUBE_OAUTH_CLIENT_ID: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID }}
+          YOUTUBE_OAUTH_CLIENT_SECRET: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET }}
+          YOUTUBE_OAUTH_REFRESH_TOKEN: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN }}
+        run: npx tsx scripts/upload-short.ts
+
+      - name: Upload render artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: short-${{ steps.content.outputs.slot_id }}
+          path: |
+            shorts-engine/output/*.mp4
+            shorts-engine/output/*_upload.json
+          retention-days: 30
