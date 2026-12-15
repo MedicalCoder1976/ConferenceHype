@@ -43,8 +43,11 @@ pip install -r scripts/requirements.txt       # once, in your Python env
 python scripts/render_short.py content/2026-12-14-ash-oasis2.json
 ```
 
-This writes `public/vo.mp3`, `public/sfx.wav`, `output/<slotId>.mp4`, and
-`output/<slotId>_upload.json` (the manifest the upload step reads).
+This writes `public/vo_slide1.mp3` through `vo_slide6.mp3` (one clip per
+slide, synthesized separately so each slide's on-screen duration can match
+its own real spoken length -- see the comment in `src/types.ts`),
+`public/sfx.wav`, `output/<slotId>.mp4`, and `output/<slotId>_upload.json`
+(the manifest the upload step reads).
 
 To preview slides interactively instead of rendering: `npm run dev` (opens
 Remotion Studio against `content/2026-12-14-ash-oasis2.json`'s default props).
@@ -80,5 +83,12 @@ shape, grounded in material from an already-aired broadcast (e.g. a card
 under `grok/programs/<date>/<program>/`) so every claim traces back to a
 real source the way every other ConferenceHype format requires -- nothing
 here should invent a statistic, a company sponsor, or a trial result that
-isn't already in the source material. Keep `audio.voiceoverText` around
-60-85 words so the rendered video lands close to its nominal ~26s length.
+isn't already in the source material.
+
+Keep each `audio.slideNText` to one or two short spoken sentences that
+actually describe what that specific slide shows on screen (slide 2's text
+should be the comparison, not a recap of slide 1's hook, etc.) -- the render
+pipeline sizes each slide's on-screen time to match its own clip's real
+spoken length automatically, so there's no fixed total word budget to hit
+anymore. A slide with very short narration still holds for a minimum ~2.2s
+so its entrance animation has time to play.

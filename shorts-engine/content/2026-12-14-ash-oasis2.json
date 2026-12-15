@@ -8,8 +8,12 @@
     "relatedVideoUrl": "https://www.youtube.com/watch?v=t1mkIQPPABg"
   },
   "audio": {
-    "voiceoverText": "At ASH 2026, 81.5% of untreated mantle cell lymphoma patients went MRD-negative in the OASIS-2 trial, nearly double the 55% seen with ibrutinib plus anti-CD20 therapy alone. Only the venetoclax-containing arm cleared the trial's 64% efficacy bar. Two-year progression-free survival also favored venetoclax, at 90.3% versus 85.7%. If you want more coverage like this, like this video and subscribe to ConferenceHype, then tap the full OASIS-2 breakdown linked below. ConferenceHype is AI commentary only, not medical advice.",
-    "sfxHitTimestampsSec": [0.05, 3.0, 8.0, 13.0, 18.0, 22.0]
+    "slide1Text": "At ASH 2026, 81.5% of patients with untreated mantle cell lymphoma went MRD-negative in the OASIS-2 trial.",
+    "slide2Text": "That's nearly double the 55% seen with ibrutinib plus anti-CD20 therapy alone.",
+    "slide3Text": "The difference: adding fixed-duration venetoclax to that standard backbone.",
+    "slide4Text": "Only the venetoclax-containing arm cleared the trial's 64% efficacy bar.",
+    "slide5Text": "Two-year progression-free survival also favored venetoclax, at 90.3% versus 85.7%.",
+    "slide6Text": "If you want more coverage like this, like this video and subscribe to ConferenceHype, then tap the full OASIS-2 breakdown linked below. ConferenceHype is AI commentary only, not medical advice."
   },
   "slide1Hook": {
     "badgeText": "ASH 2026 • PHASE 2 TRIAL",

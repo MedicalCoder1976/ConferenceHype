@@ -1,15 +1,13 @@
-"""Builds the two deterministic audio tracks for one Short from a ShortProps
-JSON file: public/vo.mp3 (neural TTS voiceover) and public/sfx.wav
-(procedural broadcast sound design). Also writes public/audio_meta.json with
-the measured voiceover duration so render_short.py can stretch the final
-slide to cover the real narration length instead of a fixed guess.
+"""Audio primitives shared by render_short.py: per-slide neural TTS
+synthesis (with retry on transient connection drops) and the procedural
+broadcast SFX bed.
 
-Usage:
-    python build_audio.py <props.json> <public_dir>
+Narration is synthesized one slide at a time (not as one combined block) so
+each slide's on-screen duration can be sized to match its own real spoken
+length -- see render_short.py, which is the actual entry point.
 """
 from __future__ import annotations
 
-import json
 import shutil
 import subprocess
 import sys
@@ -22,8 +20,6 @@ from scipy.io import wavfile
 VOICE = "en-US-AndrewNeural"
 RATE = "+6%"
 SAMPLE_RATE = 44100
-MIN_DURATION_SECONDS = 26.0
-TRAILING_BUFFER_SECONDS = 1.0
 TTS_MAX_ATTEMPTS = 4
 TTS_RETRY_BACKOFF_SECONDS = 5.0
 
@@ -97,37 +93,3 @@ def build_sfx(duration_seconds: float, hit_timestamps: list[float], out_path: Pa
     clipped = np.clip(stereo, -1.0, 1.0)
     pcm16 = (clipped * 32767).astype(np.int16)
     wavfile.write(out_path, SAMPLE_RATE, pcm16)
-
-
-def main() -> None:
-    if len(sys.argv) != 3:
-        print("Usage: python build_audio.py <props.json> <public_dir>", file=sys.stderr)
-        sys.exit(1)
-
-    props_path = Path(sys.argv[1])
-    public_dir = Path(sys.argv[2])
-    public_dir.mkdir(parents=True, exist_ok=True)
-
-    props = json.loads(props_path.read_text(encoding="utf-8"))
-    voiceover_text = props["audio"]["voiceoverText"]
-    hit_timestamps = props["audio"].get("sfxHitTimestampsSec", [0.05, 3.0, 8.0, 13.0, 18.0, 22.0])
-
-    vo_path = public_dir / "vo.mp3"
-    sfx_path = public_dir / "sfx.wav"
-
-    synthesize_voiceover(voiceover_text, vo_path)
-    vo_duration = probe_duration_seconds(vo_path)
-
-    sfx_duration = max(MIN_DURATION_SECONDS, vo_duration + TRAILING_BUFFER_SECONDS)
-    build_sfx(sfx_duration, hit_timestamps, sfx_path)
-
-    meta = {
-        "voiceoverDurationSeconds": vo_duration,
-        "sfxDurationSeconds": sfx_duration
-    }
-    (public_dir / "audio_meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
-    print(json.dumps(meta))
-
-
-if __name__ == "__main__":
-    main()

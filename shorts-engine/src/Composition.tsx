@@ -9,7 +9,7 @@ import {
   useCurrentFrame,
   useVideoConfig
 } from "remotion";
-import { ShortProps } from "./types";
+import { ShortProps, ShortRenderProps } from "./types";
 import { BRAND, FONT_STACK } from "./brand";
 
 // YouTube Shorts UI safe zones (strict). Content must stay clear of the
@@ -68,7 +68,7 @@ const Wordmark: React.FC<{ specialtyLabel?: string }> = ({ specialtyLabel }) => 
         color: BRAND.paper,
         borderRadius: 8,
         padding: "8px 16px",
-        fontSize: 22,
+        fontSize: 24,
         fontWeight: 800,
         letterSpacing: 1.5
       }}
@@ -76,11 +76,15 @@ const Wordmark: React.FC<{ specialtyLabel?: string }> = ({ specialtyLabel }) => 
       CONFERENCEHYPE
     </div>
     {specialtyLabel ? (
-      <div style={{ color: BRAND.cyan, fontSize: 22, fontWeight: 700 }}>{specialtyLabel}</div>
+      <div style={{ color: BRAND.cyan, fontSize: 24, fontWeight: 700 }}>{specialtyLabel}</div>
     ) : null}
   </div>
 );
 
+// `space-evenly` (not `center`) is the fix for content clustering in the
+// middle of the frame with dead space above/below it -- it spreads the
+// wordmark and the slide's own content blocks across the entire usable
+// safe-zone height instead.
 const SafeZoneContainer: React.FC<{ children: React.ReactNode; specialtyLabel?: string }> = ({
   children,
   specialtyLabel
@@ -93,13 +97,13 @@ const SafeZoneContainer: React.FC<{ children: React.ReactNode; specialtyLabel?: 
       paddingRight: SAFE_RIGHT,
       display: "flex",
       flexDirection: "column",
-      justifyContent: "space-between",
+      justifyContent: "space-evenly",
       fontFamily: FONT_STACK,
       color: BRAND.paper
     }}
   >
     <Wordmark specialtyLabel={specialtyLabel} />
-    <div style={{ display: "flex", flexDirection: "column", gap: 28, flex: 1, justifyContent: "center" }}>
+    <div style={{ display: "flex", flexDirection: "column", gap: 36, flex: 1, justifyContent: "space-evenly" }}>
       {children}
     </div>
   </AbsoluteFill>
@@ -124,8 +128,8 @@ const Slide1Hook: React.FC<{ data: ShortProps["slide1Hook"] }> = ({ data }) => {
           background: `${BRAND.gold}24`,
           border: `2px solid ${BRAND.gold}`,
           borderRadius: 999,
-          padding: "12px 26px",
-          fontSize: 26,
+          padding: "16px 32px",
+          fontSize: 30,
           fontWeight: 800,
           letterSpacing: 2.5,
           color: BRAND.gold
@@ -137,7 +141,7 @@ const Slide1Hook: React.FC<{ data: ShortProps["slide1Hook"] }> = ({ data }) => {
       <div>
         <div
           style={{
-            fontSize: 196,
+            fontSize: 232,
             fontWeight: 900,
             lineHeight: 0.95,
             letterSpacing: -6,
@@ -151,8 +155,8 @@ const Slide1Hook: React.FC<{ data: ShortProps["slide1Hook"] }> = ({ data }) => {
         </div>
         <div
           style={{
-            marginTop: 24,
-            fontSize: 54,
+            marginTop: 28,
+            fontSize: 68,
             fontWeight: 900,
             lineHeight: 1.08,
             letterSpacing: -1,
@@ -169,9 +173,9 @@ const Slide1Hook: React.FC<{ data: ShortProps["slide1Hook"] }> = ({ data }) => {
         style={{
           background: `${BRAND.panel}d9`,
           borderLeft: `6px solid ${BRAND.cyan}`,
-          padding: "20px 26px",
+          padding: "26px 32px",
           borderRadius: 14,
-          fontSize: 28,
+          fontSize: 34,
           fontWeight: 700,
           color: BRAND.muted
         }}
@@ -192,8 +196,8 @@ const Slide2Chart: React.FC<{ data: ShortProps["slide2Chart"] }> = ({ data }) =>
   return (
     <SafeZoneContainer>
       <div>
-        <div style={{ fontSize: 24, fontWeight: 800, color: BRAND.gold, letterSpacing: 2 }}>{data.eyebrow}</div>
-        <div style={{ fontSize: 46, fontWeight: 900, lineHeight: 1.1, marginTop: 10, color: BRAND.paper }}>
+        <div style={{ fontSize: 28, fontWeight: 800, color: BRAND.gold, letterSpacing: 2 }}>{data.eyebrow}</div>
+        <div style={{ fontSize: 56, fontWeight: 900, lineHeight: 1.1, marginTop: 12, color: BRAND.paper }}>
           {data.title}
         </div>
       </div>
@@ -202,16 +206,16 @@ const Slide2Chart: React.FC<{ data: ShortProps["slide2Chart"] }> = ({ data }) =>
         style={{
           display: "flex",
           alignItems: "flex-end",
-          gap: 36,
-          height: 480,
-          padding: 32,
+          gap: 40,
+          height: 580,
+          padding: 40,
           background: `${BRAND.panel}b8`,
           border: `1px solid ${BRAND.muted}33`,
           borderRadius: 28
         }}
       >
         <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center" }}>
-          <div style={{ fontSize: 32, fontWeight: 800, color: BRAND.muted, marginBottom: 14 }}>
+          <div style={{ fontSize: 38, fontWeight: 800, color: BRAND.muted, marginBottom: 16 }}>
             {data.baselineTopLabel}
           </div>
           <div
@@ -222,7 +226,7 @@ const Slide2Chart: React.FC<{ data: ShortProps["slide2Chart"] }> = ({ data }) =>
               borderRadius: 18
             }}
           />
-          <div style={{ marginTop: 16, fontSize: 24, fontWeight: 700, textAlign: "center", color: BRAND.muted }}>
+          <div style={{ marginTop: 18, fontSize: 30, fontWeight: 700, textAlign: "center", color: BRAND.muted }}>
             {data.baselineBottomLabel}
           </div>
         </div>
@@ -230,10 +234,10 @@ const Slide2Chart: React.FC<{ data: ShortProps["slide2Chart"] }> = ({ data }) =>
         <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center" }}>
           <div
             style={{
-              fontSize: 36,
+              fontSize: 44,
               fontWeight: 900,
               color: BRAND.cyan,
-              marginBottom: 14,
+              marginBottom: 16,
               textShadow: `0 0 24px ${BRAND.cyan}80`
             }}
           >
@@ -248,13 +252,13 @@ const Slide2Chart: React.FC<{ data: ShortProps["slide2Chart"] }> = ({ data }) =>
               boxShadow: `0 0 40px ${BRAND.cyan}66`
             }}
           />
-          <div style={{ marginTop: 16, fontSize: 24, fontWeight: 800, textAlign: "center", color: BRAND.paper }}>
+          <div style={{ marginTop: 18, fontSize: 30, fontWeight: 800, textAlign: "center", color: BRAND.paper }}>
             {data.challengerBottomLabel}
           </div>
         </div>
       </div>
 
-      <div style={{ fontSize: 28, fontWeight: 700, color: BRAND.muted }}>{data.footerText}</div>
+      <div style={{ fontSize: 34, fontWeight: 700, color: BRAND.muted }}>{data.footerText}</div>
     </SafeZoneContainer>
   );
 };
@@ -275,12 +279,12 @@ const GlassCard: React.FC<{
       background: `${BRAND.panel}d9`,
       border: `1px solid ${borderColor}`,
       borderRadius: 28,
-      padding: "38px 34px"
+      padding: "46px 40px"
     }}
   >
-    <div style={{ fontSize: 24, fontWeight: 800, color: tagColor, letterSpacing: 1.5 }}>{tag}</div>
-    <div style={{ fontSize: 46, fontWeight: 900, lineHeight: 1.12, marginTop: 12, color: BRAND.paper }}>{title}</div>
-    <div style={{ fontSize: 28, color: BRAND.muted, marginTop: 18, lineHeight: 1.35 }}>{description}</div>
+    <div style={{ fontSize: 28, fontWeight: 800, color: tagColor, letterSpacing: 1.5 }}>{tag}</div>
+    <div style={{ fontSize: 56, fontWeight: 900, lineHeight: 1.12, marginTop: 14, color: BRAND.paper }}>{title}</div>
+    <div style={{ fontSize: 34, color: BRAND.muted, marginTop: 20, lineHeight: 1.35 }}>{description}</div>
   </div>
 );
 
@@ -291,7 +295,7 @@ const Slide3Mechanism: React.FC<{ data: ShortProps["slide3Mechanism"] }> = ({ da
 
   return (
     <SafeZoneContainer>
-      <div style={{ fontSize: 24, fontWeight: 800, color: BRAND.gold, letterSpacing: 2 }}>{data.eyebrow}</div>
+      <div style={{ fontSize: 28, fontWeight: 800, color: BRAND.gold, letterSpacing: 2 }}>{data.eyebrow}</div>
       <GlassCard
         borderColor={`${BRAND.cyan}59`}
         tag={data.sponsorTag}
@@ -304,9 +308,9 @@ const Slide3Mechanism: React.FC<{ data: ShortProps["slide3Mechanism"] }> = ({ da
         style={{
           background: `${BRAND.cyan}2e`,
           borderLeft: `6px solid ${BRAND.cyan}`,
-          padding: "20px 26px",
+          padding: "26px 32px",
           borderRadius: 14,
-          fontSize: 28,
+          fontSize: 34,
           fontWeight: 700,
           color: BRAND.paper
         }}
@@ -324,7 +328,7 @@ const Slide4ClinicalStakes: React.FC<{ data: ShortProps["slide4ClinicalStakes"] 
 
   return (
     <SafeZoneContainer>
-      <div style={{ fontSize: 24, fontWeight: 800, color: BRAND.cyan, letterSpacing: 2 }}>{data.eyebrow}</div>
+      <div style={{ fontSize: 28, fontWeight: 800, color: BRAND.cyan, letterSpacing: 2 }}>{data.eyebrow}</div>
       <GlassCard
         borderColor={`${BRAND.gold}73`}
         tag={data.tag}
@@ -334,7 +338,7 @@ const Slide4ClinicalStakes: React.FC<{ data: ShortProps["slide4ClinicalStakes"] 
         pop={pop}
         transformExtra={`scale(${0.94 + 0.06 * pop})`}
       />
-      <div style={{ fontSize: 28, fontWeight: 800, color: BRAND.muted }}>{data.footerText}</div>
+      <div style={{ fontSize: 34, fontWeight: 800, color: BRAND.muted }}>{data.footerText}</div>
     </SafeZoneContainer>
   );
 };
@@ -346,7 +350,7 @@ const Slide5QualityOfLife: React.FC<{ data: ShortProps["slide5QualityOfLife"] }>
 
   return (
     <SafeZoneContainer>
-      <div style={{ fontSize: 24, fontWeight: 800, color: BRAND.cyan, letterSpacing: 2 }}>{data.eyebrow}</div>
+      <div style={{ fontSize: 28, fontWeight: 800, color: BRAND.cyan, letterSpacing: 2 }}>{data.eyebrow}</div>
       <div
         style={{
           opacity: pop,
@@ -354,16 +358,16 @@ const Slide5QualityOfLife: React.FC<{ data: ShortProps["slide5QualityOfLife"] }>
           background: `linear-gradient(135deg, ${BRAND.cyan}24 0%, ${BRAND.panel}e6 100%)`,
           border: `1px solid ${BRAND.cyan}66`,
           borderRadius: 28,
-          padding: "38px 34px"
+          padding: "46px 40px"
         }}
       >
-        <div style={{ fontSize: 24, fontWeight: 800, color: BRAND.mint, letterSpacing: 1.5 }}>{data.tag}</div>
-        <div style={{ fontSize: 46, fontWeight: 900, lineHeight: 1.12, marginTop: 12, color: BRAND.paper }}>
+        <div style={{ fontSize: 28, fontWeight: 800, color: BRAND.mint, letterSpacing: 1.5 }}>{data.tag}</div>
+        <div style={{ fontSize: 56, fontWeight: 900, lineHeight: 1.12, marginTop: 14, color: BRAND.paper }}>
           {data.title}
         </div>
-        <div style={{ fontSize: 28, color: BRAND.muted, marginTop: 18, lineHeight: 1.35 }}>{data.description}</div>
+        <div style={{ fontSize: 34, color: BRAND.muted, marginTop: 20, lineHeight: 1.35 }}>{data.description}</div>
       </div>
-      <div style={{ fontSize: 30, fontWeight: 900, color: BRAND.paper }}>{data.footerText}</div>
+      <div style={{ fontSize: 36, fontWeight: 900, color: BRAND.paper }}>{data.footerText}</div>
     </SafeZoneContainer>
   );
 };
@@ -376,7 +380,7 @@ const Slide6Bridge: React.FC<{ data: ShortProps["slide6Bridge"] }> = ({ data }) 
 
   return (
     <SafeZoneContainer>
-      <div style={{ fontSize: 24, fontWeight: 800, color: BRAND.gold, letterSpacing: 2.5 }}>{data.eyebrow}</div>
+      <div style={{ fontSize: 28, fontWeight: 800, color: BRAND.gold, letterSpacing: 2.5 }}>{data.eyebrow}</div>
 
       <div
         style={{
@@ -384,22 +388,22 @@ const Slide6Bridge: React.FC<{ data: ShortProps["slide6Bridge"] }> = ({ data }) 
           background: `linear-gradient(135deg, ${BRAND.cyan}29 0%, ${BRAND.panel}eb 100%)`,
           border: `2px solid ${BRAND.cyan}`,
           borderRadius: 30,
-          padding: "40px 34px",
+          padding: "48px 40px",
           boxShadow: `0 0 60px ${BRAND.cyan}40`
         }}
       >
-        <div style={{ fontSize: 48, fontWeight: 900, lineHeight: 1.08, color: BRAND.paper }}>{data.title}</div>
-        <div style={{ fontSize: 28, color: BRAND.muted, marginTop: 18, lineHeight: 1.35 }}>{data.description}</div>
+        <div style={{ fontSize: 58, fontWeight: 900, lineHeight: 1.08, color: BRAND.paper }}>{data.title}</div>
+        <div style={{ fontSize: 34, color: BRAND.muted, marginTop: 20, lineHeight: 1.35 }}>{data.description}</div>
       </div>
 
-      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 16 }}>
+      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 22 }}>
         <div
           style={{
             background: `${BRAND.mint}29`,
             border: `2px solid ${BRAND.mint}`,
             borderRadius: 999,
-            padding: "12px 28px",
-            fontSize: 26,
+            padding: "16px 36px",
+            fontSize: 32,
             fontWeight: 800,
             letterSpacing: 1.2,
             color: BRAND.mint
@@ -408,40 +412,59 @@ const Slide6Bridge: React.FC<{ data: ShortProps["slide6Bridge"] }> = ({ data }) 
           {data.likeSubscribeText}
         </div>
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", transform: `translateY(${bounce}px)` }}>
-          <div style={{ fontSize: 28, fontWeight: 900, color: BRAND.cyan, letterSpacing: 1.5 }}>{data.ctaText}</div>
-          <div style={{ fontSize: 52, fontWeight: 900, color: BRAND.cyan, lineHeight: 1 }}>&#8595; &#8595; &#8595;</div>
+          <div style={{ fontSize: 34, fontWeight: 900, color: BRAND.cyan, letterSpacing: 1.5 }}>{data.ctaText}</div>
+          <div style={{ fontSize: 60, fontWeight: 900, color: BRAND.cyan, lineHeight: 1 }}>&#8595; &#8595; &#8595;</div>
         </div>
       </div>
     </SafeZoneContainer>
   );
 };
 
-export const ConferenceHypeShort: React.FC<ShortProps> = (props) => {
-  const { durationInFrames } = useVideoConfig();
-  const slide6Duration = Math.max(180, durationInFrames - 1320);
+// Small trailing silence after each slide's own narration ends but before
+// the next slide's audio starts, baked into slideDurationsFrames by
+// render_short.py -- this component just trusts whatever duration it's
+// given per slide and plays that slide's own narration clip inside it.
+function cumulativeOffsets(durations: readonly number[]): number[] {
+  const offsets: number[] = [];
+  let total = 0;
+  for (const duration of durations) {
+    offsets.push(total);
+    total += duration;
+  }
+  return offsets;
+}
+
+export const ConferenceHypeShort: React.FC<ShortRenderProps> = (props) => {
+  const [d1, d2, d3, d4, d5, d6] = props.slideDurationsFrames;
+  const [f1, f2, f3, f4, f5, f6] = cumulativeOffsets(props.slideDurationsFrames);
 
   return (
     <AbsoluteFill>
       <GridBackground />
-      <Audio src={staticFile("vo.mp3")} volume={1.0} />
       <Audio src={staticFile("sfx.wav")} volume={0.65} />
 
-      <Sequence from={0} durationInFrames={180}>
+      <Sequence from={f1} durationInFrames={d1}>
+        <Audio src={staticFile("vo_slide1.mp3")} volume={1.0} />
         <Slide1Hook data={props.slide1Hook} />
       </Sequence>
-      <Sequence from={180} durationInFrames={300}>
+      <Sequence from={f2} durationInFrames={d2}>
+        <Audio src={staticFile("vo_slide2.mp3")} volume={1.0} />
         <Slide2Chart data={props.slide2Chart} />
       </Sequence>
-      <Sequence from={480} durationInFrames={300}>
+      <Sequence from={f3} durationInFrames={d3}>
+        <Audio src={staticFile("vo_slide3.mp3")} volume={1.0} />
         <Slide3Mechanism data={props.slide3Mechanism} />
       </Sequence>
-      <Sequence from={780} durationInFrames={300}>
+      <Sequence from={f4} durationInFrames={d4}>
+        <Audio src={staticFile("vo_slide4.mp3")} volume={1.0} />
         <Slide4ClinicalStakes data={props.slide4ClinicalStakes} />
       </Sequence>
-      <Sequence from={1080} durationInFrames={240}>
+      <Sequence from={f5} durationInFrames={d5}>
+        <Audio src={staticFile("vo_slide5.mp3")} volume={1.0} />
         <Slide5QualityOfLife data={props.slide5QualityOfLife} />
       </Sequence>
-      <Sequence from={1320} durationInFrames={slide6Duration}>
+      <Sequence from={f6} durationInFrames={d6}>
+        <Audio src={staticFile("vo_slide6.mp3")} volume={1.0} />
         <Slide6Bridge data={props.slide6Bridge} />
       </Sequence>
     </AbsoluteFill>
