@@ -6,9 +6,11 @@ import { YoutubeFrame } from "@/components/YoutubeFrame";
 type Props = {
   streamState: StreamState;
   currentCard?: PublicBroadcastCard;
+  /** Title of the channel video shown when /live is not using the station. */
+  videoTitle?: string;
 };
 
-export function PublicPlayer({ streamState, currentCard }: Props) {
+export function PublicPlayer({ streamState, currentCard, videoTitle }: Props) {
   const audioStreamUrl = process.env.NEXT_PUBLIC_AUDIO_STREAM_URL;
   const youtubeEmbedEnabled =
     process.env.YOUTUBE_EMBED_ENABLED === "true";
@@ -180,11 +182,13 @@ export function PublicPlayer({ streamState, currentCard }: Props) {
               Current topic
             </div>
             <h3 className="mt-1 text-lg font-black leading-tight text-ink md:text-xl xl:text-2xl">
-              {currentCard?.title ?? "Awaiting first live topic"}
+              {currentCard?.title ?? videoTitle ?? "Awaiting first live topic"}
             </h3>
             <p className="mt-2 text-sm leading-6 text-ink/70">
               {currentCard?.summary ??
-                "Commentary topics will appear here as the stream comes online."}
+                (videoTitle
+                  ? "Streaming live on the ConferenceHype YouTube channel now."
+                  : "Commentary topics will appear here as the stream comes online.")}
             </p>
           </>
         ) : (
@@ -193,7 +197,9 @@ export function PublicPlayer({ streamState, currentCard }: Props) {
               Latest broadcast
             </div>
             <h3 className="mt-1 text-lg font-black leading-tight text-ink md:text-xl xl:text-2xl">
-              {isYoutubeComplete
+              {videoTitle
+                ? videoTitle
+                : isYoutubeComplete
                 ? "Latest broadcast available"
                 : isYoutubeQueued
                   ? "Latest broadcast available"

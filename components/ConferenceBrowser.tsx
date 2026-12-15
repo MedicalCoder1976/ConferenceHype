@@ -81,7 +81,9 @@ export function ConferenceBrowser({
     <section className="px-4 py-6 sm:px-5 md:px-8">
       <div className="mx-auto max-w-7xl">
         <div role="tablist" aria-label="Field" className="flex gap-1 overflow-x-auto border-b border-ink/15">
-          {CONFERENCE_FIELDS.map((field) => {
+          {/* Fields with no conferences yet are hidden: four "soon" tabs read as a
+              dead site (Muse review, Dec 13 2026). They reappear once seeded. */}
+          {CONFERENCE_FIELDS.filter((field) => (fieldCounts.get(field.key) ?? 0) > 0 || filters.field === field.key).map((field) => {
             const count = fieldCounts.get(field.key) ?? 0;
             const active = filters.field === field.key;
             return (
@@ -95,7 +97,7 @@ export function ConferenceBrowser({
                 }`}
               >
                 {field.label}
-                <span className="ml-2 text-[11px] font-bold text-ink/45">{count > 0 ? count : "soon"}</span>
+                <span className="ml-2 text-[11px] font-bold text-ink/45">{count}</span>
               </button>
             );
           })}

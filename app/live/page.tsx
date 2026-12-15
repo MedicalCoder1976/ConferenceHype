@@ -3,6 +3,7 @@ import { PublicPlayer } from "@/components/PublicPlayer";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { StationBoundaryRefresh } from "@/components/StationBoundaryRefresh";
 import { getPublicBroadcastContext } from "@/lib/data";
+import { getChannelNow } from "@/lib/youtube/channelNow";
 import { monitoredSocialTags } from "@/lib/sources/registry";
 
 export const dynamic = "force-dynamic";
@@ -13,7 +14,20 @@ export const metadata: Metadata = {
 };
 
 export default async function LivePage() {
-  const broadcast = await getPublicBroadcastContext();
+  const [broadcast, channelNow] = await Promise.all([getPublicBroadcastContext(), getChannelNow()]);
+  // The old hourly station only wins while it is genuinely on air. Otherwise
+  // show what the channel is streaming now (marathons run from GitHub Actions
+  // and never write stream_state), else its newest upload. Never a stale id.
+  const stationLive = broadcast.streamState.youtubeStatus === "live";
+  const useChannel = !stationLive && channelNow !== null;
+  const streamState = useChannel
+    ? {
+        ...broadcast.streamState,
+        youtubeVideoId: channelNow.videoId,
+        youtubeUrl: `https://www.youtube.com/watch?v=${channelNow.videoId}`,
+        youtubeStatus: channelNow.live ? ("live" as const) : ("completed" as const)
+      }
+    : broadcast.streamState;
 
   return (
     <main className="min-h-screen">
@@ -58,14 +72,15 @@ export default async function LivePage() {
           </div>
           <div id="player" className="order-1 scroll-mt-3 xl:order-2 xl:sticky xl:top-6">
             <PublicPlayer
-              streamState={broadcast.streamState}
-              currentCard={broadcast.currentCard}
+              streamState={streamState}
+              currentCard={useChannel ? undefined : broadcast.currentCard}
+              videoTitle={useChannel ? channelNow.title : undefined}
             />
           </div>
         </div>
       </section>
 
-      {broadcast.cards.length > 0 ? (
+      {!useChannel && broadcast.cards.length > 0 ? (
         <section className="border-b border-ink/10 bg-white px-4 py-7 sm:px-5 md:px-8">
         <div className="mx-auto max-w-7xl">
           <div className="flex flex-wrap items-end justify-between gap-3">

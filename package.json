@@ -10,6 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test:narration-only": "tsx scripts/verify-narration-only.ts",
     "test:guards": "tsx scripts/verify-broadcast-guards.ts",
+    "test:muse-fixes": "tsx scripts/verify-muse-fixes.ts",
+    "check:x-posts": "tsx scripts/check-x-posts.ts",
     "test:story-publish": "tsx scripts/verify-story-publish.ts",
     "test:five-things": "tsx scripts/verify-five-things.ts",
     "test:meeting-watch": "tsx scripts/verify-meeting-watch-five-news.ts",

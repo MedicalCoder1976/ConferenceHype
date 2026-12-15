@@ -54,6 +54,7 @@ echo "${#LOCAL[@]} videos available locally (own renders); the rest come from Yo
 TOTAL=0
 ADDED=0
 declare -A USED=()
+declare -A USED_TITLE=()   # same title, different upload: air it once
 YT_FAILS=0        # consecutive YouTube download failures
 YT_GIVE_UP=3      # after this many in a row, YouTube is blocking us: stop trying
 
@@ -62,6 +63,8 @@ YT_GIVE_UP=3      # after this many in a row, YouTube is blocking us: stop tryin
 add_video() {
   local ORDER="$1" VIDEO_ID="$2" TITLE="$3" RAW="" OUT DUR
   [ -n "${USED[$VIDEO_ID]:-}" ] && return 1
+  local TITLE_KEY; TITLE_KEY="$(printf '%s' "$TITLE" | tr '[:upper:]' '[:lower:]' | tr -cs 'a-z0-9' ' ' | sed 's/^ *//;s/ *$//')"
+  [ -n "$TITLE_KEY" ] && [ -n "${USED_TITLE[$TITLE_KEY]:-}" ] && { echo "Skipping $VIDEO_ID: same title already in this block"; return 1; }
   echo "::group::[$ORDER] $TITLE ($VIDEO_ID)"
   if [ -n "${LOCAL[$VIDEO_ID]:-}" ]; then
     RAW="${LOCAL[$VIDEO_ID]}"; echo "Using the original render from this repo's artifacts"
@@ -97,6 +100,7 @@ add_video() {
     echo "Skipping $VIDEO_ID: would overrun the block"; rm -f "$OUT"; echo "::endgroup::"; return 1
   fi
   TOTAL=$((TOTAL + DUR)); ADDED=$((ADDED + 1)); USED[$VIDEO_ID]=1
+  [ -n "$TITLE_KEY" ] && USED_TITLE[$TITLE_KEY]=1
   echo "file '$(realpath "$OUT")'" >> "$WORK/concat.txt"
   printf '%s\t%s\t%s\t%s\n' "$ORDER" "$VIDEO_ID" "$DUR" "$TITLE" >> "$WORK/lineup.tsv"
   echo "OK: ${DUR}s, running total ${TOTAL}s"

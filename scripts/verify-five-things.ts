@@ -9,6 +9,8 @@ import { fiveThingsPublishInputSchema, parsePreparedFiveThings, preparedFiveThin
 import { buildFiveThingsDisclaimer } from "@/lib/story/fiveThingsDisclaimer";
 import { buildMeetingWatchMetadata } from "@/lib/youtube/meetingWatchMetadata";
 import { normalizeYoutubeDescription, normalizeYoutubeTitle, YOUTUBE_CHANGE_NOTICE } from "@/lib/youtube/uploadBroadcastVideo";
+import { youtubeDescriptionFooter } from "@/lib/site/socialLinks";
+const LINKS = youtubeDescriptionFooter().join("\n");
 
 const paragraph = "A randomized clinical study reports a meaningful result for patient care. The investigators describe the population, intervention, comparator, outcome, safety findings, and follow-up. Clinicians should interpret the effect size alongside eligibility criteria and study limitations before changing practice. The primary source provides the complete methods and results for independent review.";
 const writeup = `INTRO:\nThese developments were selected for practicing cardiologists reviewing today's evidence.\n\n${Array.from({ length: 5 }, (_, index) => `${index + 1}. ${["TAVR outcomes", "LDL lowering", "Heart failure therapy", "Atrial fibrillation", "Hypertension guidance"][index]}\nWhat happened: ${paragraph}\nKey evidence: ${paragraph}\nPrimary source URL: https://example.com/source-${index + 1}`).join("\n\n")}`;
@@ -79,10 +81,15 @@ assert.match(gynecologicDisclaimer.text, /Genomic profiling and molecular testin
 assert.equal(normalizeYoutubeTitle("Beta-blockers after MI with LVEF >40%"), "Beta-blockers after MI with LVEF greater than 40%");
 assert.equal(normalizeYoutubeDescription("LDL-C <55 mg/dL and LVEF >40%"), `LDL-C less than 55 mg/dL and LVEF greater than 40%
 
+${LINKS}
+
 ${YOUTUBE_CHANGE_NOTICE}`);
 // The change notice is always last, never duplicated on a metadata re-update,
 // and survives truncation of an over-long description.
+// The site/X/subscribe links sit just above it, also exactly once.
 assert.equal(normalizeYoutubeDescription(normalizeYoutubeDescription("Body text.")), `Body text.
+
+${LINKS}
 
 ${YOUTUBE_CHANGE_NOTICE}`);
 assert.ok(normalizeYoutubeDescription("Evidence 😀 ".repeat(1000)).endsWith(YOUTUBE_CHANGE_NOTICE));

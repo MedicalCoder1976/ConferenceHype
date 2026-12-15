@@ -55,7 +55,7 @@ Segment file format (keep every field; only `narrative`, the `grok` block and `s
 
 When each broadcast block goes on air, the broadcast workflow commits one file
 with the block's YouTube watch link, its air time in Eastern time, what airs, and
-two draft posts. `x_broadcast_url` starts as `null`: the X broadcast is created in
+one draft post and the exact `x_broadcast_title`. `x_broadcast_url` starts as `null`: the X broadcast is created in
 X Media Studio, so the user (or Grok) pastes its link there. Grok writes what it
 scheduled into the `grok` block:
 
@@ -116,10 +116,16 @@ Read `grok/README.md` there first for the file formats.
    the live X broadcast on @conferencehype), the air time and what airs.
    Broadcast day numbers: Fri Dec 11 is Day 1, Sat Dec 12 Day 2, Sun Dec 13 Day 3, Mon Dec 14 Day 4,
    Tue Dec 15 Day 5 (the YouTube event titles use these).
-2. Schedule 2 posts per block from @conferencehype on X: one at the start of the block and one
-   at the halfway point. Use the YouTube link, and the X broadcast link when it is known.
-   Base the text on that day's meeting news and the segments airing. Each post must be
-   under 280 characters.
+2. Schedule ONE post per block from @conferencehype on X, at the start of the block. Use the
+   YouTube link, and the X broadcast link when it is known. Never post a second "live now" or
+   "still streaming" post for the same block. Base the text on that day's meeting news and the
+   segments airing. Each post must be under 280 characters (a link counts as 23).
+   - Name the X broadcast with `x_broadcast_title`, copied exactly.
+   - A post that links one video must lead with THAT video's own headline: the drug, trial or
+     company in the post must be the one in the video title. Never rotate different headlines
+     onto the same video, and never attach one company's video to another company's news.
+   - Before scheduling, run `npx tsx scripts/check-x-posts.ts grok/x-posts/<date>/<block>.json`.
+     Do not schedule anything it rejects.
 3. Tag at most two of these accounts per post: @ASH_hematology (every post), @BloodJournal,
    @EHA_Hematology, @HemOncToday. Use #ASH2026. Never tag individual physicians or patients.
 4. Same content rules as the scripts: conference coverage only, no patient advice.

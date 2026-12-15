@@ -30,9 +30,13 @@ const record = {
   // Filled in by the user or Grok: the Media Studio broadcast link for this block.
   x_broadcast_url: previous.x_broadcast_url ?? null,
   what_airs: summary,
+  // The exact title to give the X Media Studio broadcast. Copy it as is: a
+  // hand-typed title went out as "Day 4,| ConferenceHype" (Muse, Dec 14).
+  x_broadcast_title: title.replace(/ \| ConferenceHype$/, ""),
+  // ONE post per block (Muse, Dec 14: two near-identical "live" posts a minute
+  // apart read as spam). Run scripts/check-x-posts.ts before scheduling.
   draft_posts: [
-    `Live now: ${title.replace(/ \| ConferenceHype$/, "")}. ${summary ? `${summary}. ` : ""}Watch: ${youtube || "{youtube_watch_url}"} ${tags}`.slice(0, 280),
-    `Still streaming: the Hematology Marathon Broadcast from ASH 2026 in New Orleans. Watch on YouTube: ${youtube || "{youtube_watch_url}"} or on X: {x_broadcast_url} ${tags}`
+    `Live now on YouTube and X: ${title.replace(/ \| ConferenceHype$/, "")}. ${summary ? `${summary}. ` : ""}Watch: ${youtube || "{youtube_watch_url}"} ${tags}`.slice(0, 280)
   ],
   // Grok fills these in as it schedules and posts.
   grok: previous.grok ?? { status: "pending", scheduled_posts: [] },

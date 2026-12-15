@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { monitoredSocialTags } from "@/lib/sources/registry";
+import { X_PROFILE_URL, YOUTUBE_SUBSCRIBE_URL } from "@/lib/site/socialLinks";
 
 export function SiteHeader({ active }: { active?: "conferences" | "live" | "team" | "request" }) {
   const item = (key: typeof active, href: string, label: string) => (
     <Link
       href={href}
-      className={`px-2 py-2 text-[11px] font-black uppercase tracking-wide sm:px-3 sm:text-xs ${
+      className={`px-1.5 py-2 text-[11px] font-black uppercase tracking-wide sm:px-3 sm:text-xs ${
         active === key ? "bg-ink text-white" : "text-ink/70 hover:text-ink"
       }`}
     >
@@ -15,16 +16,33 @@ export function SiteHeader({ active }: { active?: "conferences" | "live" | "team
   return (
     <header className="border-b border-ink/10 bg-white/90 px-4 sm:px-5 md:px-8">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 py-3">
-        <Link href="/" className="shrink-0 text-lg font-black text-ink sm:text-xl">
+        <Link href="/" className="shrink-0 text-base font-black text-ink sm:text-xl">
           Conference<span className="text-broadcast">Hype</span>
         </Link>
-        <nav className="flex items-center gap-1">
+        <nav className="flex items-center gap-0.5 sm:gap-1">
           <span className="hidden sm:inline-flex">{item("conferences", "/", "Conferences")}</span>
           {item("live", "/live", "Live")}
-          {item("team", "/team", "Team")}
+          <span className="hidden sm:inline-flex">{item("team", "/team", "Team")}</span>
+          <a
+            href={YOUTUBE_SUBSCRIBE_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="px-1.5 py-2 text-[11px] font-black uppercase tracking-wide text-ink/70 hover:text-ink sm:px-3 sm:text-xs"
+          >
+            YouTube
+          </a>
+          <a
+            href={X_PROFILE_URL}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="ConferenceHype on X"
+            className="hidden px-1.5 py-2 text-[11px] font-black uppercase tracking-wide text-ink/70 hover:text-ink sm:inline-flex sm:px-3 sm:text-xs"
+          >
+            X
+          </a>
           <Link
             href="/request-coverage"
-            className={`px-2 py-2 text-[11px] font-black uppercase tracking-wide sm:px-3 sm:text-xs ${
+            className={`px-1.5 py-2 text-[11px] font-black uppercase tracking-wide sm:px-3 sm:text-xs ${
               active === "request" ? "bg-ink text-white" : "bg-broadcast text-white"
             }`}
           >
@@ -70,14 +88,28 @@ export function SiteFooter() {
             scientific validation, legal advice, or financial advice.
           </p>
           <p>
-            Posts using {monitoredSocialTags.primaryHashtag},{" "}
-            {monitoredSocialTags.secondaryHashtag},{" "}
-            {monitoredSocialTags.conferenceHashtag}, or{" "}
+            Posts using {monitoredSocialTags.primaryHashtag} or tagging{" "}
             {monitoredSocialTags.botHandle} may be considered as topic
-            suggestions for the commentary stream.
+            suggestions for coverage.
           </p>
         </div>
         <div className="mt-5 flex flex-wrap gap-2">
+          <a
+            href={YOUTUBE_SUBSCRIBE_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex bg-broadcast px-4 py-2 text-sm font-bold text-white"
+          >
+            Subscribe on YouTube
+          </a>
+          <a
+            href={X_PROFILE_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex border border-white/40 px-4 py-2 text-sm font-bold text-white hover:border-white"
+          >
+            Follow on X
+          </a>
           <Link
             href="/team"
             className="inline-flex border border-white/40 px-4 py-2 text-sm font-bold text-white hover:border-white"

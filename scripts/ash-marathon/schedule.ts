@@ -139,3 +139,53 @@ export function allocateDays(catalog: PlaylistItem[], days = MEETING_DAYS): Play
     };
   });
 }
+
+/**
+ * ASH 2026 opened Sat Dec 12 (00:00 New Orleans = 06:00 UTC). ASH videos
+ * published before then are previews: their slides carry pre-meeting dates
+ * ("November 30, 2026") and their narration is in preview tense ("to be
+ * presented on..."). Muse (Dec 14) watched them air on Day 4 as if new.
+ */
+export const MEETING_START_ISO = "2026-12-12T06:00:00Z";
+/** This meeting's own coverage only: an "ASH 2025 Highlights" recap is not a preview. */
+const PREVIEW_ERA_TITLE = new RegExp(`\\bASH ${MEETING_START_ISO.slice(0, 4)}\\b`, "i");
+
+export type LineupFilter = {
+  /** Air date of the block (YYYY-MM-DD). Previews are dropped from the meeting's first day on. */
+  date: string;
+  meetingStartIso?: string;
+  /** Hematology-only blocks: titles must match this (case-insensitive) ... */
+  includeRegex?: string;
+  /** ... and must not match this. */
+  excludeRegex?: string;
+};
+
+export function normalizedTitle(title: string) {
+  return title.toLowerCase().replace(/\(replay\)/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+}
+
+/**
+ * What a block may air: no video twice (by id or by title -- the channel has
+ * several uploads named "JOURNAL CLUB | Hematologists | Blood: Chronic
+ * Lymphocytic Leukemia"), no pre-meeting previews once the meeting is on, and
+ * on hematology-only days nothing outside hematology (a SABCS breast-surgery
+ * update and a CTAD Alzheimer's update were listed in the Day 4 morning).
+ */
+export function cleanLineup<T extends { video_id: string; title: string; published_at?: string }>(items: T[], filter: LineupFilter): T[] {
+  const start = filter.meetingStartIso ?? MEETING_START_ISO;
+  const meetingOn = filter.date >= start.slice(0, 10);
+  const include = filter.includeRegex ? new RegExp(filter.includeRegex, "i") : null;
+  const exclude = filter.excludeRegex ? new RegExp(filter.excludeRegex, "i") : null;
+  const ids = new Set<string>();
+  const titles = new Set<string>();
+  return items.filter((item) => {
+    const key = normalizedTitle(item.title);
+    if (ids.has(item.video_id) || titles.has(key)) return false;
+    if (meetingOn && PREVIEW_ERA_TITLE.test(item.title) && item.published_at && Date.parse(item.published_at) < Date.parse(start)) return false;
+    if (include && !include.test(item.title)) return false;
+    if (exclude && exclude.test(item.title)) return false;
+    ids.add(item.video_id);
+    titles.add(key);
+    return true;
+  });
+}

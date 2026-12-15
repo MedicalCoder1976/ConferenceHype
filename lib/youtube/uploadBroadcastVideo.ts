@@ -1,4 +1,5 @@
 import { createReadStream, statSync } from "node:fs";
+import { youtubeDescriptionFooter } from "@/lib/site/socialLinks";
 import { Readable } from "node:stream";
 
 const YOUTUBE_TITLE_MAX_LENGTH = 100;
@@ -57,17 +58,25 @@ export function normalizeYoutubeTitle(value: string) {
 export const YOUTUBE_CHANGE_NOTICE =
   "Information can change at any time: trial results, regulatory decisions and conference details may be updated after this video was published. Check the original sources for the latest.";
 
+// Muse review (Dec 13 2026): descriptions never linked to the site or X, so a
+// viewer had no way back to us. The same links go on every upload and
+// metadata update, here, after truncation and before the change notice.
+const YOUTUBE_LINKS_FOOTER = youtubeDescriptionFooter();
+
 export function normalizeYoutubeDescription(value: string) {
-  const description = removeViewerGroundingLabels(value.split(YOUTUBE_CHANGE_NOTICE).join(""))
+  let body = value.split(YOUTUBE_CHANGE_NOTICE).join("");
+  for (const line of YOUTUBE_LINKS_FOOTER) body = body.split(line).join("");
+  const description = removeViewerGroundingLabels(body)
     .replace(/[ \t]*<[ \t]*/g, " less than ")
     .replace(/[ \t]*>[ \t]*/g, " greater than ")
     .replace(/[ \t]{2,}/g, " ")
+    .replace(/[ \t]+\n/g, "\n")
     .replace(/\n{3,}/g, "\n\n")
     .trim();
-  const notice = `\n\n${YOUTUBE_CHANGE_NOTICE}`;
+  const tail = `\n\n${YOUTUBE_LINKS_FOOTER.join("\n")}\n\n${YOUTUBE_CHANGE_NOTICE}`;
   const encoder = new TextEncoder();
-  const maxBodyBytes = YOUTUBE_DESCRIPTION_MAX_BYTES - encoder.encode(notice).length;
-  if (encoder.encode(description).length <= maxBodyBytes) return `${description}${notice}`;
+  const maxBodyBytes = YOUTUBE_DESCRIPTION_MAX_BYTES - encoder.encode(tail).length;
+  if (encoder.encode(description).length <= maxBodyBytes) return `${description}${tail}`;
 
   const suffix = "…";
   const availableBytes = maxBodyBytes - encoder.encode(suffix).length;
@@ -81,7 +90,7 @@ export function normalizeYoutubeDescription(value: string) {
   }
   const lastWhitespace = Math.max(prefix.lastIndexOf(" "), prefix.lastIndexOf("\n"));
   if (lastWhitespace >= Math.floor(prefix.length * 0.75)) prefix = prefix.slice(0, lastWhitespace);
-  return `${prefix.trimEnd()}${suffix}${notice}`;
+  return `${prefix.trimEnd()}${suffix}${tail}`;
 }
 
 // Replaces the old live-broadcast + RTMP pipeline: instead of streaming a

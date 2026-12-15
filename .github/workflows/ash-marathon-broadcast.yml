@@ -134,6 +134,10 @@ jobs:
         env:
           EVENT_TITLE: ${{ steps.block.outputs.title }}
           EVENT_START: ${{ steps.block.outputs.start }}
+          # The description lists what this block airs, cleaned the same way as the stream.
+          LINEUP: ${{ steps.block.outputs.lineup }}
+          FILL_TITLE_REGEX: ${{ steps.block.outputs.fill_regex }}
+          FILL_EXCLUDE_REGEX: ${{ steps.block.outputs.fill_exclude_regex }}
           # Auto-stop only when this block alone is the event; otherwise the
           # event's last block ends it (see "End the YouTube live event").
           AUTO_STOP: ${{ steps.block.outputs.ends_event == 'true' && steps.block.outputs.block != 'evening-2' && steps.block.outputs.program != 'true' && 'true' || 'false' }}
@@ -294,6 +298,12 @@ jobs:
                 echo "::warning::No $DAY lineup in $LIST; airing the day's lineup instead."; LIST="$PLAYLIST_PATH"; DAY="${{ steps.block.outputs.date }}"
               fi ;;
           esac
+          # No duplicates, no pre-meeting previews, hematology only (schedule.ts cleanLineup).
+          if npx tsx scripts/ash-marathon/clean-lineup.ts "$LIST" "$DAY" "$RUNNER_TEMP/clean-lineup.json" "${{ steps.block.outputs.date }}" | tee -a "$GITHUB_STEP_SUMMARY"; then
+            LIST="$RUNNER_TEMP/clean-lineup.json"
+          else
+            echo "::warning::Could not clean the lineup; airing it unchanged."
+          fi
           echo "Lineup: $DAY from $LIST" | tee -a "$GITHUB_STEP_SUMMARY"
           bash .github/scripts/ash-marathon-prepare.sh "$LIST" "$DAY" "$WORK_DIR"
         env:

@@ -3,7 +3,8 @@
 import assert from "node:assert/strict";
 import { blockTimes, BLOCKS, resolveBlock } from "./blocks";
 import { hasProgram } from "./programs";
-import { allocateDays, BLOCK_SECONDS, groupFor, orderCatalog, parseIsoDuration, type ChannelVideo } from "./schedule";
+import { HEMATOLOGY_TITLE_REGEX, NON_HEMATOLOGY_TITLE_REGEX } from "./blocks";
+import { allocateDays, BLOCK_SECONDS, cleanLineup, groupFor, orderCatalog, parseIsoDuration, type ChannelVideo } from "./schedule";
 
 const v = (id: string, title: string, minutes: number, publishedAt: string, extra: Partial<ChannelVideo> = {}): ChannelVideo => ({
   videoId: id.padEnd(11, "x"),
@@ -107,5 +108,29 @@ if (hasProgram("2026-12-12", "program-1")) {
 assert.equal(resolveBlock("morning", new Date("2026-12-12T14:55:00Z")).go, false, "under 10 min of air left");
 assert.equal(resolveBlock("afternoon", new Date("2026-12-12T14:00:00Z")).go, false, "too early to prepare");
 assert.equal(resolveBlock("morning", new Date("2026-12-16T09:00:00Z")).go, false, "after the meeting");
+
+// cleanLineup (Muse review, Dec 14): the Day 4 morning listed one CLL journal
+// club twice, a SABCS breast-surgery and a CTAD Alzheimer's update, and aired a
+// Nov 30 ASH preview with its baked-in date and preview tense.
+{
+  const item = (id: string, title: string, published_at: string) => ({ video_id: id, title, published_at });
+  const day4 = [
+    item("a1", "JOURNAL CLUB | Hematologists | Blood: Chronic Lymphocytic Leukemia - New Hematology Research", "2026-12-01T00:00:00Z"),
+    item("a2", "JOURNAL CLUB | Hematologists | Blood: Chronic Lymphocytic Leukemia - New Hematology Research", "2026-12-03T00:00:00Z"),
+    item("a3", "SABCS 2026 LIVE Update 23: Breast Surgery Skipped After Roche's Herceptin, Perjeta; Posnoc Misses", "2026-12-10T00:00:00Z"),
+    item("a4", "CTAD 2026 Update 1: Biogen Diranersen Tau Data After Phase 2 Miss, Leqembi 5-Year Results", "2026-12-02T00:00:00Z"),
+    item("a5", "ASH 2026 Myelofibrosis ABSTRACTS Update 21: Preview", "2026-11-30T15:00:00Z"),
+    item("a6", "ASH 2026 LIVE Update 53: Immix's NXC-201 CAR T Clears Disease Markers in 96% With AL Amyloidosis", "2026-12-14T23:34:00Z"),
+    item("a6", "ASH 2026 LIVE Update 53: Immix's NXC-201 CAR T Clears Disease Markers in 96% With AL Amyloidosis", "2026-12-14T23:34:00Z"),
+    item("a8", "ConferenceHype: ASH 2025 Highlights - Teclistamab, Epcoritamab & Myeloma Breakthroughs", "2026-11-01T00:00:00Z"),
+    item("a7", "Modern Management of Mantle Cell Lymphoma: What the Evidence Actually Supports", "2026-11-20T00:00:00Z")
+  ];
+  const kept = cleanLineup(day4, { date: "2026-12-14", includeRegex: HEMATOLOGY_TITLE_REGEX, excludeRegex: NON_HEMATOLOGY_TITLE_REGEX }).map((i) => i.video_id);
+  assert.deepEqual(kept, ["a1", "a6", "a8", "a7"], "no duplicate titles, no previews, no breast/Alzheimer's items");
+  // Before the meeting opens, previews are exactly what should air.
+  assert.ok(cleanLineup(day4, { date: "2026-12-11" }).some((i) => i.video_id === "a5"), "previews still air on the lead-in day");
+  // Without a hematology filter (Fri Dec 11) other specialties are allowed.
+  assert.ok(cleanLineup(day4, { date: "2026-12-11" }).some((i) => i.video_id === "a3"));
+}
 
 console.log("Hematology marathon playlist and schedule checks passed.");

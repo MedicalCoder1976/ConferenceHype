@@ -20,7 +20,9 @@
 //      `stream-status` mode: prints the STREAM_TITLE stream's streamStatus
 import { appendFile, readFile } from "node:fs/promises";
 import { BROADCAST_NAME } from "./blocks";
+import { cleanLineup } from "./schedule";
 
+import { youtubeDescriptionFooter } from "../../lib/site/socialLinks";
 const API = "https://www.googleapis.com/youtube/v3";
 // STREAM_TITLE / EVENT_COVERAGE let another marathon (e.g. the Breast Cancer
 // Marathon Broadcast) use its own ingest stream and wording on the same channel.
@@ -122,10 +124,33 @@ async function main() {
   if (!title) throw new Error("EVENT_TITLE is required.");
   const date = process.env.DAY_DATE ?? "";
   const autoStop = process.env.AUTO_STOP !== "false";
-  const playlist = JSON.parse(await readFile(process.env.PLAYLIST_PATH ?? "content/broadcasts/ash-2026-marathon/playlist.json", "utf8")) as {
-    days: { date: string; items: { order: number; title: string }[] }[];
-  };
-  const day = playlist.days.find((d) => d.date === date);
+  type LineupItem = { order: number; video_id: string; title: string; published_at?: string };
+  type LineupDoc = { days: { date: string; items: LineupItem[] }[] };
+  const playlist = JSON.parse(await readFile(process.env.PLAYLIST_PATH ?? "content/broadcasts/ash-2026-marathon/playlist.json", "utf8")) as LineupDoc;
+  // Muse (Dec 14): the description listed the whole-channel day plan (a
+  // breast-surgery and an Alzheimer's video, one CLL title twice), not what
+  // the block airs. Use the block's own lineup file when it has one, cleaned
+  // like the stream (schedule.ts cleanLineup).
+  const spec = process.env.LINEUP ?? "";
+  const fresh = spec === "newest-ash" || spec.startsWith("fresh:");
+  const fileSpec = spec.startsWith("file:") ? spec.slice(5) : spec.match(/tail=([^;]+)/)?.[1] ?? "";
+  let lineupItems: LineupItem[] = playlist.days.find((d) => d.date === date)?.items ?? [];
+  if (fileSpec.includes("#")) {
+    const [path, key] = fileSpec.split("#");
+    try {
+      const doc = JSON.parse(await readFile(path, "utf8")) as LineupDoc;
+      lineupItems = doc.days.find((d) => d.date === key)?.items ?? lineupItems;
+    } catch {
+      // keep the day plan
+    }
+  }
+  const cleaned = cleanLineup(lineupItems, {
+    date,
+    includeRegex: process.env.FILL_TITLE_REGEX || undefined,
+    excludeRegex: process.env.FILL_EXCLUDE_REGEX || undefined
+  });
+  const day = { items: cleaned.map((item, index) => ({ ...item, order: index + 1 })) };
+  const lineupIntro = fresh ? "The newest ASH 2026 LIVE update videos from this channel, then:" : "";
 
   // 1. Stream: reuse the Studio key if given, else our own named stream, else create one.
   const streams = await youtube<{ items?: LiveStream[] }>(token, "/liveStreams?part=id,snippet,cdn&mine=true&maxResults=50");
@@ -158,13 +183,16 @@ async function main() {
     (b) => b.snippet?.title === title && ["created", "ready", "testStarting", "testing", "liveStarting", "live"].includes(b.status?.lifeCycleStatus ?? "")
   );
   if (!broadcast) {
-    const lineup = (day?.items ?? []).map((item) => `${item.order}. ${item.title}`).join("\n");
+    const lineup = [lineupIntro, ...(day?.items ?? []).map((item) => `${item.order}. ${item.title}`)].filter(Boolean).join("\n");
     const description = [
       `${title.replace(/ \| ConferenceHype$/, "")}: ConferenceHype ${COVERAGE} coverage, back to back.`,
       "",
       lineup ? `Lineup:\n${lineup}` : "",
       "",
-      "ConferenceHype summarizes medical meeting news for clinicians. Educational only, not medical advice."
+      "ConferenceHype summarizes medical meeting news for clinicians. Educational only, not medical advice.",
+      "",
+      // Muse review (Dec 14 2026): the live description had no links or CTA.
+      ...youtubeDescriptionFooter()
     ]
       .filter((line, i, all) => line !== "" || all[i - 1] !== "")
       .join("\n")
