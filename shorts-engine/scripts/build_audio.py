@@ -13,6 +13,7 @@ import json
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 import numpy as np
@@ -23,6 +24,8 @@ RATE = "+6%"
 SAMPLE_RATE = 44100
 MIN_DURATION_SECONDS = 26.0
 TRAILING_BUFFER_SECONDS = 1.0
+TTS_MAX_ATTEMPTS = 4
+TTS_RETRY_BACKOFF_SECONDS = 5.0
 
 
 def synthesize_voiceover(text: str, out_path: Path) -> None:
@@ -32,10 +35,27 @@ def synthesize_voiceover(text: str, out_path: Path) -> None:
     edge_tts = shutil.which("edge-tts")
     if not edge_tts:
         raise RuntimeError("edge-tts is not installed or not on PATH. Run: pip install -r requirements.txt")
-    subprocess.run(
-        [edge_tts, "--voice", VOICE, "--rate", RATE, "--text", text, "--write-media", str(out_path)],
-        check=True
-    )
+
+    # edge-tts is an unofficial client around Microsoft Edge's TTS service and
+    # intermittently drops the connection before sending audio (seen on
+    # GitHub-hosted runner IPs) -- retry a few times with backoff before
+    # giving up, since a second attempt from the same process routinely
+    # succeeds.
+    last_error: subprocess.CalledProcessError | None = None
+    for attempt in range(1, TTS_MAX_ATTEMPTS + 1):
+        try:
+            subprocess.run(
+                [edge_tts, "--voice", VOICE, "--rate", RATE, "--text", text, "--write-media", str(out_path)],
+                check=True
+            )
+            return
+        except subprocess.CalledProcessError as error:
+            last_error = error
+            if attempt < TTS_MAX_ATTEMPTS:
+                wait_seconds = TTS_RETRY_BACKOFF_SECONDS * attempt
+                print(f"edge-tts attempt {attempt}/{TTS_MAX_ATTEMPTS} failed, retrying in {wait_seconds:.0f}s...", file=sys.stderr)
+                time.sleep(wait_seconds)
+    raise RuntimeError(f"edge-tts failed after {TTS_MAX_ATTEMPTS} attempts") from last_error
 
 
 def probe_duration_seconds(media_path: Path) -> float:
