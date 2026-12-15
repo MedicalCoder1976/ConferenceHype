@@ -1,0 +1,21 @@
+{
+  "schema": "conferencehype_x_post_links_v1",
+  "date": "2026-12-15",
+  "block": "program-1",
+  "event_title": "Hematology Marathon Broadcast #ASH2026 Day 5, Morning | ConferenceHype",
+  "airs_et": "Tue 10:00 AM - Tue 1:00 PM",
+  "starts_at_utc": "2026-12-15T15:00:00.000Z",
+  "ends_at_utc": "2026-12-15T18:00:00.000Z",
+  "youtube_watch_url": "https://www.youtube.com/watch?v=JJHVfYhGWTc",
+  "x_broadcast_url": null,
+  "what_airs": "A narrated program on the day's ASH 2026 abstracts and meeting news",
+  "x_broadcast_title": "Hematology Marathon Broadcast #ASH2026 Day 5, Morning",
+  "draft_posts": [
+    "Live now on YouTube and X: Hematology Marathon Broadcast #ASH2026 Day 5, Morning. A narrated program on the day's ASH 2026 abstracts and meeting news. Watch: https://www.youtube.com/watch?v=JJHVfYhGWTc #ASH2026 @ASH_hematology"
+  ],
+  "grok": {
+    "status": "pending",
+    "scheduled_posts": []
+  },
+  "written_at": "2026-12-15T13:11:29.064Z"
+}
