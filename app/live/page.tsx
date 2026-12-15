@@ -3,7 +3,7 @@ import { PublicPlayer } from "@/components/PublicPlayer";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { StationBoundaryRefresh } from "@/components/StationBoundaryRefresh";
 import { getPublicBroadcastContext } from "@/lib/data";
-import { getChannelNow } from "@/lib/youtube/channelNow";
+import { probeChannelNow } from "@/lib/youtube/channelNow";
 import { monitoredSocialTags } from "@/lib/sources/registry";
 
 export const dynamic = "force-dynamic";
@@ -14,7 +14,8 @@ export const metadata: Metadata = {
 };
 
 export default async function LivePage() {
-  const [broadcast, channelNow] = await Promise.all([getPublicBroadcastContext(), getChannelNow()]);
+  const [broadcast, probe] = await Promise.all([getPublicBroadcastContext(), probeChannelNow()]);
+  const channelNow = probe.result;
   // The old hourly station only wins while it is genuinely on air. Otherwise
   // show what the channel is streaming now (marathons run from GitHub Actions
   // and never write stream_state), else its newest upload. Never a stale id.
@@ -70,7 +71,7 @@ export default async function LivePage() {
               </a>
             </div>
           </div>
-          <div id="player" className="order-1 scroll-mt-3 xl:order-2 xl:sticky xl:top-6">
+          <div id="player" data-channel-now={probe.note} className="order-1 scroll-mt-3 xl:order-2 xl:sticky xl:top-6">
             <PublicPlayer
               streamState={streamState}
               currentCard={useChannel ? undefined : broadcast.currentCard}
