@@ -81,8 +81,58 @@ async function fetchText(url: string) {
   return { text: await response.text(), finalUrl: response.url };
 }
 
+// Each marathon block commits grok/x-posts/<ET date>/<block>.json to this
+// public repo ~2 h before it starts, with its YouTube link and exact window.
+// YouTube serves Vercel a sign-in page for /live, so this is the reliable
+// "what is on air" source. Read from GitHub so it needs no redeploy.
+const MARATHON_LINKS_BASE =
+  process.env.MARATHON_LINKS_BASE_URL ??
+  "https://raw.githubusercontent.com/MedicalCoder1976/ConferenceHype/main/grok/x-posts";
+const MARATHON_BLOCKS = ["morning", "afternoon", "evening-1", "evening-2", "program-1", "program-2"];
+
+type MarathonLinks = {
+  event_title?: string;
+  starts_at_utc?: string;
+  ends_at_utc?: string;
+  youtube_watch_url?: string | null;
+};
+
+function easternDate(ms: number) {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date(ms));
+}
+
+/** Picks the block on air at `nowMs`. Exported for scripts/verify-muse-fixes.ts. */
+export function pickOnAirBlock(blocks: MarathonLinks[], nowMs: number): ChannelNow | null {
+  for (const block of blocks) {
+    const start = Date.parse(block.starts_at_utc ?? "");
+    const end = Date.parse(block.ends_at_utc ?? "");
+    const videoId = block.youtube_watch_url?.match(/[?&]v=([A-Za-z0-9_-]{11})/)?.[1];
+    if (!videoId || !(start <= nowMs && nowMs < end)) continue;
+    return { videoId, title: block.event_title?.replace(/\s*\|\s*ConferenceHype\s*$/, ""), live: true };
+  }
+  return null;
+}
+
+export async function getMarathonOnAir(nowMs = Date.now()): Promise<ChannelNow | null> {
+  const dates = [...new Set([easternDate(nowMs), easternDate(nowMs - 86_400_000)])];
+  const urls = dates.flatMap((date) => MARATHON_BLOCKS.map((block) => `${MARATHON_LINKS_BASE}/${date}/${block}.json`));
+  const blocks = await Promise.all(
+    urls.map(async (url) => {
+      try {
+        const response = await fetch(url, { next: { revalidate: 60 }, signal: AbortSignal.timeout(4_000) });
+        return response.ok ? ((await response.json()) as MarathonLinks) : null;
+      } catch {
+        return null;
+      }
+    })
+  );
+  return pickOnAirBlock(blocks.filter((block): block is MarathonLinks => block !== null), nowMs);
+}
+
 export async function probeChannelNow(channelId = CONFERENCEHYPE_CHANNEL_ID): Promise<ChannelNowProbe> {
   let note = "";
+  const marathon = await getMarathonOnAir();
+  if (marathon) return { result: marathon, note: "marathon-links" };
   try {
     const { text, finalUrl } = await fetchText(`https://www.youtube.com/channel/${channelId}/live`);
     const live = parseChannelLivePage(text);

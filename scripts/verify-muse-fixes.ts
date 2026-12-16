@@ -2,7 +2,7 @@
 // detection, YouTube description links, and the X post gate's helpers.
 // Run: npx tsx scripts/verify-muse-fixes.ts
 import assert from "node:assert/strict";
-import { parseChannelFeed, parseChannelLivePage } from "@/lib/youtube/channelNow";
+import { parseChannelFeed, parseChannelLivePage, pickOnAirBlock } from "@/lib/youtube/channelNow";
 import { normalizeYoutubeDescription, YOUTUBE_CHANGE_NOTICE } from "@/lib/youtube/uploadBroadcastVideo";
 import { X_PROFILE_URL, youtubeDescriptionFooter } from "@/lib/site/socialLinks";
 import { nameTerms, updateNumber, xLength } from "./check-x-posts";
@@ -46,5 +46,22 @@ assert.deepEqual(
   ["truqap", "faslodex"]
 );
 assert.deepEqual([...nameTerms("SUO 2026 Update 3: 4-yr follow-up, 9-10 months, 50mg dose")], [], "measurements are not names");
+
+{
+  const block = {
+    event_title: "Hematology Marathon Broadcast #ASH2026 Day 5, Evening | ConferenceHype",
+    starts_at_utc: "2026-12-16T03:00:00.000Z",
+    ends_at_utc: "2026-12-16T06:00:00.000Z",
+    youtube_watch_url: "https://www.youtube.com/watch?v=MjfIshNAHb0"
+  };
+  const onAir = pickOnAirBlock([block], Date.parse("2026-12-16T04:00:00Z"));
+  if (onAir?.videoId !== "MjfIshNAHb0" || onAir.title !== "Hematology Marathon Broadcast #ASH2026 Day 5, Evening") {
+    throw new Error(`on-air block not picked: ${JSON.stringify(onAir)}`);
+  }
+  if (pickOnAirBlock([block], Date.parse("2026-12-16T06:00:00Z")) !== null) throw new Error("ended block still on air");
+  if (pickOnAirBlock([{ ...block, youtube_watch_url: null }], Date.parse("2026-12-16T04:00:00Z")) !== null) {
+    throw new Error("block without a YouTube link picked");
+  }
+}
 
 console.log("Muse fix checks passed.");
