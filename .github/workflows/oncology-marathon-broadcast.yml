@@ -2,7 +2,7 @@ name: Oncology marathon broadcast
 
 # Streams the Oncology Marathon Broadcast (ConferenceHype's ASCO 2026 and
 # ESMO 2026 / ESMO Asia / ESMO IO recap videos) live to the ConferenceHype
-# YouTube channel and X, around the clock from Wed Dec 16 2026 3 PM ET to
+# YouTube channel around the clock (and X in the X_BLOCKS windows) from Wed Dec 16 2026 3 PM ET to
 # Fri Dec 18 midnight ET, in 3-hour blocks (GitHub caps a job at 6 hours):
 #
 #   ET start   UTC start   cron firings (UTC, every 20 min, 2 h to 20 min before)
@@ -59,6 +59,9 @@ permissions:
 
 env:
   PLAYLIST_PATH: content/broadcasts/oncology-marathon/playlist.json
+  # Blocks that also stream to X (operator, Dec 16): 6 PM-midnight ET Wed and
+  # 3-9 AM ET Thu. Every other block is YouTube only. Keys are UTC starts.
+  X_BLOCKS: "2026-12-16T23 2026-12-17T02 2026-12-17T08 2026-12-17T11"
   BROADCAST_NAME: "Oncology Marathon Broadcast: ASCO & ESMO 2026 Recaps"
 
 jobs:
@@ -183,14 +186,19 @@ jobs:
           YT=""; XT=""
           if [ -n "${YT_URL}" ] && [ -n "${YT_KEY}" ]; then YT="${YT_URL%/}/${YT_KEY}"; else
             echo "::warning::YouTube live event setup failed (see the previous step); streaming to X only."; fi
-          if [ -n "${X_URL}" ] && [ -n "${X_KEY}" ]; then XT="${X_URL%/}/${X_KEY}"; else
-            echo "::warning::X_RTMP_URL / X_STREAM_KEY secrets are not set; streaming to YouTube only."; fi
+          case " ${X_BLOCKS} " in
+            *" ${KEY} "*)
+              if [ -n "${X_URL}" ] && [ -n "${X_KEY}" ]; then XT="${X_URL%/}/${X_KEY}"; else
+                echo "::warning::X_RTMP_URL / X_STREAM_KEY secrets are not set; streaming to YouTube only."; fi ;;
+            *) echo "Block ${KEY} is YouTube only (not in X_BLOCKS)." ;;
+          esac
           if [ -z "$YT" ] && [ -z "$XT" ]; then echo "::error::No stream target is available."; exit 1; fi
           [ -n "$YT" ] && echo "::add-mask::$YT"
           [ -n "$XT" ] && echo "::add-mask::$XT"
           { echo "go=true"; echo "youtube_target=$YT"; echo "x_target=$XT"; } >> "$GITHUB_OUTPUT"
         env:
           DRY_RUN: ${{ inputs.dry_run }}
+          KEY: ${{ steps.block.outputs.key }}
           YT_URL: ${{ steps.youtube.outputs.youtube_rtmp_url }}
           YT_KEY: ${{ steps.youtube.outputs.youtube_stream_key }}
           X_URL: ${{ secrets.X_RTMP_URL }}
