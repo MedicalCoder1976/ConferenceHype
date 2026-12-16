@@ -2,7 +2,8 @@
 // on air: the YouTube watch link, a slot for the X broadcast link, what airs,
 // and draft posts. Grok composes and schedules the final posts from it
 // (grok/README.md). Nothing here posts anything.
-// Env: BLOCK, DAY_DATE, EVENT_TITLE, START, END, YOUTUBE_WATCH_URL, LINEUP_SUMMARY
+// Env: BLOCK, DAY_DATE, EVENT_TITLE, START, END, YOUTUBE_WATCH_URL, LINEUP_SUMMARY,
+//      X_POST_TAGS (optional; default the ASH tags)
 import { mkdirSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
@@ -17,7 +18,7 @@ const et = (iso: string) => iso ? new Date(iso).toLocaleString("en-US", { timeZo
 const youtube = env("YOUTUBE_WATCH_URL");
 const title = env("EVENT_TITLE");
 const summary = env("LINEUP_SUMMARY");
-const tags = "#ASH2026 @ASH_hematology";
+const tags = env("X_POST_TAGS") || "#ASH2026 @ASH_hematology";
 const record = {
   schema: "conferencehype_x_post_links_v1",
   date,

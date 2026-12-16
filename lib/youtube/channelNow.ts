@@ -88,7 +88,11 @@ async function fetchText(url: string) {
 const MARATHON_LINKS_BASE =
   process.env.MARATHON_LINKS_BASE_URL ??
   "https://raw.githubusercontent.com/MedicalCoder1976/ConferenceHype/main/grok/x-posts";
-const MARATHON_BLOCKS = ["morning", "afternoon", "evening-1", "evening-2", "program-1", "program-2"];
+const MARATHON_BLOCKS = [
+  "morning", "afternoon", "evening-1", "evening-2", "program-1", "program-2",
+  // Oncology marathon (Dec 16-18 2026): oncology-<ET start hour>
+  ...["00", "03", "06", "09", "12", "15", "18", "21"].map((hour) => `oncology-${hour}`)
+];
 
 type MarathonLinks = {
   event_title?: string;

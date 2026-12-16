@@ -1,0 +1,269 @@
+name: Oncology marathon broadcast
+
+# Streams the Oncology Marathon Broadcast (ConferenceHype's ASCO 2026 and
+# ESMO 2026 / ESMO Asia / ESMO IO recap videos) live to the ConferenceHype
+# YouTube channel and X, around the clock from Wed Dec 16 2026 3 PM ET to
+# Fri Dec 18 midnight ET, in 3-hour blocks (GitHub caps a job at 6 hours):
+#
+#   ET start   UTC start   cron firings (UTC, every 20 min, 2 h to 20 min before)
+#   00:00      05:00       03,04
+#   03:00      08:00       06,07
+#   06:00      11:00       09,10
+#   09:00      14:00       12,13
+#   12:00      17:00       15,16
+#   15:00      20:00       18,19
+#   18:00      23:00       21,22
+#   21:00      02:00       00,01
+#
+# Lineups: content/broadcasts/oncology-marathon/playlist.json, one entry per
+# block keyed by its UTC start ("2026-12-16T20"); each block continues the
+# recap list where the previous block stopped, and loops its own lineup if
+# videos are missing. Each block is its own public YouTube event (auto-start,
+# auto-stop) on alternating ingest streams (A/B), so a hand-over is a fresh
+# connection. X: the X_RTMP_URL / X_STREAM_KEY source (free since the
+# Hematology marathon ended Dec 15); a broadcast must be live from that source
+# in Media Studio Producer for X viewers to see it.
+#
+# Reuses the Hematology marathon's scripts (.github/scripts/ash-marathon-*.sh,
+# scripts/ash-marathon/youtube-live.ts and x-post-links.ts).
+
+on:
+  workflow_dispatch:
+    inputs:
+      block:
+        description: "Block key (UTC start, e.g. 2026-12-16T20); it must be due (from 2.5 h before its start until 10 min before its end)"
+        required: true
+      dry_run:
+        description: "Test only: 2 videos, 60 s to a local file, nothing goes public"
+        type: boolean
+        default: false
+  schedule:
+    # One cron string per block slot: the slot is looked up from
+    # github.event.schedule, which is also its concurrency key.
+    - cron: "*/20 3,4 17-18 12 *"     # 00:00 ET
+    - cron: "*/20 6,7 17-18 12 *"     # 03:00 ET
+    - cron: "*/20 9,10 17-18 12 *"    # 06:00 ET
+    - cron: "*/20 12,13 17-18 12 *"   # 09:00 ET
+    - cron: "*/20 15,16 17-18 12 *"   # 12:00 ET
+    - cron: "*/20 18,19 16-18 12 *"   # 15:00 ET
+    - cron: "*/20 21,22 16-18 12 *"   # 18:00 ET
+    - cron: "*/20 0,1 17-19 12 *"     # 21:00 ET
+
+concurrency:
+  group: oncology-marathon-${{ github.event.schedule || inputs.block }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write # commit grok/x-posts/<date>/oncology-<HH>.json (read by /live)
+  actions: read
+
+env:
+  PLAYLIST_PATH: content/broadcasts/oncology-marathon/playlist.json
+  BROADCAST_NAME: "Oncology Marathon Broadcast: ASCO & ESMO 2026 Recaps"
+
+jobs:
+  broadcast:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    env:
+      WORK_DIR: ${{ github.workspace }}/../oncology-marathon-work
+      BLOCK_SECONDS: "10800"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: Resolve block
+        id: block
+        run: |
+          NOW=$(date -u +%s)
+          START=""
+          if [ -n "${INPUT_BLOCK}" ]; then
+            START=$(date -u -d "${INPUT_BLOCK:0:10} ${INPUT_BLOCK:11:2}:00" +%s)
+          else
+            case "${SCHEDULE}" in
+              "*/20 3,4 17-18 12 *") H=05 ;;
+              "*/20 6,7 17-18 12 *") H=08 ;;
+              "*/20 9,10 17-18 12 *") H=11 ;;
+              "*/20 12,13 17-18 12 *") H=14 ;;
+              "*/20 15,16 17-18 12 *") H=17 ;;
+              "*/20 18,19 16-18 12 *") H=20 ;;
+              "*/20 21,22 16-18 12 *") H=23 ;;
+              "*/20 0,1 17-19 12 *") H=02 ;;
+              *) echo "::error::Unknown schedule '${SCHEDULE}'"; exit 1 ;;
+            esac
+            for OFF in -1 0 1; do
+              D=$(date -u -d "@$((NOW + OFF * 86400))" +%F)
+              S=$(date -u -d "$D $H:00" +%s)
+              if [ "$NOW" -ge $((S - 9000)) ] && [ "$NOW" -lt $((S + BLOCK_SECONDS - 600)) ]; then START=$S; fi
+            done
+          fi
+          GO=false
+          if [ -n "$START" ]; then
+            END=$((START + BLOCK_SECONDS))
+            KEY=$(date -u -d "@$START" +%Y-%m-%dT%H)
+            LABEL=$(jq -r --arg k "$KEY" '.days[] | select(.date == $k) | .label' "$PLAYLIST_PATH")
+            if [ -z "$LABEL" ]; then
+              echo "::notice::No oncology block $KEY in $PLAYLIST_PATH (outside the marathon)."
+            elif [ "${DRY_RUN}" = "true" ] || { [ "$NOW" -ge $((START - 9000)) ] && [ "$NOW" -lt $((END - 600)) ]; }; then
+              GO=true
+            else
+              echo "::notice::Block $KEY is not due now."
+            fi
+          fi
+          {
+            echo "go=$GO"
+            if [ "$GO" = "true" ]; then
+              echo "key=$KEY"; echo "label=$LABEL"
+              echo "start_epoch=$START"; echo "end_epoch=$END"
+              echo "start=$(date -u -d "@$START" +%Y-%m-%dT%H:%M:%SZ)"; echo "end=$(date -u -d "@$END" +%Y-%m-%dT%H:%M:%SZ)"
+              echo "title=${BROADCAST_NAME} | ${LABEL} | ConferenceHype"
+              # Alternate ingest streams so back-to-back blocks never share one.
+              echo "variant=$([ $(( (START / BLOCK_SECONDS) % 2 )) -eq 0 ] && echo A || echo B)"
+              # /live reads grok/x-posts/<ET date>/oncology-<ET hour>.json (EST = UTC-5 all December)
+              echo "et_date=$(date -u -d "@$((START - 18000))" +%F)"
+              echo "et_block=oncology-$(date -u -d "@$((START - 18000))" +%H)"
+            fi
+          } | tee -a "$GITHUB_OUTPUT"
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
+          INPUT_BLOCK: ${{ inputs.block }}
+          DRY_RUN: ${{ inputs.dry_run }}
+
+      - name: Set up the block's YouTube live event
+        id: youtube
+        if: steps.block.outputs.go == 'true' && inputs.dry_run != true
+        continue-on-error: true
+        run: npx tsx scripts/ash-marathon/youtube-live.ts
+        env:
+          EVENT_TITLE: ${{ steps.block.outputs.title }}
+          EVENT_START: ${{ steps.block.outputs.start }}
+          AUTO_STOP: "true"
+          DAY_DATE: ${{ steps.block.outputs.key }}
+          STREAM_TITLE: ConferenceHype Oncology Marathon Broadcast
+          STREAM_VARIANT: ${{ steps.block.outputs.variant }}
+          EVENT_COVERAGE: ASCO 2026 and ESMO 2026 recap
+          YOUTUBE_OAUTH_CLIENT_ID: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID }}
+          YOUTUBE_OAUTH_CLIENT_SECRET: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET }}
+          YOUTUBE_OAUTH_REFRESH_TOKEN: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN }}
+
+      - name: Share the block's links for X posts
+        if: steps.block.outputs.go == 'true' && inputs.dry_run != true && steps.youtube.outputs.youtube_watch_url != ''
+        continue-on-error: true
+        timeout-minutes: 5
+        run: |
+          npx tsx scripts/ash-marathon/x-post-links.ts
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add grok/x-posts
+          git commit -m "Links for X posts: ${{ steps.block.outputs.et_date }} ${{ steps.block.outputs.et_block }}" || exit 0
+          for i in 1 2 3 4; do
+            git pull --rebase --quiet origin "${GITHUB_REF_NAME}" && git push --quiet origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep $((i * 5))
+          done
+          echo "::warning::Could not push the X post links"
+        env:
+          BLOCK: ${{ steps.block.outputs.et_block }}
+          DAY_DATE: ${{ steps.block.outputs.et_date }}
+          EVENT_TITLE: ${{ steps.block.outputs.title }}
+          START: ${{ steps.block.outputs.start }}
+          END: ${{ steps.block.outputs.end }}
+          YOUTUBE_WATCH_URL: ${{ steps.youtube.outputs.youtube_watch_url }}
+          LINEUP_SUMMARY: ASCO 2026 and ESMO 2026, ESMO Asia and ESMO IO recap videos
+          X_POST_TAGS: "#ESMO2026 #ASCO2026 @myESMO @ASCO"
+
+      - name: Resolve stream targets
+        id: targets
+        if: steps.block.outputs.go == 'true'
+        run: |
+          if [ "${DRY_RUN}" = "true" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          YT=""; XT=""
+          if [ -n "${YT_URL}" ] && [ -n "${YT_KEY}" ]; then YT="${YT_URL%/}/${YT_KEY}"; else
+            echo "::warning::YouTube live event setup failed (see the previous step); streaming to X only."; fi
+          if [ -n "${X_URL}" ] && [ -n "${X_KEY}" ]; then XT="${X_URL%/}/${X_KEY}"; else
+            echo "::warning::X_RTMP_URL / X_STREAM_KEY secrets are not set; streaming to YouTube only."; fi
+          if [ -z "$YT" ] && [ -z "$XT" ]; then echo "::error::No stream target is available."; exit 1; fi
+          [ -n "$YT" ] && echo "::add-mask::$YT"
+          [ -n "$XT" ] && echo "::add-mask::$XT"
+          { echo "go=true"; echo "youtube_target=$YT"; echo "x_target=$XT"; } >> "$GITHUB_OUTPUT"
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+          YT_URL: ${{ steps.youtube.outputs.youtube_rtmp_url }}
+          YT_KEY: ${{ steps.youtube.outputs.youtube_stream_key }}
+          X_URL: ${{ secrets.X_RTMP_URL }}
+          X_KEY: ${{ secrets.X_STREAM_KEY }}
+
+      - name: Install ffmpeg
+        if: steps.targets.outputs.go == 'true'
+        run: bash .github/scripts/install-ffmpeg.sh
+
+      - uses: denoland/setup-deno@v2
+        if: steps.targets.outputs.go == 'true'
+        with:
+          deno-version: v2.x
+
+      - name: Install yt-dlp
+        if: steps.targets.outputs.go == 'true'
+        run: |
+          if ! pipx install --force "yt-dlp[default]"; then
+            curl --fail --location --retry 3 -o "$RUNNER_TEMP/yt-dlp" https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp_linux
+            sudo install -m 0755 "$RUNNER_TEMP/yt-dlp" /usr/local/bin/yt-dlp
+          fi
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.local/bin:$PATH"
+          yt-dlp --version
+          if [ -n "${YTDLP_COOKIES}" ]; then
+            printf '%s\n' "${YTDLP_COOKIES}" > "$RUNNER_TEMP/yt-cookies.txt"
+            echo "YTDLP_COOKIES_FILE=$RUNNER_TEMP/yt-cookies.txt" >> "$GITHUB_ENV"
+          fi
+        env:
+          YTDLP_COOKIES: ${{ secrets.YTDLP_COOKIES }}
+
+      - name: Collect original renders from this repo's artifacts
+        if: steps.targets.outputs.go == 'true'
+        run: |
+          bash .github/scripts/ash-marathon-local-videos.sh "$PLAYLIST_PATH" "$WORK_DIR/local"
+          echo "LOCAL_INDEX=$WORK_DIR/local/index.tsv" >> "$GITHUB_ENV"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+
+      - name: Download and normalize the block's videos
+        if: steps.targets.outputs.go == 'true'
+        run: |
+          if [ "${DRY_RUN}" = "true" ]; then export MAX_ITEMS=2; fi
+          bash .github/scripts/ash-marathon-prepare.sh "$PLAYLIST_PATH" "${{ steps.block.outputs.key }}" "$WORK_DIR"
+          echo "PROGRAM_SECONDS=$(cat "$WORK_DIR/program_seconds")" >> "$GITHUB_ENV"
+          echo "${{ steps.block.outputs.label }}: $(wc -l < "$WORK_DIR/concat.txt") files, $(( $(cat "$WORK_DIR/program_seconds") / 60 )) min" | tee -a "$GITHUB_STEP_SUMMARY"
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+          LOOP_LINEUP: "1"
+          BROADCAST_LABEL: Oncology Marathon Broadcast
+
+      - name: Wait for the block start
+        if: steps.targets.outputs.go == 'true' && inputs.dry_run != true
+        run: |
+          # 3 s late, so the previous block's run has let go of X's ingest.
+          START=$(( ${{ steps.block.outputs.start_epoch }} + 3 ))
+          WAIT=$(( START - $(date -u +%s) ))
+          if [ "$WAIT" -gt 0 ]; then echo "On air at ${{ steps.block.outputs.start }}; waiting ${WAIT}s"; sleep "$WAIT"; else
+            echo "::warning::Ready $(( -WAIT / 60 )) min after the block start; going on air now until ${{ steps.block.outputs.end }}."; fi
+
+      - name: Stream until the block ends
+        if: steps.targets.outputs.go == 'true'
+        run: |
+          echo "Watch on YouTube: ${{ steps.youtube.outputs.youtube_watch_url }}" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "${DRY_RUN}" = "true" ]; then
+            export STREAM_DRY_RUN=1 STREAM_DRY_RUN_DIR="$RUNNER_TEMP/dry-run" STREAM_END_EPOCH=$(( $(date -u +%s) + 60 ))
+          fi
+          bash .github/scripts/ash-marathon-stream.sh "$WORK_DIR/concat.txt"
+          if [ "${DRY_RUN}" = "true" ]; then ls -la "$RUNNER_TEMP/dry-run"; ffprobe -v error -show_entries format=duration -of csv=p=0 "$RUNNER_TEMP/dry-run/youtube.flv"; fi
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+          STREAM_END_EPOCH: ${{ steps.block.outputs.end_epoch }}
+          YOUTUBE_RTMP_TARGET: ${{ steps.targets.outputs.youtube_target }}
+          X_RTMP_TARGET: ${{ steps.targets.outputs.x_target }}
