@@ -17,8 +17,8 @@ name: Oncology marathon broadcast
 #
 # Lineups: content/broadcasts/oncology-marathon/playlist.json, one entry per
 # block keyed by its UTC start ("2026-12-16T20"); each block continues the
-# recap list where the previous block stopped, and loops its own lineup if
-# videos are missing. Each block is its own public YouTube event (auto-start,
+# recap list where the previous block stopped; missing videos are filled
+# with the other recaps available as this repo's own renders, then replays. Each block is its own public YouTube event (auto-start,
 # auto-stop) on alternating ingest streams (A/B), so a hand-over is a fresh
 # connection. X: the X_RTMP_URL / X_STREAM_KEY source (free since the
 # Hematology marathon ended Dec 15); a broadcast must be live from that source
@@ -34,7 +34,7 @@ on:
         description: "Block key (UTC start, e.g. 2026-12-16T20); it must be due (from 2.5 h before its start until 10 min before its end)"
         required: true
       dry_run:
-        description: "Test only: 2 videos, 60 s to a local file, nothing goes public"
+        description: "Test only: prepare the whole block, then 60 s to a local file; nothing goes public"
         type: boolean
         default: false
   schedule:
@@ -243,13 +243,17 @@ jobs:
       - name: Download and normalize the block's videos
         if: steps.targets.outputs.go == 'true'
         run: |
-          if [ "${DRY_RUN}" = "true" ]; then export MAX_ITEMS=2; fi
           bash .github/scripts/ash-marathon-prepare.sh "$PLAYLIST_PATH" "${{ steps.block.outputs.key }}" "$WORK_DIR"
           echo "PROGRAM_SECONDS=$(cat "$WORK_DIR/program_seconds")" >> "$GITHUB_ENV"
           echo "${{ steps.block.outputs.label }}: $(wc -l < "$WORK_DIR/concat.txt") files, $(( $(cat "$WORK_DIR/program_seconds") / 60 )) min" | tee -a "$GITHUB_STEP_SUMMARY"
         env:
           DRY_RUN: ${{ inputs.dry_run }}
-          LOOP_LINEUP: "1"
+          # YouTube blocks downloads from GitHub's runners ("confirm you're not a
+          # bot"); after 3 failures the prepare script uses only this repo's own
+          # renders. Fill the block with the other recap renders (the catalog
+          # holds only the 50 recaps) and replay them, rather than loop a
+          # near-empty lineup. Only the last <5 min get the fallback slate.
+          FILL_TITLE_REGEX: "."
           BROADCAST_LABEL: Oncology Marathon Broadcast
 
       - name: Wait for the block start
