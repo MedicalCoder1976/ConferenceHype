@@ -27,19 +27,29 @@ const VIDEO_ID = /^[A-Za-z0-9_-]{11}$/;
 
 /** Parses the channel /live page. Exported for scripts/verify-channel-now.ts. */
 export function parseChannelLivePage(html: string): ChannelNow | null {
-  const at = html.indexOf('"videoDetails"');
-  if (at < 0) return null;
-  // "isLive":true appears in videoDetails only while the stream is on air;
-  // a scheduled (upcoming) stream also has videoDetails, so require it.
-  const details = html.slice(at, at + 20_000);
-  if (!/"isLive":true/.test(details)) return null;
-  // Prefer videoDetails' own id; the canonical link is not always served.
-  const videoId =
-    details.match(/"videoId":"([A-Za-z0-9_-]{11})"/)?.[1] ??
-    html.match(/<link rel="canonical" href="https:\/\/www\.youtube\.com\/watch\?v=([A-Za-z0-9_-]{11})"/)?.[1];
+  const canonical = html.match(/<link rel="canonical" href="https:\/\/www\.youtube\.com\/watch\?v=([A-Za-z0-9_-]{11})"/)?.[1];
+  const at = html.indexOf('"videoDetails":{"videoId"');
+  const details = at >= 0 ? html.slice(at, at + 3_000) : "";
+  // Signal 1: the player's videoDetails says "isLive":true (only while on air;
+  // a scheduled stream has videoDetails too, without it).
+  const playerLive = /"isLive":true/.test(details);
+  // Signal 2: the watch-page view counter reads "N watching now" and carries
+  // "isLive":true. A scheduled stream reads "N waiting" instead. YouTube sends
+  // some servers (Vercel's) a player without isLive, but this counter stays.
+  const counterLive = /"videoViewCountRenderer":\{"viewCount":\{(?:"runs":\[\{"text":"[^"]*watching[^"]*"\}\]|"simpleText":"[^"]*watching[^"]*")\},"isLive":true/.test(html);
+  if (!playerLive && !counterLive) return null;
+  const videoId = details.match(/"videoId":"([A-Za-z0-9_-]{11})"/)?.[1] ?? canonical;
   if (!videoId) return null;
-  const title = details.match(/"title":"((?:[^"\\]|\\.)*)"/)?.[1];
-  return { videoId, title: title ? decodeJsonString(title) : undefined, live: true };
+  const title =
+    details.match(/"title":"((?:[^"\\]|\\.)*)"/)?.[1] ??
+    html.match(/<meta name="title" content="([^"]*)"/)?.[1];
+  return { videoId, title: title ? decodeJsonString(decodeXml(title)) : undefined, live: true };
+}
+
+/** Short summary of a /live page for the hidden diagnostic on /live. */
+export function describeLivePage(html: string) {
+  const status = html.match(/"playabilityStatus":\{"status":"([A-Z_]+)"/)?.[1] ?? "none";
+  return `status=${status} details=${html.includes('"videoDetails":{"videoId"')} watching=${/watching now/.test(html)} waiting=${/\d+ waiting/.test(html)} len=${html.length}`;
 }
 
 /** Parses the uploads feed; skips marathon events, which may not have started. */
@@ -77,7 +87,7 @@ export async function probeChannelNow(channelId = CONFERENCEHYPE_CHANNEL_ID): Pr
     const { text, finalUrl } = await fetchText(`https://www.youtube.com/channel/${channelId}/live`);
     const live = parseChannelLivePage(text);
     if (live) return { result: live, note: "live-page" };
-    note = `live-page:none host=${new URL(finalUrl).host} len=${text.length} details=${text.includes('"videoDetails"')} isLive=${text.includes('"isLive":true')}`;
+    note = `live-page:none host=${new URL(finalUrl).host} ${describeLivePage(text)}`;
   } catch (error) {
     note = `live-page:error ${error instanceof Error ? error.message : "unknown"}`;
   }
