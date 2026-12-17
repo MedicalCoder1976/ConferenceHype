@@ -89,6 +89,22 @@ Keep each `audio.slideNText` to one or two short spoken sentences that
 actually describe what that specific slide shows on screen (slide 2's text
 should be the comparison, not a recap of slide 1's hook, etc.) -- the render
 pipeline sizes each slide's on-screen time to match its own clip's real
-spoken length automatically, so there's no fixed total word budget to hit
-anymore. A slide with very short narration still holds for a minimum ~2.2s
-so its entrance animation has time to play.
+spoken length automatically, so there's no fixed total slide-count budget to
+hit. A slide with very short narration still holds for a minimum ~2.2s so
+its entrance animation has time to play.
+
+There is a real total-length budget, though, and it's easy to blow past it:
+spoken numbers take far longer to say than they look as text ("81.5%" reads
+as five spoken words). The channel's first published Short used ~95 words
+across all six `slideNText` fields and rendered to **43 seconds** -- per
+YouTube Studio's own retention graph, that was too long for a cold-start
+Short with no subscriber base: average watch time was ~32% of the video,
+and 84% of its views came from YouTube search rather than the Shorts feed,
+meaning the algorithm never had a strong enough retention signal to test it
+against a colder audience. Trimming the same script to ~63 words (leading
+each slide straight with its number instead of any preamble, and keeping
+the slide 6 CTA to one short sentence) projects to ~29 seconds. Target
+**55-70 words total** across all six fields for something in the high-20s;
+re-measure against a real render rather than assuming, since the
+0.429-seconds-per-word figure above is calibrated from one video's actual
+data, not a guaranteed constant.
