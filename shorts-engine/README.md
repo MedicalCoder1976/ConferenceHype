@@ -7,10 +7,10 @@ Next.js app -- its own `package.json`, no shared imports -- so Chromium and
 Remotion's toolchain never touch the production app's dependency tree, and
 so nothing here can affect the live hourly/journal/Story broadcast pipeline.
 
-This directory only renders a video file. Uploading to YouTube is a separate,
-deliberately manual step in the main repo (`scripts/upload-short.ts`), which
-reuses the same production upload code every other ConferenceHype video goes
-through instead of re-implementing the YouTube API here.
+This directory only renders a video file. Uploading to YouTube is a separate
+step in the main repo (`scripts/upload-short.ts`), which reuses the same
+production upload code every other ConferenceHype video goes through instead
+of re-implementing the YouTube API here.
 
 ## Visual identity
 
@@ -74,7 +74,45 @@ after upload, set that manually in YouTube Studio using the
 `.github/workflows/youtube-shorts.yml` is `workflow_dispatch`-only (no
 `schedule:` trigger -- nothing posts on its own). From the Actions tab, run
 "YouTube Shorts (manual)", pick a content file, and it renders + uploads
-(private by default) using the repo's existing YouTube OAuth secrets.
+(private by default) using the repo's existing YouTube OAuth secrets. Use
+this for a specific hand-authored content file, e.g. when testing a change
+to the template itself.
+
+## Automated daily pipeline
+
+`scripts/generate-daily-shorts.ts` (in the main repo, not here, since it
+needs `lib/db.ts` and the LLM) runs on `.github/workflows/youtube-shorts-daily.yml`'s
+own schedule (roughly 3x/day) and does the selection + drafting work by
+itself:
+
+1. Queries `broadcast_writeouts` for recently-aired, successfully-delivered
+   broadcasts (`status: "queued"`, has a YouTube video id, within the last
+   30 hours) -- this covers every hourly/journal/marathon broadcast format,
+   not just one event.
+2. Flattens their real `cards` (the actual aired title/script/source for
+   each segment), skips music-transition cards and anything with risk
+   flags, and skips any card already turned into a Short before (tracked in
+   `content/_used-sources.json`, a plain committed ledger -- no database
+   schema change needed for this).
+3. Scores the rest with a cheap, deterministic heuristic (percentage/number
+   density, comparison language like "versus") -- no LLM cost for this
+   step -- and picks up to 3, preferring one per distinct source broadcast
+   so the day's 3 Shorts don't all link back to the same long-form video.
+4. For each pick, calls the same LLM pattern as `lib/generation/llm.ts`
+   with a prompt that embeds the exact `ShortProps` shape, a real worked
+   example, and the hard rules learned from the first published Short
+   (lead with the number, stay within the calibrated word budget, never
+   invent a fact not in the source, end with the exact disclaimer
+   sentence). The response is validated against a zod schema (duplicated
+   from `src/types.ts`, same reasoning as `src/brand.ts`'s color
+   duplication) before being accepted -- a draft that fails validation is
+   logged and skipped, not forced through, and stays eligible for the next
+   run since its source card is only added to the ledger on success.
+5. The workflow commits the accepted JSON files, then renders and uploads
+   each one -- **privately**, same safety valve as the manual workflow.
+   Nothing here is set to auto-publish; an operator still reviews each one
+   in YouTube Studio (and sets its "Related video" link, which the API
+   still can't do) before making it public.
 
 ## Writing a new Short
 

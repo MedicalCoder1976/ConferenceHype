@@ -44,6 +44,7 @@
     "youtube:refresh-token": "tsx scripts/refresh-youtube-oauth.ts",
     "youtube:check-oauth": "tsx scripts/check-youtube-oauth-health.ts",
     "shorts:upload": "tsx scripts/upload-short.ts",
+    "shorts:generate-daily": "tsx scripts/generate-daily-shorts.ts",
     "music:gap": "powershell.exe -ExecutionPolicy Bypass -File scripts\\generate-gap-music.ps1",
     "music:licensed-gaps": "powershell.exe -ExecutionPolicy Bypass -File scripts\\generate-licensed-gap-clips.ps1"
   },

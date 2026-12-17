@@ -1,0 +1,149 @@
+name: YouTube Shorts (daily automated)
+
+# Automatically drafts up to 3 Shorts a day from already-aired broadcasts
+# (scripts/generate-daily-shorts.ts picks un-used, numerically-rich cards
+# from recent broadcast_writeouts and drafts each via the same LLM pattern
+# every other generation path in this repo uses), commits the drafted JSON
+# for an audit trail, then renders and uploads each one.
+#
+# Uploads are PRIVATE (no PUBLISH=true here) so an operator reviews every
+# automated Short in YouTube Studio before it goes public -- this is the
+# deliberate safety valve while this pipeline is new. The existing
+# youtube-shorts.yml (workflow_dispatch-only, pick-your-own content file)
+# still exists separately for one-off/manual Shorts.
+on:
+  workflow_dispatch: {}
+  schedule:
+    # Three roughly 8-hour-spaced runs a day (UTC). Offset from :00/:15 to
+    # avoid piling onto the same runner-minute as youtube-stream.yml (:15)
+    # and marathon-youtube-kick.yml (*/10). Each run's 30-hour lookback
+    # window plus the dedup ledger make the exact time forgiving -- adjust
+    # freely if a different spread fits the broadcast schedule better.
+    - cron: "40 2,10,18 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  generate-render-upload:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install main repo deps
+        run: npm ci
+
+      - name: Draft today's Shorts from recent broadcasts
+        id: draft
+        run: npx tsx scripts/generate-daily-shorts.ts
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+
+      - name: Commit drafted Shorts
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add shorts-engine/content/
+          if git diff --cached --quiet; then echo "No new Shorts drafted today."; exit 0; fi
+          git commit -m "Draft daily Shorts from recent broadcasts"
+          for attempt in 1 2 3 4; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep $((attempt * 5))
+          done
+          exit 1
+
+      - name: Find today's drafted Shorts
+        id: files
+        run: |
+          TODAY=$(date -u +%F)
+          mkdir -p "shorts-engine/content/${TODAY}"
+          FILES=$(find "shorts-engine/content/${TODAY}" -maxdepth 1 -name '*.json' | sort)
+          echo "count=$(echo -n "$FILES" | grep -c . || true)" >> "$GITHUB_OUTPUT"
+          {
+            echo "files<<SHORTS_EOF"
+            echo "$FILES"
+            echo "SHORTS_EOF"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Install shorts-engine deps
+        if: steps.files.outputs.count != '0'
+        run: npm install
+        working-directory: shorts-engine
+
+      - uses: actions/setup-python@v5
+        if: steps.files.outputs.count != '0'
+        with:
+          python-version: "3.11"
+
+      - name: Install ffmpeg/ffprobe
+        if: steps.files.outputs.count != '0'
+        run: bash .github/scripts/install-ffmpeg.sh
+
+      - name: Install audio pipeline Python deps
+        if: steps.files.outputs.count != '0'
+        run: pip install -r shorts-engine/scripts/requirements.txt
+
+      - name: Install Remotion headless Chromium system deps
+        if: steps.files.outputs.count != '0'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 \
+            libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 \
+            libgbm1 libasound2t64
+
+      - name: Render and upload each drafted Short
+        if: steps.files.outputs.count != '0'
+        env:
+          YOUTUBE_OAUTH_CLIENT_ID: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID }}
+          YOUTUBE_OAUTH_CLIENT_SECRET: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET }}
+          YOUTUBE_OAUTH_REFRESH_TOKEN: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN }}
+        run: |
+          # Deliberately no `set -e`: one Short failing to render/upload must
+          # not block the other 1-2 drafted the same run. Each failure is
+          # logged and the step still ends non-zero overall so the run shows
+          # red, but every candidate gets its own independent attempt.
+          OVERALL_STATUS=0
+          while IFS= read -r file; do
+            [ -z "$file" ] && continue
+            SLOT_ID=$(basename "$file" .json)
+            echo "::group::Rendering $SLOT_ID"
+            if ! python shorts-engine/scripts/render_short.py "$file"; then
+              echo "::endgroup::"
+              echo "::error::Render failed for $SLOT_ID -- skipping its upload."
+              OVERALL_STATUS=1
+              continue
+            fi
+            echo "::endgroup::"
+            MANIFEST="shorts-engine/output/${SLOT_ID}_upload.json"
+            echo "::group::Uploading $SLOT_ID (private)"
+            if ! UPLOAD_MANIFEST="$MANIFEST" npx tsx scripts/upload-short.ts; then
+              echo "::endgroup::"
+              echo "::error::Upload failed for $SLOT_ID."
+              OVERALL_STATUS=1
+              continue
+            fi
+            echo "::endgroup::"
+          done <<< "${{ steps.files.outputs.files }}"
+          exit $OVERALL_STATUS
+
+      - name: Upload render artifacts
+        if: always() && steps.files.outputs.count != '0'
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-shorts-${{ github.run_id }}
+          path: |
+            shorts-engine/output/*.mp4
+            shorts-engine/output/*_upload.json
+          retention-days: 30
