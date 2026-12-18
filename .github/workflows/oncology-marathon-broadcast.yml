@@ -279,8 +279,10 @@ jobs:
           BROADCAST_LABEL: Oncology Marathon Broadcast
           OVERLAY_SHOW: "Oncology Marathon  |  ASCO & ESMO 2026 Recaps"
           SHOW_SPOKEN: the ConferenceHype Oncology Marathon, with Ask-ho and ESMO 2026 recaps
-          HOST_VOICE: af_heart
-          HOST_NAME: Marisol
+          # Rotating hosts: male voices with gravitas, a new one each block.
+          HOST_ROTATION: "am_onyx:Orion Reed,am_michael:Kai Lennox,bm_daniel:Riley Knox,am_eric:Grant Ivey"
+          HOST_SPEED: "0.95"
+          BLOCK_START: ${{ steps.block.outputs.start_epoch }}
 
       - name: Save sample frames (dry run)
         if: steps.targets.outputs.go == 'true' && inputs.dry_run == true

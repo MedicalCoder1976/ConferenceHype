@@ -15,8 +15,11 @@ breast cancer and any new one built from `.github/scripts/ash-marathon-*.sh`).
    meeting name. Each video is framed with a top bar (show and meeting name,
    LIVE) and a caption strip with the title of the story on air. The caption
    changes with every story, and the subscribe line stays under it.
-3. **The host's voice introduces the show once per block.** Set `HOST_VOICE`
-   (a Kokoro voice) and `HOST_NAME`. The block opens with the host introducing
+3. **The host's voice introduces the show once per block, and hosts rotate.**
+   Set `HOST_ROTATION` to male voices with gravitas and authority (operator,
+   2026-12-18), for example
+   `am_onyx:Orion Reed,am_michael:Kai Lennox,bm_daniel:Riley Knox,am_eric:Grant Ivey`
+   with `HOST_SPEED` 0.95; each 3-hour block gets the next host. The block opens with the host introducing
    themself and the show, and a short spoken subscribe reminder airs about
    every 30 minutes (`BUMPER_EVERY`). Write meeting names in their spoken
    form in `SHOW_SPOKEN` (ASCO is "Ask-ho"). If Kokoro fails, the block airs
