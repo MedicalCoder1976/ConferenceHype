@@ -16,7 +16,8 @@
 #                    the title of the story on screen, which changes with each
 #                    story, plus the subscribe line.
 #   OVERLAY_HANDLES  the subscribe line under the caption.
-#   HOST_VOICE, HOST_NAME, HOST_INTRO, HOST_BUMPER  a Kokoro voice introduces
+#   HOST_ROTATION or HOST_VOICE + HOST_NAME, HOST_SPEED, HOST_INTRO,
+#   HOST_BUMPER      a Kokoro voice introduces
 #                    the host once at the start of the block, and a short
 #                    subscribe reminder airs about every BUMPER_EVERY seconds
 #                    (default 1800). Both are skipped if Kokoro is missing.
@@ -95,7 +96,17 @@ make_card() {
 }
 
 # Host voice (Kokoro): one introduction per block, then a subscribe reminder.
+# HOST_ROTATION "voice:Name,voice:Name,..." (operator, 2026-12-18: male voices
+# with gravitas and authority, rotating) picks a different host each block,
+# from the block's start time (BLOCK_START, unix seconds).
+if [ -z "${HOST_VOICE:-}" ] && [ -n "${HOST_ROTATION:-}" ]; then
+  IFS=',' read -ra HOSTS <<< "$HOST_ROTATION"
+  HOST_INDEX=$(( (${BLOCK_START:-$(date +%s)} / BLOCK_SECONDS) % ${#HOSTS[@]} ))
+  HOST_VOICE="${HOSTS[$HOST_INDEX]%%:*}"; HOST_NAME="${HOSTS[$HOST_INDEX]#*:}"
+  echo "Host this block: $HOST_NAME ($HOST_VOICE)"
+fi
 HOST_NAME="${HOST_NAME:-Marisol}"
+HOST_SPEED="${HOST_SPEED:-1.0}"
 SHOW_SPOKEN="${SHOW_SPOKEN:-${OVERLAY_SHOW:-the ConferenceHype marathon broadcast}}"
 DEFAULT_INTRO="Hi, I'm $HOST_NAME, your host on ConferenceHype. You're watching $SHOW_SPOKEN, running back to back. The caption at the bottom of the screen shows the story on air. If you learn something new, please subscribe to ConferenceHype on YouTube and follow us on X. Let's get started."
 DEFAULT_BUMPER="You're watching $SHOW_SPOKEN. If you're learning something new, subscribe to ConferenceHype on YouTube and follow us on X. More recaps are next."
@@ -104,8 +115,8 @@ HOST_BUMPER="${HOST_BUMPER:-$DEFAULT_BUMPER}"
 BUMPER_EVERY="${BUMPER_EVERY:-1800}"
 INTRO_MP4=""; BUMPER_MP4=""; BUMPER_DUR=0
 if [ -n "${HOST_VOICE:-}" ] && [ -z "${MAX_ITEMS:-}" ]; then
-  if python3 scripts/ash-marathon/host-voice.py --voice "$HOST_VOICE" --text "$HOST_INTRO" --out "$WORK/cards/intro.wav" \
-     && python3 scripts/ash-marathon/host-voice.py --voice "$HOST_VOICE" --text "$HOST_BUMPER" --out "$WORK/cards/bumper.wav"; then
+  if python3 scripts/ash-marathon/host-voice.py --voice "$HOST_VOICE" --speed "$HOST_SPEED" --text "$HOST_INTRO" --out "$WORK/cards/intro.wav" \
+     && python3 scripts/ash-marathon/host-voice.py --voice "$HOST_VOICE" --speed "$HOST_SPEED" --text "$HOST_BUMPER" --out "$WORK/cards/bumper.wav"; then
     make_card "$WORK/norm/000-intro.mp4" 60 "Welcome: your host is $HOST_NAME" "$WORK/cards/intro.wav" && INTRO_MP4="$WORK/norm/000-intro.mp4"
     make_card "$WORK/norm/000-bumper.mp4" 30 "Subscribe to ConferenceHype for more recaps" "$WORK/cards/bumper.wav" && BUMPER_MP4="$WORK/norm/000-bumper.mp4"
     [ -n "$BUMPER_MP4" ] && BUMPER_DUR="$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$BUMPER_MP4" | cut -d. -f1)"
