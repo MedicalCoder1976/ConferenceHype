@@ -1,40 +1,118 @@
 #!/usr/bin/env bash
-# Downloads one ASH marathon day's videos from the ConferenceHype YouTube
-# channel and normalizes them to one identical encoding, so the stream step can
-# play them back to back with `-c copy` (no live re-encode, no glitches at the
-# joins). Pads any time left in the 3-hour block with the fallback loop.
+# Downloads one marathon block's videos from the ConferenceHype YouTube
+# channel (or this repo's own renders) and normalizes them to one identical
+# encoding, so the stream step can play them back to back with `-c copy` (no
+# live re-encode, no glitches at the joins).
 #
 # Usage: ash-marathon-prepare.sh PLAYLIST_JSON DAY_DATE WORK_DIR
 # Env:   BLOCK_SECONDS (default 10800), YTDLP_COOKIES_FILE (optional),
 #        LOCAL_INDEX (optional, from ash-marathon-local-videos.sh: original
 #        renders used instead of downloading from YouTube),
 #        MAX_ITEMS (optional, for dry runs)
+#
+# Broadcast rules (operator, 2026-12-18; docs/process/broadcast-rules.md):
+#   OVERLAY_SHOW     the show and meeting name. When set, every video is framed
+#                    with a top bar (show name + LIVE) and a caption strip with
+#                    the title of the story on screen, which changes with each
+#                    story, plus the subscribe line.
+#   OVERLAY_HANDLES  the subscribe line under the caption.
+#   HOST_VOICE, HOST_NAME, HOST_INTRO, HOST_BUMPER  a Kokoro voice introduces
+#                    the host once at the start of the block, and a short
+#                    subscribe reminder airs about every BUMPER_EVERY seconds
+#                    (default 1800). Both are skipped if Kokoro is missing.
+#   Time left over is filled with a branded slate (show name and subscribe
+#   links), never with the old persona/voice-cycle loop.
 set -euo pipefail
 
 PLAYLIST="$1"; DAY="$2"; WORK="$3"
 BLOCK_SECONDS="${BLOCK_SECONDS:-10800}"
-FALLBACK="${FALLBACK_VIDEO:-public/rendered/fallback-loop.mp4}"
-mkdir -p "$WORK/raw" "$WORK/norm"
+mkdir -p "$WORK/raw" "$WORK/norm" "$WORK/text" "$WORK/cards"
+
+OVERLAY_SHOW="${OVERLAY_SHOW:-}"
+OVERLAY_HANDLES="${OVERLAY_HANDLES:-Subscribe to ConferenceHype on YouTube  |  Follow @ConferenceHype on X  |  conferencehype.com}"
+pick_font() { # pick_font PATH FAMILY: the file if present, else fontconfig's match
+  if [ -s "$1" ]; then echo "$1"; else fc-match -f '%{file}' "$2" 2>/dev/null || echo "$1"; fi
+}
+FONT_BOLD="$(pick_font "${FONT_BOLD:-/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf}" "DejaVu Sans:bold")"
+FONT_REG="$(pick_font "${FONT_REG:-/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf}" "DejaVu Sans")"
+if [ -n "$OVERLAY_SHOW" ]; then
+  printf '%s' "$OVERLAY_SHOW" > "$WORK/text/show.txt"
+  printf '%s' "$OVERLAY_HANDLES" > "$WORK/text/handles.txt"
+  printf '%s' "● LIVE" > "$WORK/text/live.txt"
+fi
+
+# caption_file KEY TITLE: writes the caption for one story (the video title
+# without the channel suffix, shortened at a word boundary to fit one line).
+caption_file() {
+  local t="$2" f="$WORK/text/$1.txt"
+  t="$(printf '%s' "$t" | sed -E 's/ *\| *ConferenceHype *$//; s/[[:space:]]+/ /g; s/^ //; s/ $//')"
+  if [ "${#t}" -gt 84 ]; then t="${t:0:84}"; t="${t% *}…"; fi
+  printf '%s' "$t" > "$f"; echo "$f"
+}
 
 # One encoding for every file: 1280x720 30fps H.264 (2 s GOP, as YouTube and
-# X require), AAC 48 kHz stereo.
+# X require), AAC 48 kHz stereo. CAPTION (a text file) turns on the broadcast
+# frame when OVERLAY_SHOW is set.
+CAPTION=""
 normalize() {
   local in="$1" out="$2"; shift 2
-  local extra_in=() audio_map=(-map 0:a:0)
+  local extra_in=() audio_map=(-map 0:a:0) video=()
   if ! ffprobe -v error -select_streams a -show_entries stream=index -of csv=p=0 "$in" | grep -q .; then
     # Silent source: add a silent track so every file has the same streams.
     extra_in=(-f lavfi -i anullsrc=r=48000:cl=stereo)
     audio_map=(-map 1:a:0 -shortest)
   fi
+  if [ -n "$OVERLAY_SHOW" ] && [ -n "$CAPTION" ]; then
+    local fb="fontfile='$FONT_BOLD'" fr="fontfile='$FONT_REG'"
+    video=(-filter_complex "[0:v:0]scale=1056:594:force_original_aspect_ratio=decrease,pad=1056:594:(ow-iw)/2:(oh-ih)/2:color=black,fps=30,setsar=1[pic];color=c=0x0b111a:s=1280x720:r=30[bg];[bg][pic]overlay=112:44:shortest=1,drawbox=x=0:y=0:w=1280:h=5:color=0xE63946:t=fill,drawbox=x=0:y=715:w=1280:h=5:color=0x2EC4B6:t=fill,drawtext=$fb:textfile='$WORK/text/show.txt':x=24:y=12:fontsize=22:fontcolor=white,drawtext=$fb:textfile='$WORK/text/live.txt':x=w-tw-24:y=12:fontsize=22:fontcolor=0xFF4D4D,drawtext=$fb:textfile='$CAPTION':x=(w-tw)/2:y=650:fontsize=25:fontcolor=0xFFC94D,drawtext=$fr:textfile='$WORK/text/handles.txt':x=(w-tw)/2:y=687:fontsize=18:fontcolor=0xC8CDD6,format=yuv420p[vout]" -map "[vout]")
+  else
+    video=(-map 0:v:0 -vf "scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2:color=black,fps=30,format=yuv420p,setsar=1")
+  fi
   ffmpeg -hide_banner -loglevel error -nostdin -y "$@" -i "$in" "${extra_in[@]}" \
-    -map 0:v:0 "${audio_map[@]}" \
-    -vf "scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2:color=black,fps=30,format=yuv420p,setsar=1" \
+    "${video[@]}" "${audio_map[@]}" \
     -af "aresample=48000:async=1,aformat=channel_layouts=stereo" \
     -c:v libx264 -preset veryfast -profile:v high -level 4.1 -b:v 3000k -maxrate 3500k -bufsize 7000k \
     -g 60 -keyint_min 60 -sc_threshold 0 \
     -c:a aac -b:a 160k -ar 48000 -ac 2 \
     -movflags +faststart -video_track_timescale 15360 "$out"
 }
+
+# make_card OUT SECONDS HEADLINE [WAV]: a branded slate (show name, subscribe
+# and follow lines), with the host's voice when WAV is given, else silence.
+make_card() {
+  local out="$1" secs="$2" headline="$3" wav="${4:-}" raw="$WORK/cards/$(basename "$1" .mp4)-raw.mp4" show="${OVERLAY_SHOW:-ConferenceHype}"
+  printf '%s' "$show" > "$WORK/cards/show.txt"
+  printf '%s' "Subscribe to ConferenceHype on YouTube" > "$WORK/cards/l1.txt"
+  printf '%s' "Follow @ConferenceHype on X  |  conferencehype.com" > "$WORK/cards/l2.txt"
+  local audio=(-f lavfi -i "anullsrc=r=48000:cl=stereo") dur=(-t "$secs")
+  if [ -n "$wav" ] && [ -s "$wav" ]; then audio=(-i "$wav"); dur=(-shortest); fi
+  ffmpeg -hide_banner -loglevel error -nostdin -y -f lavfi -i "color=c=0x101826:s=1280x720:r=30:d=$secs" "${audio[@]}" \
+    -vf "drawtext=fontfile='$FONT_BOLD':textfile='$WORK/cards/show.txt':x=(w-tw)/2:y=250:fontsize=46:fontcolor=white,drawtext=fontfile='$FONT_BOLD':textfile='$WORK/cards/l1.txt':x=(w-tw)/2:y=350:fontsize=34:fontcolor=0xFFC94D,drawtext=fontfile='$FONT_REG':textfile='$WORK/cards/l2.txt':x=(w-tw)/2:y=410:fontsize=28:fontcolor=0xC8CDD6" \
+    "${dur[@]}" -c:v libx264 -preset veryfast -pix_fmt yuv420p -c:a aac -ar 48000 -ac 2 "$raw"
+  CAPTION="$(caption_file "card-$(basename "$1" .mp4)" "$headline")"
+  normalize "$raw" "$out"
+  rm -f "$raw"
+}
+
+# Host voice (Kokoro): one introduction per block, then a subscribe reminder.
+HOST_NAME="${HOST_NAME:-Marisol}"
+SHOW_SPOKEN="${SHOW_SPOKEN:-${OVERLAY_SHOW:-the ConferenceHype marathon broadcast}}"
+DEFAULT_INTRO="Hi, I'm $HOST_NAME, your host on ConferenceHype. You're watching $SHOW_SPOKEN, running back to back. The caption at the bottom of the screen shows the story on air. If you learn something new, please subscribe to ConferenceHype on YouTube and follow us on X. Let's get started."
+DEFAULT_BUMPER="You're watching $SHOW_SPOKEN. If you're learning something new, subscribe to ConferenceHype on YouTube and follow us on X. More recaps are next."
+HOST_INTRO="${HOST_INTRO:-$DEFAULT_INTRO}"
+HOST_BUMPER="${HOST_BUMPER:-$DEFAULT_BUMPER}"
+BUMPER_EVERY="${BUMPER_EVERY:-1800}"
+INTRO_MP4=""; BUMPER_MP4=""; BUMPER_DUR=0
+if [ -n "${HOST_VOICE:-}" ] && [ -z "${MAX_ITEMS:-}" ]; then
+  if python3 scripts/ash-marathon/host-voice.py --voice "$HOST_VOICE" --text "$HOST_INTRO" --out "$WORK/cards/intro.wav" \
+     && python3 scripts/ash-marathon/host-voice.py --voice "$HOST_VOICE" --text "$HOST_BUMPER" --out "$WORK/cards/bumper.wav"; then
+    make_card "$WORK/norm/000-intro.mp4" 60 "Welcome: your host is $HOST_NAME" "$WORK/cards/intro.wav" && INTRO_MP4="$WORK/norm/000-intro.mp4"
+    make_card "$WORK/norm/000-bumper.mp4" 30 "Subscribe to ConferenceHype for more recaps" "$WORK/cards/bumper.wav" && BUMPER_MP4="$WORK/norm/000-bumper.mp4"
+    [ -n "$BUMPER_MP4" ] && BUMPER_DUR="$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$BUMPER_MP4" | cut -d. -f1)"
+  else
+    echo "::warning::Host voice (Kokoro) unavailable; airing without the spoken intro and reminders."
+  fi
+fi
 
 jq -e --arg d "$DAY" '.days[] | select(.date == $d)' "$PLAYLIST" > "$WORK/day.json" \
   || { echo "::error::No playlist entry for $DAY in $PLAYLIST"; exit 1; }
@@ -57,6 +135,25 @@ declare -A USED=()
 declare -A USED_TITLE=()   # same title, different upload: air it once
 YT_FAILS=0        # consecutive YouTube download failures
 YT_GIVE_UP=3      # after this many in a row, YouTube is blocking us: stop trying
+SINCE_BUMPER=0    # seconds aired since the last subscribe reminder
+
+# The host introduces the show once, at the top of the block.
+if [ -n "$INTRO_MP4" ]; then
+  DUR="$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$INTRO_MP4" | cut -d. -f1)"
+  TOTAL=$((TOTAL + DUR))
+  echo "file '$(realpath "$INTRO_MP4")'" >> "$WORK/concat.txt"
+  printf '%s\t%s\t%s\t%s\n' "I" "intro" "$DUR" "Host introduction ($HOST_NAME)" >> "$WORK/lineup.tsv"
+fi
+
+# maybe_bumper: a subscribe reminder after about BUMPER_EVERY seconds of stories.
+maybe_bumper() {
+  [ -n "$BUMPER_MP4" ] || return 0
+  [ "$SINCE_BUMPER" -ge "$BUMPER_EVERY" ] || return 0
+  [ $((TOTAL + BUMPER_DUR)) -le "$BLOCK_SECONDS" ] || return 0
+  TOTAL=$((TOTAL + BUMPER_DUR)); SINCE_BUMPER=0
+  echo "file '$(realpath "$BUMPER_MP4")'" >> "$WORK/concat.txt"
+  printf '%s\t%s\t%s\t%s\n' "B" "bumper" "$BUMPER_DUR" "Subscribe reminder ($HOST_NAME)" >> "$WORK/lineup.tsv"
+}
 
 # add_video ORDER VIDEO_ID TITLE: get the video (local original first, then
 # YouTube), normalize it and append it to the program if it fits.
@@ -90,6 +187,7 @@ add_video() {
     YT_FAILS=0
   fi
   OUT="$WORK/norm/$(printf '%03d' "$ORDER")-$VIDEO_ID.mp4"
+  CAPTION="$(caption_file "v-$VIDEO_ID" "$TITLE")"
   if ! normalize "$RAW" "$OUT"; then
     echo "::warning::Skipping $VIDEO_ID ($TITLE): ffmpeg normalize failed"
     [ -z "${LOCAL[$VIDEO_ID]:-}" ] && rm -f "$RAW"; echo "::endgroup::"; return 1
@@ -105,6 +203,7 @@ add_video() {
   printf '%s\t%s\t%s\t%s\n' "$ORDER" "$VIDEO_ID" "$DUR" "$TITLE" >> "$WORK/lineup.tsv"
   echo "OK: ${DUR}s, running total ${TOTAL}s"
   echo "::endgroup::"
+  SINCE_BUMPER=$((SINCE_BUMPER + DUR)); maybe_bumper
 }
 
 # LEAD_CONCAT (optional): a narrated program's concat list (ash-marathon-program.sh)
@@ -115,6 +214,7 @@ if [ -n "${LEAD_CONCAT:-}" ] && [ -s "${LEAD_CONCAT}" ]; then
   while IFS= read -r LINE; do
     IN="${LINE#file $Q}"; IN="${IN%$Q}"; N=$((N + 1))
     OUT="$WORK/lead/$(printf '%03d' "$N").mp4"
+    CAPTION="$(caption_file "lead-$N" "Narrated program")"
     if normalize "$IN" "$OUT" && [ -s "$OUT" ]; then
       DUR="$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$OUT" | cut -d. -f1)"
       TOTAL=$((TOTAL + DUR))
@@ -169,7 +269,7 @@ if [ -n "${FILL_TITLE_REGEX:-}" ] && [ "${LOOP_LINEUP:-}" != "1" ] && [ -z "${MA
   while [ "$REPLAYED" -gt 0 ] && [ $((BLOCK_SECONDS - TOTAL)) -gt 300 ]; do
     REPLAYED=0
     while IFS=$'\t' read -r ORDER VIDEO_ID DUR TITLE <&3 && IFS= read -r LINE <&4; do
-      [ "$VIDEO_ID" = "program" ] && continue
+      [ "$VIDEO_ID" = "program" ] || [ "$VIDEO_ID" = "intro" ] && continue
       [ $((BLOCK_SECONDS - TOTAL)) -le 300 ] && break
       [ $((TOTAL + DUR)) -gt "$BLOCK_SECONDS" ] && continue
       echo "$LINE" >> "$WORK/concat.txt"; TOTAL=$((TOTAL + DUR)); REPLAYED=1
@@ -178,13 +278,21 @@ if [ -n "${FILL_TITLE_REGEX:-}" ] && [ "${LOOP_LINEUP:-}" != "1" ] && [ -z "${MA
   done
 fi
 
-# Fill the rest of the 3 hours with the station's fallback loop so the stream
-# runs the full block and ends cleanly.
+# Fill the rest of the 3 hours with a branded slate (or FALLBACK_VIDEO when a
+# workflow names one) so the stream runs the full block and ends cleanly. The
+# old public/rendered/fallback-loop.mp4 (a June test clip listing the persona
+# voices) is never used: operator, 2026-12-18.
 REMAINING=$((BLOCK_SECONDS - TOTAL))
 echo "$TOTAL" > "$WORK/program_seconds"
 if [ "${LOOP_LINEUP:-}" != "1" ] && [ "$REMAINING" -gt 5 ] && [ -z "${MAX_ITEMS:-}" ]; then
-  echo "Padding ${REMAINING}s with $FALLBACK"
-  normalize "$FALLBACK" "$WORK/norm/999-pad.mp4" -stream_loop -1 -t "$REMAINING"
+  if [ -n "${FALLBACK_VIDEO:-}" ] && [ -s "${FALLBACK_VIDEO}" ]; then
+    echo "Padding ${REMAINING}s with $FALLBACK_VIDEO"
+    CAPTION="$(caption_file pad "More coverage continues shortly")"
+    normalize "$FALLBACK_VIDEO" "$WORK/norm/999-pad.mp4" -stream_loop -1 -t "$REMAINING"
+  else
+    echo "Padding ${REMAINING}s with the branded slate"
+    make_card "$WORK/norm/999-pad.mp4" "$REMAINING" "More coverage continues shortly"
+  fi
   echo "file '$(realpath "$WORK/norm/999-pad.mp4")'" >> "$WORK/concat.txt"
 fi
 

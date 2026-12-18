@@ -208,6 +208,28 @@ jobs:
         if: steps.targets.outputs.go == 'true'
         run: bash .github/scripts/install-ffmpeg.sh
 
+      # Broadcast rules (operator, 2026-12-18; docs/process/broadcast-rules.md):
+      # branded thumbnail, host voice once per block, caption strip per story.
+      - name: Set the live event's thumbnail
+        if: steps.targets.outputs.go == 'true'
+        continue-on-error: true
+        run: |
+          bash .github/scripts/marathon-thumbnail.sh "$WORK_DIR/thumbnail.png" "Oncology Marathon" "ASCO & ESMO 2026 Recaps" "${{ steps.block.outputs.label }}"
+          if [ -n "$YOUTUBE_BROADCAST_ID" ]; then
+            THUMBNAIL_FILE="$WORK_DIR/thumbnail.png" npx tsx scripts/ash-marathon/youtube-live.ts thumbnail
+          fi
+        env:
+          YOUTUBE_BROADCAST_ID: ${{ steps.youtube.outputs.youtube_broadcast_id }}
+          YOUTUBE_OAUTH_CLIENT_ID: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID }}
+          YOUTUBE_OAUTH_CLIENT_SECRET: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET }}
+          YOUTUBE_OAUTH_REFRESH_TOKEN: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN }}
+
+      - name: Install the host voice (Kokoro)
+        if: steps.targets.outputs.go == 'true'
+        continue-on-error: true
+        timeout-minutes: 15
+        run: pip install kokoro "torch<2.16" numpy soundfile "cymem==2.0.13" "preshed==3.0.13" "murmurhash==1.0.15" "spacy==3.8.18" "spacy-curated-transformers==0.3.1" "curated-transformers==0.1.1" "curated-tokenizers==0.0.10"
+
       - uses: denoland/setup-deno@v2
         if: steps.targets.outputs.go == 'true'
         with:
@@ -255,6 +277,31 @@ jobs:
           # near-empty lineup. Only the last <5 min get the fallback slate.
           FILL_TITLE_REGEX: "."
           BROADCAST_LABEL: Oncology Marathon Broadcast
+          OVERLAY_SHOW: "Oncology Marathon  |  ASCO & ESMO 2026 Recaps"
+          SHOW_SPOKEN: the ConferenceHype Oncology Marathon, with Ask-ho and ESMO 2026 recaps
+          HOST_VOICE: af_heart
+          HOST_NAME: Marisol
+
+      - name: Save sample frames (dry run)
+        if: steps.targets.outputs.go == 'true' && inputs.dry_run == true
+        continue-on-error: true
+        run: |
+          mkdir -p "$RUNNER_TEMP/frames"
+          cp "$WORK_DIR/thumbnail.png" "$RUNNER_TEMP/frames/" || true
+          for f in $(ls "$WORK_DIR"/norm/*.mp4 | head -n 4) "$WORK_DIR/norm/000-bumper.mp4" "$WORK_DIR/norm/999-pad.mp4"; do
+            [ -s "$f" ] && ffmpeg -v error -y -ss 5 -i "$f" -frames:v 1 "$RUNNER_TEMP/frames/$(basename "$f" .mp4).png" || true
+          done
+          [ -s "$WORK_DIR/norm/000-intro.mp4" ] && cp "$WORK_DIR/norm/000-intro.mp4" "$RUNNER_TEMP/frames/" || true
+          cp "$WORK_DIR/lineup.tsv" "$RUNNER_TEMP/frames/" || true
+          ls -la "$RUNNER_TEMP/frames"
+
+      - uses: actions/upload-artifact@v4
+        if: steps.targets.outputs.go == 'true' && inputs.dry_run == true
+        continue-on-error: true
+        with:
+          name: oncology-marathon-sample-frames
+          path: ${{ runner.temp }}/frames
+          retention-days: 7
 
       - name: Wait for the block start
         if: steps.targets.outputs.go == 'true' && inputs.dry_run != true

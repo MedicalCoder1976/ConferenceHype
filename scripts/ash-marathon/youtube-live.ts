@@ -120,6 +120,22 @@ async function main() {
     return endBroadcast(token, id);
   }
 
+  if (process.argv[2] === "thumbnail") {
+    // Broadcast rule (operator, 2026-12-18): every live event gets a branded
+    // thumbnail (show, meeting, block time) instead of a random stream frame.
+    const id = process.env.YOUTUBE_BROADCAST_ID;
+    const file = process.env.THUMBNAIL_FILE;
+    if (!id || !file) throw new Error("YOUTUBE_BROADCAST_ID and THUMBNAIL_FILE are required.");
+    const response = await fetch(`https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=${encodeURIComponent(id)}`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}`, "Content-Type": "image/png" },
+      body: await readFile(file)
+    });
+    if (!response.ok) throw new Error(`YouTube thumbnail upload failed: ${response.status} ${(await response.text()).slice(0, 300)}`);
+    console.log(`Set the thumbnail of ${id}.`);
+    return;
+  }
+
   const title = process.env.EVENT_TITLE;
   if (!title) throw new Error("EVENT_TITLE is required.");
   const date = process.env.DAY_DATE ?? "";
