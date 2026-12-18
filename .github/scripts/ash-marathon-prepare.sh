@@ -46,7 +46,7 @@ fi
 caption_file() {
   local t="$2" f="$WORK/text/$1.txt"
   t="$(printf '%s' "$t" | sed -E 's/ *\| *ConferenceHype *$//; s/[[:space:]]+/ /g; s/^ //; s/ $//')"
-  if [ "${#t}" -gt 84 ]; then t="${t:0:84}"; t="${t% *}…"; fi
+  if [ "${#t}" -gt 76 ]; then t="${t:0:76}"; t="${t% *}…"; fi
   printf '%s' "$t" > "$f"; echo "$f"
 }
 
@@ -64,7 +64,7 @@ normalize() {
   fi
   if [ -n "$OVERLAY_SHOW" ] && [ -n "$CAPTION" ]; then
     local fb="fontfile='$FONT_BOLD'" fr="fontfile='$FONT_REG'"
-    video=(-filter_complex "[0:v:0]scale=1056:594:force_original_aspect_ratio=decrease,pad=1056:594:(ow-iw)/2:(oh-ih)/2:color=black,fps=30,setsar=1[pic];color=c=0x0b111a:s=1280x720:r=30[bg];[bg][pic]overlay=112:44:shortest=1,drawbox=x=0:y=0:w=1280:h=5:color=0xE63946:t=fill,drawbox=x=0:y=715:w=1280:h=5:color=0x2EC4B6:t=fill,drawtext=$fb:textfile='$WORK/text/show.txt':x=24:y=12:fontsize=22:fontcolor=white,drawtext=$fb:textfile='$WORK/text/live.txt':x=w-tw-24:y=12:fontsize=22:fontcolor=0xFF4D4D,drawtext=$fb:textfile='$CAPTION':x=(w-tw)/2:y=650:fontsize=25:fontcolor=0xFFC94D,drawtext=$fr:textfile='$WORK/text/handles.txt':x=(w-tw)/2:y=687:fontsize=18:fontcolor=0xC8CDD6,format=yuv420p[vout]" -map "[vout]")
+    video=(-filter_complex "[0:v:0]scale=1056:594:force_original_aspect_ratio=decrease,pad=1056:594:(ow-iw)/2:(oh-ih)/2:color=black,fps=30,setsar=1[pic];color=c=0x0b111a:s=1280x720:r=30[bg];[bg][pic]overlay=112:44:shortest=1,drawbox=x=0:y=0:w=1280:h=5:color=0xE63946:t=fill,drawbox=x=0:y=715:w=1280:h=5:color=0x2EC4B6:t=fill,drawtext=$fb:expansion=none:textfile='$WORK/text/show.txt':x=24:y=12:fontsize=22:fontcolor=white,drawtext=$fb:expansion=none:textfile='$WORK/text/live.txt':x=w-tw-24:y=12:fontsize=22:fontcolor=0xFF4D4D,drawtext=$fb:expansion=none:textfile='$CAPTION':x=(w-tw)/2:y=651:fontsize=23:fontcolor=0xFFC94D,drawtext=$fr:expansion=none:textfile='$WORK/text/handles.txt':x=(w-tw)/2:y=687:fontsize=18:fontcolor=0xC8CDD6,format=yuv420p[vout]" -map "[vout]")
   else
     video=(-map 0:v:0 -vf "scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2:color=black,fps=30,format=yuv420p,setsar=1")
   fi
@@ -87,7 +87,7 @@ make_card() {
   local audio=(-f lavfi -i "anullsrc=r=48000:cl=stereo") dur=(-t "$secs")
   if [ -n "$wav" ] && [ -s "$wav" ]; then audio=(-i "$wav"); dur=(-shortest); fi
   ffmpeg -hide_banner -loglevel error -nostdin -y -f lavfi -i "color=c=0x101826:s=1280x720:r=30:d=$secs" "${audio[@]}" \
-    -vf "drawtext=fontfile='$FONT_BOLD':textfile='$WORK/cards/show.txt':x=(w-tw)/2:y=250:fontsize=46:fontcolor=white,drawtext=fontfile='$FONT_BOLD':textfile='$WORK/cards/l1.txt':x=(w-tw)/2:y=350:fontsize=34:fontcolor=0xFFC94D,drawtext=fontfile='$FONT_REG':textfile='$WORK/cards/l2.txt':x=(w-tw)/2:y=410:fontsize=28:fontcolor=0xC8CDD6" \
+    -vf "drawtext=fontfile='$FONT_BOLD':expansion=none:textfile='$WORK/cards/show.txt':x=(w-tw)/2:y=250:fontsize=38:fontcolor=white,drawtext=fontfile='$FONT_BOLD':expansion=none:textfile='$WORK/cards/l1.txt':x=(w-tw)/2:y=350:fontsize=34:fontcolor=0xFFC94D,drawtext=fontfile='$FONT_REG':expansion=none:textfile='$WORK/cards/l2.txt':x=(w-tw)/2:y=410:fontsize=28:fontcolor=0xC8CDD6" \
     "${dur[@]}" -c:v libx264 -preset veryfast -pix_fmt yuv420p -c:a aac -ar 48000 -ac 2 "$raw"
   CAPTION="$(caption_file "card-$(basename "$1" .mp4)" "$headline")"
   normalize "$raw" "$out"
