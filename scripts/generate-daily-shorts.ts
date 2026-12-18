@@ -476,30 +476,85 @@ Title: ${candidate.relatedVideoTitle}
 URL: ${candidate.relatedVideoUrl}`;
 }
 
+// Every throw in this function uses one of a small, fixed set of sanitized
+// category strings instead of the underlying error's raw message. The
+// reason is persisted to a committed debug file (see saveDebugSummary) so a
+// failure is diagnosable from git history alone -- raw SDK error text (e.g.
+// an auth failure from an LLM provider) can echo back partial key/request
+// material, which must never end up in permanent, public git history the
+// way a transient CI log at least eventually ages out of easy reach.
 async function draftShortProps(candidate: CandidateSource): Promise<ShortProps> {
   if (!env.LLM_API_KEY) {
-    throw new Error("LLM_API_KEY is not configured -- cannot draft Shorts.");
+    throw new Error("llm_api_key_missing");
   }
   const client = new OpenAI({ apiKey: env.LLM_API_KEY, baseURL: env.LLM_BASE_URL });
-  const response = await client.chat.completions.create({
-    model: env.LLM_MODEL,
-    messages: [{ role: "user", content: buildPrompt(candidate) }],
-    response_format: { type: "json_object" },
-    temperature: 0.4
-  });
-  const raw = response.choices[0]?.message.content ?? "{}";
-  const parsed = shortPropsSchema.parse(JSON.parse(raw));
+
+  let raw: string;
+  try {
+    const response = await client.chat.completions.create({
+      model: env.LLM_MODEL,
+      messages: [{ role: "user", content: buildPrompt(candidate) }],
+      response_format: { type: "json_object" },
+      temperature: 0.4
+    });
+    raw = response.choices[0]?.message.content ?? "{}";
+  } catch (error) {
+    const status = (error as { status?: number } | undefined)?.status;
+    throw new Error(`llm_request_failed:${status ?? "unknown"}`);
+  }
+
+  let parsedRaw: unknown;
+  try {
+    parsedRaw = JSON.parse(raw);
+  } catch {
+    throw new Error("llm_response_not_json");
+  }
+
+  const result = shortPropsSchema.safeParse(parsedRaw);
+  if (!result.success) {
+    const fields = Array.from(new Set(result.error.issues.map((issue) => issue.path.join(".") || "root"))).join(",");
+    throw new Error(`schema_validation_failed:${fields}`);
+  }
+  const parsed = result.data;
 
   const totalWords = Object.values(parsed.audio).reduce((sum, text) => sum + wordCount(text), 0);
   if (totalWords < MIN_TOTAL_WORDS || totalWords > MAX_TOTAL_WORDS) {
-    throw new Error(
-      `Drafted Short "${parsed.meta.slotId}" has ${totalWords} narration words, outside the ${MIN_TOTAL_WORDS}-${MAX_TOTAL_WORDS} budget.`
-    );
+    throw new Error(`word_count_out_of_range:${totalWords}`);
   }
   if (!parsed.audio.slide6Text.includes("ConferenceHype is AI commentary only, not medical advice.")) {
-    throw new Error(`Drafted Short "${parsed.meta.slotId}" is missing the required disclaimer sentence.`);
+    throw new Error("missing_disclaimer_sentence");
   }
   return parsed;
+}
+
+const KNOWN_SAFE_REASON_PREFIXES = [
+  "llm_api_key_missing",
+  "llm_request_failed:",
+  "llm_response_not_json",
+  "schema_validation_failed:",
+  "word_count_out_of_range:",
+  "missing_disclaimer_sentence"
+];
+
+// Collapses anything that isn't already one of draftShortProps's known-safe
+// categories down to just the error's class name -- a safety net so a bug
+// somewhere unexpected can never leak raw (potentially credential-bearing)
+// error text into the committed debug file either.
+function sanitizeFailureReason(error: unknown): string {
+  const message = error instanceof Error ? error.message : "";
+  if (KNOWN_SAFE_REASON_PREFIXES.some((prefix) => message.startsWith(prefix))) return message;
+  return `internal_error:${error instanceof Error ? error.constructor.name : typeof error}`;
+}
+
+const DEBUG_PATH = path.join(CONTENT_DIR, "_last-run-debug.json");
+
+async function saveDebugSummary(summary: Record<string, unknown>) {
+  await mkdir(CONTENT_DIR, { recursive: true });
+  await writeFile(
+    DEBUG_PATH,
+    JSON.stringify({ ranAt: new Date().toISOString(), ...summary }, null, 2) + "\n",
+    "utf-8"
+  );
 }
 
 async function main() {
@@ -508,19 +563,24 @@ async function main() {
   await mkdir(outDir, { recursive: true });
 
   console.log(`Checking the last ${LOOKBACK_HOURS}h for fresh, unused broadcast cards...`);
-  let eligible = await getAllCandidates(false);
+  const freshEligible = await getAllCandidates(false);
+  let eligible = freshEligible;
+  let usedStaleFallback = false;
   if (eligible.length === 0) {
     console.log("Nothing fresh -- falling back to the most recent available broadcast(s) regardless of age.");
     eligible = await getAllCandidates(true);
+    usedStaleFallback = true;
   }
   if (eligible.length === 0) {
     console.log("No eligible, unused cards found in either source pool. Nothing to draft today.");
+    await saveDebugSummary({ eligibleFreshCount: freshEligible.length, usedStaleFallback, eligibleStaleCount: 0, selected: [], attempts: [] });
     return;
   }
 
   const candidates = selectDiverseCandidates(eligible, SHORTS_PER_RUN);
   const used = await loadUsedSourceKeys();
   const writtenPaths: string[] = [];
+  const attempts: Array<{ id: string; title: string; outcome: "success" | "failed"; reason?: string }> = [];
 
   for (const candidate of candidates) {
     try {
@@ -529,16 +589,26 @@ async function main() {
       await writeFile(filePath, JSON.stringify(shortProps, null, 2) + "\n", "utf-8");
       used.add(candidate.id);
       writtenPaths.push(filePath);
+      attempts.push({ id: candidate.id, title: candidate.title, outcome: "success" });
       console.log(`Drafted ${filePath} from "${candidate.title}" (${candidate.relatedVideoTitle})`);
     } catch (error) {
       // One bad draft shouldn't block the other candidates for the day --
       // log it and move on, same as this repo's existing "skip the one that
       // fails validation, don't force it through" pattern elsewhere.
-      console.error(`Skipped candidate "${candidate.title}": ${(error as Error).message}`);
+      const reason = sanitizeFailureReason(error);
+      attempts.push({ id: candidate.id, title: candidate.title, outcome: "failed", reason });
+      console.error(`Skipped candidate "${candidate.title}": ${reason}`);
     }
   }
 
   await saveUsedSourceKeys(used);
+  await saveDebugSummary({
+    eligibleFreshCount: freshEligible.length,
+    usedStaleFallback,
+    eligibleStaleCount: usedStaleFallback ? eligible.length : 0,
+    selected: candidates.map((c) => ({ id: c.id, title: c.title, groupId: c.groupId })),
+    attempts
+  });
   console.log(`\nWrote ${writtenPaths.length}/${candidates.length} Short(s).`);
   for (const p of writtenPaths) console.log(p);
 }
