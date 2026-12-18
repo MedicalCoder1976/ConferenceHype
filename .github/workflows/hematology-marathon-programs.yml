@@ -88,7 +88,7 @@ jobs:
       - run: npm ci
       - run: bash .github/scripts/install-ffmpeg.sh
       - name: Install Kokoro TTS dependencies
-        run: pip install kokoro numpy soundfile "cymem==2.0.13" "preshed==3.0.13" "murmurhash==1.0.15" "spacy==3.8.18" "spacy-curated-transformers==0.3.1" "curated-transformers==0.1.1" "curated-tokenizers==0.0.10"
+        run: pip install kokoro "torch<2.16" numpy soundfile "cymem==2.0.13" "preshed==3.0.13" "murmurhash==1.0.15" "spacy==3.8.18" "spacy-curated-transformers==0.3.1" "curated-transformers==0.1.1" "curated-tokenizers==0.0.10"
       - name: Render the shard's segments
         run: bash .github/scripts/ash-marathon-render-shard.sh "${{ matrix.date }}" "${{ matrix.block }}" "${{ matrix.index }}" "$RUNNER_TEMP/shard"
         env:
