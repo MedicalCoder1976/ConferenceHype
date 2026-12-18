@@ -7,8 +7,9 @@ name: YouTube Shorts (daily automated)
 # drafted JSON for an audit trail, then renders and uploads exactly ONE
 # drafted-but-not-yet-posted Short -- never a batch, even if several are
 # sitting in today's folder (e.g. from a manual catch-up draft). Operator
-# rule (2026-12-18): post one at a time by default; pass a higher
-# `max_posts` on a manual workflow_dispatch run to post more in one go.
+# rule (2026-12-18): post one at a time, once every 24 hours, by default;
+# pass a higher `max_posts` on a manual workflow_dispatch run to post more
+# in one go, or just run it manually for an extra post outside the schedule.
 #
 # Uploads are PUBLIC immediately (PUBLISH=true, operator decision
 # 2026-12-18). The existing youtube-shorts.yml (workflow_dispatch-only,
@@ -22,12 +23,12 @@ on:
         required: true
         default: "1"
   schedule:
-    # Three roughly 8-hour-spaced runs a day (UTC). Offset from :00/:15 to
-    # avoid piling onto the same runner-minute as youtube-stream.yml (:15)
-    # and marathon-youtube-kick.yml (*/10). Each run's 30-hour lookback
-    # window plus the dedup ledger make the exact time forgiving -- adjust
-    # freely if a different spread fits the broadcast schedule better.
-    - cron: "40 2,10,18 * * *"
+    # Once a day (UTC), ~24h apart (operator rule, 2026-12-18 -- previously
+    # 3x/day ~8h apart). 18:40 UTC = 1:40 PM ET in December (EST, UTC-5);
+    # shifts to 2:40 PM ET once EDT starts in March unless adjusted. Offset
+    # from :00/:15 to avoid piling onto the same runner-minute as
+    # youtube-stream.yml (:15) and marathon-youtube-kick.yml (*/10).
+    - cron: "40 18 * * *"
 
 permissions:
   contents: write
