@@ -125,17 +125,31 @@ async function saveUsedSourceKeys(keys: Set<string>) {
   await writeFile(LEDGER_PATH, JSON.stringify({ usedKeys: Array.from(keys).sort() }, null, 2) + "\n", "utf-8");
 }
 
-async function getEligibleCards(): Promise<EligibleCard[]> {
+// allowStale=false applies the normal LOOKBACK_HOURS freshness window.
+// allowStale=true drops that window entirely and considers every delivered
+// broadcast getBroadcastWriteoutsFromDb returns (already newest-first) --
+// used as a fallback so a quiet stretch with nothing newly aired still
+// surfaces the most recent still-unused material instead of posting
+// nothing. Prints stage-by-stage counts either way so an empty result is
+// diagnosable from the run's own log instead of a bare "nothing found".
+async function getEligibleCards(allowStale: boolean): Promise<EligibleCard[]> {
   const writeouts = await getBroadcastWriteoutsFromDb(100);
-  if (!writeouts) return [];
+  if (!writeouts) {
+    console.log("  getBroadcastWriteoutsFromDb returned null (Supabase not configured?).");
+    return [];
+  }
 
-  const cutoff = Date.now() - LOOKBACK_HOURS * 60 * 60 * 1000;
+  const cutoff = allowStale ? 0 : Date.now() - LOOKBACK_HOURS * 60 * 60 * 1000;
   const used = await loadUsedSourceKeys();
   const eligible: EligibleCard[] = [];
+  let deliveredCount = 0;
+  let withinWindowCount = 0;
 
   for (const writeout of writeouts) {
     if (writeout.status !== "queued" || !writeout.youtubeVideoId || !writeout.youtubeUrl) continue;
+    deliveredCount += 1;
     if (new Date(writeout.startsAt).getTime() < cutoff) continue;
+    withinWindowCount += 1;
 
     for (const card of writeout.cards) {
       if (card.kind !== "content") continue;
@@ -146,6 +160,10 @@ async function getEligibleCards(): Promise<EligibleCard[]> {
       eligible.push({ writeout, card, sourceKey });
     }
   }
+  console.log(
+    `  (${allowStale ? "no time limit" : `last ${LOOKBACK_HOURS}h`}) fetched ${writeouts.length} writeouts, ` +
+    `${deliveredCount} successfully delivered, ${withinWindowCount} in window, ${eligible.length} eligible unused cards.`
+  );
   return eligible;
 }
 
@@ -364,9 +382,14 @@ async function main() {
   const outDir = path.join(CONTENT_DIR, today);
   await mkdir(outDir, { recursive: true });
 
-  const eligible = await getEligibleCards();
+  console.log(`Checking the last ${LOOKBACK_HOURS}h for fresh, unused broadcast cards...`);
+  let eligible = await getEligibleCards(false);
   if (eligible.length === 0) {
-    console.log("No eligible, unused broadcast cards found in the lookback window. Nothing to draft today.");
+    console.log("Nothing fresh -- falling back to the most recent available broadcast(s) regardless of age.");
+    eligible = await getEligibleCards(true);
+  }
+  if (eligible.length === 0) {
+    console.log("No eligible, unused broadcast cards found at all (even with no time limit). Nothing to draft today.");
     return;
   }
 
