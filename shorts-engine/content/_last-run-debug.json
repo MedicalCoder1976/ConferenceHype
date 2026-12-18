@@ -1,43 +1,20 @@
 {
-  "ranAt": "2026-12-18T03:14:06.441Z",
-  "eligibleFreshCount": 288,
+  "ranAt": "2026-12-18T18:46:11.945Z",
+  "eligibleFreshCount": 284,
   "usedStaleFallback": false,
   "eligibleStaleCount": 0,
   "selected": [
     {
-      "id": "grok:2026-12-15:program-1:01.json",
-      "title": "ACCESS Trial Shows Comparable 2-Year Outcomes with MMUD PBSCT",
-      "groupId": "grok:2026-12-15:program-1"
-    },
-    {
-      "id": "grok:2026-12-15:program-2:14.json",
-      "title": "Superior Tolerability of Asciminib Over Nilotinib in Newly Diagnosed CML",
-      "groupId": "grok:2026-12-15:program-2"
-    },
-    {
-      "id": "grok:2026-12-13:program-2:25.json",
-      "title": "Venetoclax Added to DAC Induction Proves Safe in Fit AML",
+      "id": "grok:2026-12-13:program-2:01.json",
+      "title": "VHAA Beats DA in Phase 3 AML Induction Trial",
       "groupId": "grok:2026-12-13:program-2"
     }
   ],
   "attempts": [
     {
-      "id": "grok:2026-12-15:program-1:01.json",
-      "title": "ACCESS Trial Shows Comparable 2-Year Outcomes with MMUD PBSCT",
-      "outcome": "failed",
-      "reason": "llm_request_failed:402"
-    },
-    {
-      "id": "grok:2026-12-15:program-2:14.json",
-      "title": "Superior Tolerability of Asciminib Over Nilotinib in Newly Diagnosed CML",
-      "outcome": "failed",
-      "reason": "llm_request_failed:402"
-    },
-    {
-      "id": "grok:2026-12-13:program-2:25.json",
-      "title": "Venetoclax Added to DAC Induction Proves Safe in Fit AML",
-      "outcome": "failed",
-      "reason": "llm_request_failed:402"
+      "id": "grok:2026-12-13:program-2:01.json",
+      "title": "VHAA Beats DA in Phase 3 AML Induction Trial",
+      "outcome": "success"
     }
   ]
 }

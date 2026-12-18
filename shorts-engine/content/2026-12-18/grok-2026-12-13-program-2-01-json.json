@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "slotId": "grok-2026-12-13-program-2-01-json",
+    "youtubeTitle": "ASH 2026: VHAA Beats DA 87.5% vs 55% CR in Newly Diagnosed AML #Shorts",
+    "youtubeDescription": "Phase 3 trial (ASH 2026, abstract 55): venetoclax + homoharringtonine + aclarubicin + cytarabine (VHAA) achieved 87.5% complete remission vs 55.0% with daunorubicin + cytarabine in newly diagnosed AML patients aged 18-60 (n=180, 2:1 randomization). 3-year EFS 69.7% vs 47.5% (HR 0.474).\n\nSource: Yi Zhang et al., Blood, ASH 2026 abstract 55. https://doi.org/10.1182/blood-2026-55\n\nAudience: Hematologists, Oncologists, Physicians, Advanced Practice Providers (APPs).\n\n#ASH2026 #AML #Shorts",
+    "hashtags": [
+      "#Shorts",
+      "#ASH2026",
+      "#AML",
+      "#Leukemia",
+      "#Hematology"
+    ],
+    "relatedVideoTitle": "Hematology Marathon Broadcast #ASH2026 Day 3, Afternoon | ConferenceHype",
+    "relatedVideoUrl": "https://www.youtube.com/watch?v=_EOfbciY4_w"
+  },
+  "audio": {
+    "slide1Text": "87.5% complete remission with VHAA vs 55% with DA in newly diagnosed AML.",
+    "slide2Text": "Phase 3 randomized trial, n=180 patients aged 18-60.",
+    "slide3Text": "Also 86% MRD-negative CR rate versus 55%.",
+    "slide4Text": "3-year event-free survival 69.7% versus 47.5%, HR 0.474.",
+    "slide5Text": "Benefit seen across all ELN risk groups.",
+    "slide6Text": "Full breakdown linked below. Like and subscribe for more. ConferenceHype is AI commentary only, not medical advice."
+  },
+  "slide1Hook": {
+    "badgeText": "ASH 2026 - PHASE 3 TRIAL",
+    "metricPrefix": "",
+    "metricTarget": 87.5,
+    "metricSuffix": "%",
+    "headline": "COMPLETE REMISSION IN NEW AML",
+    "footerText": "VHAA VS DA - ASH 2026 HEMATOLOGY MARATHON"
+  },
+  "slide2Chart": {
+    "eyebrow": "HEAD-TO-HEAD",
+    "title": "Complete Remission After One Induction",
+    "baselineTopLabel": "55.0%",
+    "baselineBarHeightPx": 220,
+    "baselineBottomLabel": "Daunorubicin + Cytarabine",
+    "challengerTopLabel": "87.5%",
+    "challengerBarHeightPx": 360,
+    "challengerBottomLabel": "VHAA Regimen",
+    "footerText": "n=180, 2:1 randomization, ages 18-60"
+  },
+  "slide3Mechanism": {
+    "eyebrow": "THERAPY & TARGET",
+    "sponsorTag": "MULTICENTER CHINA TRIAL",
+    "title": "Venetoclax + HAA vs Standard DA",
+    "description": "Venetoclax combined with homoharringtonine, aclarubicin, and cytarabine versus daunorubicin plus cytarabine in newly diagnosed de novo AML.",
+    "footerText": "Randomized phase 3, excluded APL, ECOG 0-2"
+  },
+  "slide4ClinicalStakes": {
+    "eyebrow": "CLINICAL STAKES",
+    "tag": "SIGNIFICANTLY HIGHER CR & EFS",
+    "title": "Improved Event-Free Survival",
+    "description": "Median EFS not reached versus 23.8 months. 3-year EFS 69.7% vs 47.5% (HR 0.474).",
+    "footerText": "Median follow-up 35.7 vs 37.5 months"
+  },
+  "slide5QualityOfLife": {
+    "eyebrow": "PATIENT IMPACT",
+    "tag": "BENEFIT ACROSS RISK GROUPS",
+    "title": "CR Benefit Across All ELN Risks",
+    "description": "Favorable 96.4% vs 72%, intermediate 87.5% vs 52.2%, adverse 72.7% vs 25%.",
+    "footerText": "Also higher MRD-negative CR and transplant rates"
+  },
+  "slide6Bridge": {
+    "eyebrow": "FULL BREAKDOWN",
+    "title": "FULL VHAA VS DA TRIAL BREAKDOWN",
+    "description": "Dive into the complete data, adverse events, and where this fits in the ASH 2026 AML landscape.",
+    "ctaText": "TAP LINKED VIDEO BELOW",
+    "likeSubscribeText": "LIKE + SUBSCRIBE"
+  }
+}
