@@ -163,32 +163,76 @@ function scoreCard(card: BroadcastWriteoutCard): number {
   return percentMatches * 3 + numberMatches + comparisonWords * 4 + lengthPenalty;
 }
 
-// Picks up to `count` candidates, preferring at most one per source
-// broadcast first so the 3 Shorts link back to different long-form videos
-// instead of all 3 pointing at the same one.
+// Generic clinical-trial-report words that don't carry disease/drug-specific
+// topic signal -- excluded so two cards both titled "X Boosts Response Rate
+// in a Phase 3 Trial" aren't treated as "the same topic" just because they
+// share boilerplate, while two cards that both genuinely say "Myelofibrosis"
+// are correctly flagged as overlapping.
+const GENERIC_TITLE_WORDS = new Set([
+  "trial", "trials", "study", "studies", "phase", "shows", "show", "results", "result",
+  "data", "with", "versus", "vs", "in", "for", "and", "the", "of", "to", "at", "on",
+  "from", "after", "boosts", "boost", "improves", "improve", "delivers", "deliver",
+  "sustained", "sustains", "response", "responses", "responders", "outcomes", "outcome",
+  "safety", "efficacy", "year", "years", "long-term", "update", "updated", "final",
+  "primary", "secondary", "follow-up", "followup", "new", "newly", "diagnosed",
+  "untreated", "previously", "relapsed", "refractory", "first-line", "second-line",
+  "rate", "rates", "survival", "free", "term", "yields", "yield", "demonstrates",
+  "demonstrate", "improved", "increases", "increase", "reduces", "reduce", "confirms",
+  "confirmed", "analysis", "interim", "long", "durable", "sustained"
+]);
+
+function significantTitleWords(title: string): Set<string> {
+  return new Set(
+    title
+      .toLowerCase()
+      .replace(/[^a-z0-9\s-]/g, " ")
+      .split(/\s+/)
+      .filter((word) => word.length > 3 && !GENERIC_TITLE_WORDS.has(word))
+  );
+}
+
+// Picks up to `count` candidates. Two levels of diversity, both keyed off
+// the card's own title (disease/drug names survive; trial-report boilerplate
+// like "Phase 3" or "Boosts Response Rate" is filtered out first):
+//   1. Strict pass: distinct source broadcast AND no shared significant
+//      title word with any already-picked candidate -- this is what
+//      actually stops two different hematology broadcasts both surfacing,
+//      say, two different myelofibrosis trials.
+//   2. Relaxed pass: distinct source broadcast only, if the pool wasn't
+//      topically diverse enough to fill `count` under the strict rule.
+// There is deliberately no third "same broadcast" fallback: on a thin or
+// repetitive day this returns fewer than `count` Shorts rather than ever
+// posting two pointing at the same underlying video.
 function selectDiverseCandidates(cards: EligibleCard[], count: number): EligibleCard[] {
   const scored = cards
-    .map((entry) => ({ entry, score: scoreCard(entry.card) }))
+    .map((entry) => ({ entry, score: scoreCard(entry.card), words: significantTitleWords(entry.card.title) }))
     .sort((a, b) => b.score - a.score);
 
-  const selected: EligibleCard[] = [];
+  const selected: typeof scored = [];
   const usedWriteoutIds = new Set<string>();
 
-  for (const { entry } of scored) {
+  for (const candidate of scored) {
     if (selected.length >= count) break;
-    if (usedWriteoutIds.has(entry.writeout.id)) continue;
-    selected.push(entry);
-    usedWriteoutIds.add(entry.writeout.id);
+    if (usedWriteoutIds.has(candidate.entry.writeout.id)) continue;
+    const overlapsExisting = selected.some((picked) =>
+      [...candidate.words].some((word) => picked.words.has(word))
+    );
+    if (overlapsExisting) continue;
+    selected.push(candidate);
+    usedWriteoutIds.add(candidate.entry.writeout.id);
   }
-  // Backfill from the same broadcast only if there weren't enough distinct ones.
+
   if (selected.length < count) {
-    for (const { entry } of scored) {
+    for (const candidate of scored) {
       if (selected.length >= count) break;
-      if (selected.includes(entry)) continue;
-      selected.push(entry);
+      if (selected.includes(candidate)) continue;
+      if (usedWriteoutIds.has(candidate.entry.writeout.id)) continue;
+      selected.push(candidate);
+      usedWriteoutIds.add(candidate.entry.writeout.id);
     }
   }
-  return selected;
+
+  return selected.map((candidate) => candidate.entry);
 }
 
 const FEW_SHOT_EXAMPLE = {
