@@ -1,0 +1,65 @@
+{
+  "meta": {
+    "slotId": "2026-12-15-ash-asciminib-cml",
+    "youtubeTitle": "ASH 2026: Asciminib Beats Nilotinib on Tolerability in CML #Shorts",
+    "youtubeDescription": "ASC4START (ASH 2026, abstract 801): in newly diagnosed chronic-phase CML, 75.7% of patients remained on asciminib at week 96 versus 60.9% on nilotinib (cause-specific hazard ratio 0.40 for discontinuation). Discontinuation for adverse events was 9.9% vs 22.7%, and dose adjustments for side effects were 32.4% vs 42.9%. Major molecular response at week 96 favored asciminib, 67.3% vs 59.2%, and more patients reported no bother from side effects (65.3% vs 40.2%).\n\nSource: Blood, ASH 2026 abstract 801. https://doi.org/10.1182/blood-2026-801\n\nAudience: Hematologists, Oncologists, Physicians, Advanced Practice Providers (APPs).\n\n#ASH2026 #CML #Hematology",
+    "hashtags": ["#Shorts", "#ASH2026", "#CML", "#Hematology", "#Oncology"],
+    "relatedVideoTitle": "Hematology Marathon Broadcast #ASH2026 Day 5, Afternoon | ConferenceHype",
+    "relatedVideoUrl": "https://www.youtube.com/watch?v=GWeVsXxdrWA"
+  },
+  "audio": {
+    "slide1Text": "75.7% of newly diagnosed CML patients stayed on asciminib at week 96.",
+    "slide2Text": "Only 9.9% discontinued asciminib for side effects, versus 22.7% on nilotinib.",
+    "slide3Text": "The trial compared once-daily asciminib against nilotinib head-to-head.",
+    "slide4Text": "Dose adjustments for side effects were also less common: 32.4% versus 42.9%.",
+    "slide5Text": "It even reached deeper molecular response: 67.3% versus 59.2%.",
+    "slide6Text": "Full breakdown linked below. Like and subscribe for more. ConferenceHype is AI commentary only, not medical advice."
+  },
+  "slide1Hook": {
+    "badgeText": "ASH 2026 • PHASE 3B TRIAL",
+    "metricPrefix": "",
+    "metricTarget": 76,
+    "metricSuffix": "%",
+    "headline": "STAYED ON ASCIMINIB AT 96 WEEKS",
+    "footerText": "ASC4START TRIAL • ASH 2026 HEMATOLOGY MARATHON"
+  },
+  "slide2Chart": {
+    "eyebrow": "HEAD-TO-HEAD",
+    "title": "Still on Treatment at Week 96",
+    "baselineTopLabel": "60.9%",
+    "baselineBarHeightPx": 290,
+    "baselineBottomLabel": "Nilotinib",
+    "challengerTopLabel": "75.7%",
+    "challengerBarHeightPx": 360,
+    "challengerBottomLabel": "Asciminib",
+    "footerText": "568 patients, newly diagnosed chronic-phase CML"
+  },
+  "slide3Mechanism": {
+    "eyebrow": "THERAPY & TARGET",
+    "sponsorTag": "ASC4START TRIAL",
+    "title": "Asciminib Once Daily vs Nilotinib Twice Daily",
+    "description": "568 newly diagnosed chronic-phase CML patients randomized to asciminib 80mg daily or nilotinib 300mg twice daily.",
+    "footerText": "Primary endpoint: time to discontinuation from adverse events"
+  },
+  "slide4ClinicalStakes": {
+    "eyebrow": "CLINICAL STAKES",
+    "tag": "✓ FEWER DOSE INTERRUPTIONS",
+    "title": "Fewer Adverse-Event Dose Adjustments With Asciminib",
+    "description": "32.4% of asciminib patients needed dose adjustments for side effects, versus 42.9% on nilotinib.",
+    "footerText": "Cause-specific hazard ratio for discontinuation: 0.40"
+  },
+  "slide5QualityOfLife": {
+    "eyebrow": "PATIENT IMPACT",
+    "tag": "✓ BETTER MOLECULAR RESPONSE TOO",
+    "title": "Asciminib Also Led in Molecular Response",
+    "description": "67.3% reached major molecular response at week 96 with asciminib, versus 59.2% with nilotinib.",
+    "footerText": "65.3% of asciminib patients reported no bother from side effects, vs 40.2%"
+  },
+  "slide6Bridge": {
+    "eyebrow": "FULL BREAKDOWN",
+    "title": "FULL ASC4START TRIAL BREAKDOWN",
+    "description": "Dive into the complete tolerability, safety, and molecular response data.",
+    "ctaText": "TAP LINKED VIDEO BELOW",
+    "likeSubscribeText": "LIKE + SUBSCRIBE"
+  }
+}

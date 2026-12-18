@@ -1,0 +1,65 @@
+{
+  "meta": {
+    "slotId": "2026-12-15-ash-access-mmud",
+    "youtubeTitle": "ASH 2026: Mismatched Donor Transplant Matches Matched-Donor Survival #Shorts",
+    "youtubeDescription": "ACCESS trial (ASH 2026, abstract 4229): post-transplant cyclophosphamide-based prophylaxis after reduced-intensity mismatched unrelated donor transplant achieved 2-year overall survival of 67.2%, comparable to 66.3% with matched donors in BMT CTN 1703. Relapse was lower (22.0% vs 35.4%) and GVHD-free relapse-free survival was higher (43.7% vs 35.6%) with the mismatched-donor approach, which also enrolled far more patients from underrepresented groups (46% vs 12%).\n\nSource: Blood, ASH 2026 abstract 4229. https://doi.org/10.1182/blood-2026-4229\n\nAudience: Hematologists, Oncologists, Transplant Physicians, Advanced Practice Providers (APPs).\n\n#ASH2026 #StemCellTransplant #Hematology",
+    "hashtags": ["#Shorts", "#ASH2026", "#StemCellTransplant", "#Hematology", "#Oncology"],
+    "relatedVideoTitle": "Hematology Marathon Broadcast #ASH2026 Day 5, Morning | ConferenceHype",
+    "relatedVideoUrl": "https://www.youtube.com/watch?v=JJHVfYhGWTc"
+  },
+  "audio": {
+    "slide1Text": "67.2% of patients survived 2 years after a mismatched-donor transplant in ACCESS.",
+    "slide2Text": "That's virtually identical to using a fully matched donor.",
+    "slide3Text": "The key: post-transplant cyclophosphamide-based prophylaxis against graft-versus-host disease.",
+    "slide4Text": "Relapse was also lower: 22% versus 35.4% with a matched donor.",
+    "slide5Text": "It also enrolled far more underrepresented patients: 46% versus 12%.",
+    "slide6Text": "Full breakdown linked below. Like and subscribe for more. ConferenceHype is AI commentary only, not medical advice."
+  },
+  "slide1Hook": {
+    "badgeText": "ASH 2026 • PHASE 2 TRIAL",
+    "metricPrefix": "",
+    "metricTarget": 67,
+    "metricSuffix": "%",
+    "headline": "2-YEAR SURVIVAL WITH A MISMATCHED DONOR",
+    "footerText": "ACCESS TRIAL • ASH 2026 HEMATOLOGY MARATHON"
+  },
+  "slide2Chart": {
+    "eyebrow": "HEAD-TO-HEAD",
+    "title": "2-Year Overall Survival",
+    "baselineTopLabel": "66.3%",
+    "baselineBarHeightPx": 355,
+    "baselineBottomLabel": "Matched Donor (BMT CTN 1703)",
+    "challengerTopLabel": "67.2%",
+    "challengerBarHeightPx": 360,
+    "challengerBottomLabel": "Mismatched Donor (ACCESS)",
+    "footerText": "Virtually identical survival, different donor pools"
+  },
+  "slide3Mechanism": {
+    "eyebrow": "THERAPY & TARGET",
+    "sponsorTag": "ACCESS TRIAL",
+    "title": "Post-Transplant Cyclophosphamide Prophylaxis",
+    "description": "Cyclophosphamide plus tacrolimus and mycophenolate prevents graft-versus-host disease after mismatched unrelated donor transplant.",
+    "footerText": "Reduced-intensity conditioning, 193 patients"
+  },
+  "slide4ClinicalStakes": {
+    "eyebrow": "CLINICAL STAKES",
+    "tag": "✓ LOWER RELAPSE RATE",
+    "title": "Relapse Was Less Common With a Mismatched Donor",
+    "description": "Relapse occurred in 22.0% of ACCESS patients versus 35.4% with matched donors in BMT CTN 1703.",
+    "footerText": "GVHD-free relapse-free survival also favored ACCESS: 43.7% vs 35.6%"
+  },
+  "slide5QualityOfLife": {
+    "eyebrow": "PATIENT IMPACT",
+    "tag": "✓ WIDER DONOR ACCESS",
+    "title": "More Underrepresented Patients Could Enroll",
+    "description": "46% of ACCESS patients were from underrepresented groups, versus just 12% in the matched-donor trial.",
+    "footerText": "A mismatched donor is far easier to find"
+  },
+  "slide6Bridge": {
+    "eyebrow": "FULL BREAKDOWN",
+    "title": "FULL ACCESS TRIAL BREAKDOWN",
+    "description": "Dive into the complete data on survival, relapse, GVHD, and patient-reported outcomes.",
+    "ctaText": "TAP LINKED VIDEO BELOW",
+    "likeSubscribeText": "LIKE + SUBSCRIBE"
+  }
+}

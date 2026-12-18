@@ -1,0 +1,65 @@
+{
+  "meta": {
+    "slotId": "2026-12-13-ash-venetoclax-dac-aml",
+    "youtubeTitle": "ASH 2026: Venetoclax Added to AML Induction Proves Safe #Shorts",
+    "youtubeDescription": "MAGIC-AML trial (ASH 2026, abstract 3393): a preplanned interim safety analysis of 80 newly diagnosed AML patients found 0% grade 4 neutropenia at day 42 among venetoclax-arm responders, versus 15.0% on placebo (p=0.024). Early death within 60 days was 7.4% with venetoclax versus 0% with placebo -- both well under the trial's 14% prespecified safety threshold. Hospitalization duration and neutrophil recovery were comparable between arms. Efficacy remains blinded; this is a safety-only interim readout supporting continued enrollment.\n\nSource: Blood, ASH 2026 abstract 3393. https://doi.org/10.1182/blood-2026-3393\n\nAudience: Hematologists, Oncologists, Physicians, Advanced Practice Providers (APPs).\n\n#ASH2026 #AML #Hematology",
+    "hashtags": ["#Shorts", "#ASH2026", "#AML", "#Hematology", "#Oncology"],
+    "relatedVideoTitle": "Hematology Marathon Broadcast #ASH2026 Day 3, Afternoon | ConferenceHype",
+    "relatedVideoUrl": "https://www.youtube.com/watch?v=_EOfbciY4_w"
+  },
+  "audio": {
+    "slide1Text": "0% of responders had severe neutropenia with venetoclax added to AML induction.",
+    "slide2Text": "On placebo instead, 15% developed that same severe complication.",
+    "slide3Text": "The trial adds venetoclax to standard AML induction chemo.",
+    "slide4Text": "Early deaths stayed under the 14% safety limit in both arms.",
+    "slide5Text": "Hospital stays and recovery time were nearly identical between the two arms.",
+    "slide6Text": "Full breakdown linked below. Like and subscribe for more. ConferenceHype is AI commentary only, not medical advice."
+  },
+  "slide1Hook": {
+    "badgeText": "ASH 2026 • SAFETY ANALYSIS",
+    "metricPrefix": "",
+    "metricTarget": 0,
+    "metricSuffix": "%",
+    "headline": "HAD SEVERE NEUTROPENIA WITH VENETOCLAX ADDED TO AML INDUCTION",
+    "footerText": "MAGIC-AML TRIAL • ASH 2026 HEMATOLOGY MARATHON"
+  },
+  "slide2Chart": {
+    "eyebrow": "HEAD-TO-HEAD",
+    "title": "Grade 4 Neutropenia at Day 42",
+    "baselineTopLabel": "15.0%",
+    "baselineBarHeightPx": 360,
+    "baselineBottomLabel": "Placebo + DAC Induction",
+    "challengerTopLabel": "0%",
+    "challengerBarHeightPx": 20,
+    "challengerBottomLabel": "Venetoclax + DAC Induction",
+    "footerText": "p=0.024, day 42 among responders, n=80 total"
+  },
+  "slide3Mechanism": {
+    "eyebrow": "THERAPY & TARGET",
+    "sponsorTag": "MAGIC-AML TRIAL",
+    "title": "Adding Venetoclax to DAC Induction Chemotherapy",
+    "description": "Seven days of oral venetoclax added to daunorubicin, cytarabine, and cladribine induction in newly diagnosed AML.",
+    "footerText": "Randomized, double-blind, placebo-controlled, 80 patients analyzed"
+  },
+  "slide4ClinicalStakes": {
+    "eyebrow": "CLINICAL STAKES",
+    "tag": "✓ BELOW THE SAFETY THRESHOLD",
+    "title": "Neither Arm Crossed the Early-Death Safety Limit",
+    "description": "Early death within 60 days was 7.4% with venetoclax versus 0% with placebo -- both well under the 14% safety threshold.",
+    "footerText": "Small early numbers; wide confidence intervals, p=0.298"
+  },
+  "slide5QualityOfLife": {
+    "eyebrow": "PATIENT IMPACT",
+    "tag": "✓ SIMILAR RECOVERY TIME",
+    "title": "Comparable Hospital Stays and Neutrophil Recovery",
+    "description": "Median hospitalization was 29.5 versus 29.0 days, with similar time to neutrophil recovery in both arms.",
+    "footerText": "Supports continuing enrollment toward the efficacy results"
+  },
+  "slide6Bridge": {
+    "eyebrow": "FULL BREAKDOWN",
+    "title": "FULL MAGIC-AML SAFETY BREAKDOWN",
+    "description": "Dive into the complete interim safety data ahead of the trial's efficacy results.",
+    "ctaText": "TAP LINKED VIDEO BELOW",
+    "likeSubscribeText": "LIKE + SUBSCRIBE"
+  }
+}
