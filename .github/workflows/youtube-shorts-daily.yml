@@ -73,18 +73,24 @@ jobs:
           done
           exit 1
 
-      - name: Find today's drafted Shorts
+      - name: Find queued (drafted-but-unposted) Shorts
         id: files
         env:
           MAX_POSTS: ${{ inputs.max_posts || '1' }}
         run: |
+          # Scans EVERY date folder under content/, not just today's -- a
+          # Short drafted on one day but not posted until a later day (e.g.
+          # now that posting is capped at 1/day, a 3-file backlog spans
+          # several days) must stay findable regardless of which day's
+          # folder it was originally written into. -not -path '*/posted/*'
+          # excludes already-posted files without needing a date cutoff.
           TODAY=$(date -u +%F)
           mkdir -p "shorts-engine/content/${TODAY}"
-          ALL_FILES=$(find "shorts-engine/content/${TODAY}" -maxdepth 1 -name '*.json' | sort)
+          ALL_FILES=$(find shorts-engine/content -mindepth 2 -maxdepth 2 -name '*.json' -not -path '*/posted/*' | sort)
           ALL_COUNT=$(echo -n "$ALL_FILES" | grep -c . || true)
           FILES=$(echo -n "$ALL_FILES" | head -n "$MAX_POSTS")
           echo "count=$(echo -n "$FILES" | grep -c . || true)" >> "$GITHUB_OUTPUT"
-          echo "This run posts up to ${MAX_POSTS} of ${ALL_COUNT} drafted-but-unposted Short(s) found today."
+          echo "This run posts up to ${MAX_POSTS} of ${ALL_COUNT} queued, never-posted Short(s)."
           {
             echo "files<<SHORTS_EOF"
             echo "$FILES"
@@ -158,9 +164,9 @@ jobs:
               continue
             fi
             echo "::endgroup::"
-            # Move out of the pending folder (find's -maxdepth 1 won't see
-            # subdirectories) so a later run picks the NEXT queued Short
-            # instead of re-uploading this same one as a duplicate.
+            # Move into posted/ (excluded from the find step's scan via
+            # -not -path '*/posted/*') so a later run picks the NEXT queued
+            # Short instead of re-uploading this same one as a duplicate.
             mv "$file" "$POSTED_DIR/"
           done <<< "${{ steps.files.outputs.files }}"
           echo "posted_any=$([ -n "$(find "$POSTED_DIR" -maxdepth 1 -name '*.json' 2>/dev/null)" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
