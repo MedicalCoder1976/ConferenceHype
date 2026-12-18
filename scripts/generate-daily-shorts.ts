@@ -1,11 +1,10 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import OpenAI from "openai";
 import { z } from "zod";
 import { loadEnvConfig } from "@next/env";
 import { env } from "@/lib/env";
 import { getBroadcastWriteoutsFromDb } from "@/lib/db";
-import type { BroadcastWriteout, BroadcastWriteoutCard } from "@/lib/types";
 
 loadEnvConfig(process.cwd());
 
@@ -16,11 +15,25 @@ loadEnvConfig(process.cwd());
 // render_short.py and upload-short.ts to pick up next. This script only
 // writes files -- it never renders or uploads anything itself, and it never
 // touches YouTube.
+//
+// Two source pools, because the production system currently has two
+// different places real aired content lives: the general `broadcast_writeouts`
+// table (every hourly/journal broadcast writes here) and, for the ongoing
+// conference marathon events specifically, the committed grok/programs +
+// grok/x-posts file tree (confirmed 2026-12-18: broadcast_writeouts had only
+// 1 delivered row in its most recent 100, with zero eligible cards in it --
+// the marathon system doesn't write into that table the way the standard
+// hourly pipeline does). Both pools are pooled together and compete on the
+// same score/diversity/validation logic below; whichever actually has fresh
+// material wins. If broadcast_writeouts becomes the dominant source again
+// once the marathon period ends, this still works unchanged -- the grok/
+// reader just returns nothing once those directories stop gaining new dates.
 
 const SHORTS_PER_RUN = 3;
 const LOOKBACK_HOURS = 30;
 const CONTENT_DIR = path.join(process.cwd(), "shorts-engine", "content");
 const LEDGER_PATH = path.join(CONTENT_DIR, "_used-sources.json");
+const YOUTUBE_URL_PATTERN = /^https:\/\/(www\.)?(youtube\.com\/watch\?v=|youtu\.be\/)/;
 
 // Deliberately duplicated from shorts-engine/src/types.ts, not imported --
 // shorts-engine is a standalone project excluded from this app's tsconfig
@@ -100,10 +113,19 @@ type ShortProps = z.infer<typeof shortPropsSchema>;
 const MIN_TOTAL_WORDS = 45;
 const MAX_TOTAL_WORDS = 72;
 
-type EligibleCard = {
-  writeout: BroadcastWriteout;
-  card: BroadcastWriteoutCard;
-  sourceKey: string;
+// Common shape both source pools get normalized into. `id` is the dedup
+// ledger key; `groupId` is what "distinct source broadcast" means for the
+// diversity selection below (one Supabase writeout, or one grok program
+// block -- never two Shorts from the same `groupId`).
+type CandidateSource = {
+  id: string;
+  groupId: string;
+  title: string;
+  script: string;
+  sourceLabel?: string;
+  sourceUrl?: string;
+  relatedVideoTitle: string;
+  relatedVideoUrl: string;
 };
 
 function wordCount(text: string) {
@@ -127,21 +149,20 @@ async function saveUsedSourceKeys(keys: Set<string>) {
 
 // allowStale=false applies the normal LOOKBACK_HOURS freshness window.
 // allowStale=true drops that window entirely and considers every delivered
-// broadcast getBroadcastWriteoutsFromDb returns (already newest-first) --
-// used as a fallback so a quiet stretch with nothing newly aired still
-// surfaces the most recent still-unused material instead of posting
-// nothing. Prints stage-by-stage counts either way so an empty result is
-// diagnosable from the run's own log instead of a bare "nothing found".
-async function getEligibleCards(allowStale: boolean): Promise<EligibleCard[]> {
+// broadcast getBroadcastWriteoutsFromDb returns (already newest-first).
+// `sourceUrl` is NOT required here (unlike earlier) -- it turned out to be
+// too strict a filter; a card can be genuinely real and script-grounded
+// without one, and the LLM prompt is told to omit the "Source URL" line
+// entirely rather than print "undefined" when it's absent.
+async function getCandidatesFromWriteouts(allowStale: boolean): Promise<CandidateSource[]> {
   const writeouts = await getBroadcastWriteoutsFromDb(100);
   if (!writeouts) {
-    console.log("  getBroadcastWriteoutsFromDb returned null (Supabase not configured?).");
+    console.log("  [writeouts] getBroadcastWriteoutsFromDb returned null (Supabase not configured?).");
     return [];
   }
 
   const cutoff = allowStale ? 0 : Date.now() - LOOKBACK_HOURS * 60 * 60 * 1000;
-  const used = await loadUsedSourceKeys();
-  const eligible: EligibleCard[] = [];
+  const candidates: CandidateSource[] = [];
   let deliveredCount = 0;
   let withinWindowCount = 0;
 
@@ -153,27 +174,134 @@ async function getEligibleCards(allowStale: boolean): Promise<EligibleCard[]> {
 
     for (const card of writeout.cards) {
       if (card.kind !== "content") continue;
-      if (!card.script?.trim() || !card.sourceUrl?.trim()) continue;
+      if (!card.script?.trim()) continue;
       if (card.riskFlags?.length) continue;
-      const sourceKey = `${writeout.id}:${card.position}`;
-      if (used.has(sourceKey)) continue;
-      eligible.push({ writeout, card, sourceKey });
+      candidates.push({
+        id: `writeout:${writeout.id}:${card.position}`,
+        groupId: `writeout:${writeout.id}`,
+        title: card.title,
+        script: card.script,
+        sourceLabel: card.sourceLabel,
+        sourceUrl: card.sourceUrl,
+        relatedVideoTitle: writeout.title,
+        relatedVideoUrl: writeout.youtubeUrl
+      });
     }
   }
   console.log(
-    `  (${allowStale ? "no time limit" : `last ${LOOKBACK_HOURS}h`}) fetched ${writeouts.length} writeouts, ` +
-    `${deliveredCount} successfully delivered, ${withinWindowCount} in window, ${eligible.length} eligible unused cards.`
+    `  [writeouts] (${allowStale ? "no time limit" : `last ${LOOKBACK_HOURS}h`}) fetched ${writeouts.length}, ` +
+    `${deliveredCount} successfully delivered, ${withinWindowCount} in window, ${candidates.length} eligible cards.`
   );
-  return eligible;
+  return candidates;
+}
+
+// grok/programs/<date>/<program>/*.json are the drafted narration cards for
+// the ongoing conference marathon broadcasts; grok/x-posts/<date>/<program>.json
+// (same block name) carries that program's real, confirmed youtube_watch_url
+// once it has actually aired. A program with no matching link file hasn't
+// been confirmed live yet and is skipped entirely -- never fabricate a
+// relatedVideoUrl.
+async function getCandidatesFromGrok(): Promise<CandidateSource[]> {
+  const programsRoot = path.join(process.cwd(), "grok", "programs");
+  const xPostsRoot = path.join(process.cwd(), "grok", "x-posts");
+  const candidates: CandidateSource[] = [];
+
+  let dateDirs: string[] = [];
+  try {
+    dateDirs = await readdir(programsRoot);
+  } catch {
+    console.log("  [grok] grok/programs does not exist -- skipping this source.");
+    return [];
+  }
+
+  let programBlocksSeen = 0;
+  let programBlocksLinked = 0;
+
+  for (const date of dateDirs) {
+    let programDirs: string[] = [];
+    try {
+      programDirs = await readdir(path.join(programsRoot, date));
+    } catch {
+      continue;
+    }
+
+    for (const program of programDirs) {
+      programBlocksSeen += 1;
+      let relatedVideoTitle: string | undefined;
+      let relatedVideoUrl: string | undefined;
+      try {
+        const xPostRaw = await readFile(path.join(xPostsRoot, date, `${program}.json`), "utf-8");
+        const xPost = JSON.parse(xPostRaw) as { event_title?: string; youtube_watch_url?: string };
+        if (xPost.youtube_watch_url && YOUTUBE_URL_PATTERN.test(xPost.youtube_watch_url)) {
+          relatedVideoUrl = xPost.youtube_watch_url;
+          relatedVideoTitle = xPost.event_title?.trim() || `${date} ${program}`;
+        }
+      } catch {
+        // No link file yet, or it has no confirmed URL -- this block hasn't
+        // aired (or isn't confirmed live) yet.
+      }
+      if (!relatedVideoUrl || !relatedVideoTitle) continue;
+      programBlocksLinked += 1;
+
+      const programDir = path.join(programsRoot, date, program);
+      let cardFiles: string[] = [];
+      try {
+        cardFiles = (await readdir(programDir)).filter((f) => f.endsWith(".json"));
+      } catch {
+        continue;
+      }
+
+      for (const cardFile of cardFiles) {
+        try {
+          const cardRaw = await readFile(path.join(programDir, cardFile), "utf-8");
+          const card = JSON.parse(cardRaw) as {
+            title?: string;
+            narrative?: string;
+            sourceUrl?: string;
+            sourceName?: string;
+            status?: string;
+          };
+          if (!card.title?.trim() || !card.narrative?.trim()) continue;
+          if (card.status && ["rejected", "unsafe", "failed"].includes(card.status)) continue;
+          candidates.push({
+            id: `grok:${date}:${program}:${cardFile}`,
+            groupId: `grok:${date}:${program}`,
+            title: card.title,
+            script: card.narrative,
+            sourceLabel: card.sourceName,
+            sourceUrl: card.sourceUrl,
+            relatedVideoTitle,
+            relatedVideoUrl
+          });
+        } catch {
+          continue;
+        }
+      }
+    }
+  }
+  console.log(
+    `  [grok] ${dateDirs.length} dates, ${programBlocksSeen} program blocks, ` +
+    `${programBlocksLinked} with a confirmed aired video, ${candidates.length} candidate cards.`
+  );
+  return candidates;
+}
+
+async function getAllCandidates(allowStale: boolean): Promise<CandidateSource[]> {
+  const [fromWriteouts, fromGrok] = await Promise.all([
+    getCandidatesFromWriteouts(allowStale),
+    getCandidatesFromGrok()
+  ]);
+  const used = await loadUsedSourceKeys();
+  return [...fromWriteouts, ...fromGrok].filter((candidate) => !used.has(candidate.id));
 }
 
 // Cheap, deterministic heuristic (no LLM cost) for "does this card contain a
 // Short-worthy head-to-head result" -- counts numeric/percentage tokens and
 // comparison language. This only ranks candidates; the LLM never sees this
-// score, and a low-scoring broadcast with no real comparative data simply
-// won't produce any Shorts that day rather than forcing a weak one.
-function scoreCard(card: BroadcastWriteoutCard): number {
-  const text = card.script ?? "";
+// score, and a low-scoring pool with no real comparative data simply won't
+// produce any Shorts that day rather than forcing a weak one.
+function scoreCandidate(candidate: CandidateSource): number {
+  const text = candidate.script;
   const percentMatches = text.match(/\d+(\.\d+)?\s?%/g)?.length ?? 0;
   const numberMatches = text.match(/\b\d+(\.\d+)?\b/g)?.length ?? 0;
   const comparisonWords = (text.match(/\bversus\b|\bcompared (with|to)\b|\bvs\.?\b/gi) ?? []).length;
@@ -196,7 +324,7 @@ const GENERIC_TITLE_WORDS = new Set([
   "untreated", "previously", "relapsed", "refractory", "first-line", "second-line",
   "rate", "rates", "survival", "free", "term", "yields", "yield", "demonstrates",
   "demonstrate", "improved", "increases", "increase", "reduces", "reduce", "confirms",
-  "confirmed", "analysis", "interim", "long", "durable", "sustained"
+  "confirmed", "analysis", "interim", "long", "durable"
 ]);
 
 function significantTitleWords(title: string): Set<string> {
@@ -211,46 +339,44 @@ function significantTitleWords(title: string): Set<string> {
 
 // Picks up to `count` candidates. Two levels of diversity, both keyed off
 // the card's own title (disease/drug names survive; trial-report boilerplate
-// like "Phase 3" or "Boosts Response Rate" is filtered out first):
-//   1. Strict pass: distinct source broadcast AND no shared significant
-//      title word with any already-picked candidate -- this is what
-//      actually stops two different hematology broadcasts both surfacing,
+// is filtered out first):
+//   1. Strict pass: distinct source group (broadcast/program block) AND no
+//      shared significant title word with any already-picked candidate --
+//      this is what actually stops two different broadcasts both surfacing,
 //      say, two different myelofibrosis trials.
-//   2. Relaxed pass: distinct source broadcast only, if the pool wasn't
+//   2. Relaxed pass: distinct source group only, if the pool wasn't
 //      topically diverse enough to fill `count` under the strict rule.
-// There is deliberately no third "same broadcast" fallback: on a thin or
+// There is deliberately no third "same source group" fallback: on a thin or
 // repetitive day this returns fewer than `count` Shorts rather than ever
 // posting two pointing at the same underlying video.
-function selectDiverseCandidates(cards: EligibleCard[], count: number): EligibleCard[] {
-  const scored = cards
-    .map((entry) => ({ entry, score: scoreCard(entry.card), words: significantTitleWords(entry.card.title) }))
+function selectDiverseCandidates(candidates: CandidateSource[], count: number): CandidateSource[] {
+  const scored = candidates
+    .map((candidate) => ({ candidate, score: scoreCandidate(candidate), words: significantTitleWords(candidate.title) }))
     .sort((a, b) => b.score - a.score);
 
   const selected: typeof scored = [];
-  const usedWriteoutIds = new Set<string>();
+  const usedGroupIds = new Set<string>();
 
-  for (const candidate of scored) {
+  for (const entry of scored) {
     if (selected.length >= count) break;
-    if (usedWriteoutIds.has(candidate.entry.writeout.id)) continue;
-    const overlapsExisting = selected.some((picked) =>
-      [...candidate.words].some((word) => picked.words.has(word))
-    );
+    if (usedGroupIds.has(entry.candidate.groupId)) continue;
+    const overlapsExisting = selected.some((picked) => [...entry.words].some((word) => picked.words.has(word)));
     if (overlapsExisting) continue;
-    selected.push(candidate);
-    usedWriteoutIds.add(candidate.entry.writeout.id);
+    selected.push(entry);
+    usedGroupIds.add(entry.candidate.groupId);
   }
 
   if (selected.length < count) {
-    for (const candidate of scored) {
+    for (const entry of scored) {
       if (selected.length >= count) break;
-      if (selected.includes(candidate)) continue;
-      if (usedWriteoutIds.has(candidate.entry.writeout.id)) continue;
-      selected.push(candidate);
-      usedWriteoutIds.add(candidate.entry.writeout.id);
+      if (selected.includes(entry)) continue;
+      if (usedGroupIds.has(entry.candidate.groupId)) continue;
+      selected.push(entry);
+      usedGroupIds.add(entry.candidate.groupId);
     }
   }
 
-  return selected.map((candidate) => candidate.entry);
+  return selected.map((entry) => entry.candidate);
 }
 
 const FEW_SHOT_EXAMPLE = {
@@ -320,8 +446,8 @@ const FEW_SHOT_EXAMPLE = {
   }
 };
 
-function buildPrompt(entry: EligibleCard) {
-  const { writeout, card } = entry;
+function buildPrompt(candidate: CandidateSource) {
+  const sourceLine = candidate.sourceUrl ? `Source URL: ${candidate.sourceUrl}\n` : "";
   return `You are drafting one ConferenceHype YouTube Short: a 6-slide, ~25-30 second vertical video summarizing one clinical-trial or medical-research finding. Return ONLY valid JSON matching the exact shape of the example below -- same keys, same nesting, no extra or missing fields.
 
 HARD RULES:
@@ -332,33 +458,32 @@ HARD RULES:
 - slide6Text must end with exactly this sentence, verbatim: "ConferenceHype is AI commentary only, not medical advice."
 - The combined word count of all six slideNText fields together must be between ${MIN_TOTAL_WORDS} and ${MAX_TOTAL_WORDS} words. This is a hard budget calibrated from real production data (a longer first attempt measurably hurt retention) -- count carefully and trim rather than exceed it.
 - slide2Chart's baselineBarHeightPx/challengerBarHeightPx must be proportional integers between 20 and 360, with the larger of the two real-world values getting a height at or near 360.
-- meta.relatedVideoUrl must be exactly: ${writeout.youtubeUrl}
-- meta.relatedVideoTitle must be exactly: ${writeout.title}
+- meta.relatedVideoUrl must be exactly: ${candidate.relatedVideoUrl}
+- meta.relatedVideoTitle must be exactly: ${candidate.relatedVideoTitle}
 - meta.hashtags must include "#Shorts".
-- meta.slotId must be exactly: ${entry.sourceKey.replace(/[^a-zA-Z0-9]+/g, "-").toLowerCase()}
+- meta.slotId must be exactly: ${candidate.id.replace(/[^a-zA-Z0-9]+/g, "-").toLowerCase()}
 
 EXAMPLE (different source, shown only for exact shape/style -- do not reuse its facts):
 ${JSON.stringify(FEW_SHOT_EXAMPLE, null, 2)}
 
 SOURCE CARD TO DRAFT FROM:
-Title: ${card.title}
-Source: ${card.sourceLabel ?? "unknown"}
-Source URL: ${card.sourceUrl}
-Script: ${card.script}
+Title: ${candidate.title}
+Source: ${candidate.sourceLabel ?? "unknown"}
+${sourceLine}Script: ${candidate.script}
 
 Long-form broadcast this Short should drive traffic to:
-Title: ${writeout.title}
-URL: ${writeout.youtubeUrl}`;
+Title: ${candidate.relatedVideoTitle}
+URL: ${candidate.relatedVideoUrl}`;
 }
 
-async function draftShortProps(entry: EligibleCard): Promise<ShortProps> {
+async function draftShortProps(candidate: CandidateSource): Promise<ShortProps> {
   if (!env.LLM_API_KEY) {
     throw new Error("LLM_API_KEY is not configured -- cannot draft Shorts.");
   }
   const client = new OpenAI({ apiKey: env.LLM_API_KEY, baseURL: env.LLM_BASE_URL });
   const response = await client.chat.completions.create({
     model: env.LLM_MODEL,
-    messages: [{ role: "user", content: buildPrompt(entry) }],
+    messages: [{ role: "user", content: buildPrompt(candidate) }],
     response_format: { type: "json_object" },
     temperature: 0.4
   });
@@ -383,13 +508,13 @@ async function main() {
   await mkdir(outDir, { recursive: true });
 
   console.log(`Checking the last ${LOOKBACK_HOURS}h for fresh, unused broadcast cards...`);
-  let eligible = await getEligibleCards(false);
+  let eligible = await getAllCandidates(false);
   if (eligible.length === 0) {
     console.log("Nothing fresh -- falling back to the most recent available broadcast(s) regardless of age.");
-    eligible = await getEligibleCards(true);
+    eligible = await getAllCandidates(true);
   }
   if (eligible.length === 0) {
-    console.log("No eligible, unused broadcast cards found at all (even with no time limit). Nothing to draft today.");
+    console.log("No eligible, unused cards found in either source pool. Nothing to draft today.");
     return;
   }
 
@@ -397,19 +522,19 @@ async function main() {
   const used = await loadUsedSourceKeys();
   const writtenPaths: string[] = [];
 
-  for (const entry of candidates) {
+  for (const candidate of candidates) {
     try {
-      const shortProps = await draftShortProps(entry);
+      const shortProps = await draftShortProps(candidate);
       const filePath = path.join(outDir, `${shortProps.meta.slotId}.json`);
       await writeFile(filePath, JSON.stringify(shortProps, null, 2) + "\n", "utf-8");
-      used.add(entry.sourceKey);
+      used.add(candidate.id);
       writtenPaths.push(filePath);
-      console.log(`Drafted ${filePath} from "${entry.card.title}" (${entry.writeout.title})`);
+      console.log(`Drafted ${filePath} from "${candidate.title}" (${candidate.relatedVideoTitle})`);
     } catch (error) {
       // One bad draft shouldn't block the other candidates for the day --
       // log it and move on, same as this repo's existing "skip the one that
       // fails validation, don't force it through" pattern elsewhere.
-      console.error(`Skipped candidate "${entry.card.title}": ${(error as Error).message}`);
+      console.error(`Skipped candidate "${candidate.title}": ${(error as Error).message}`);
     }
   }
 
