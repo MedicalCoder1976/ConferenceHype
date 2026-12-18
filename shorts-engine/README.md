@@ -109,10 +109,13 @@ itself:
    logged and skipped, not forced through, and stays eligible for the next
    run since its source card is only added to the ledger on success.
 5. The workflow commits the accepted JSON files, then renders and uploads
-   each one -- **privately**, same safety valve as the manual workflow.
-   Nothing here is set to auto-publish; an operator still reviews each one
-   in YouTube Studio (and sets its "Related video" link, which the API
-   still can't do) before making it public.
+   each one. **Operator decision (2026-12-18): uploads go public
+   immediately** (`PUBLISH: "true"` in the workflow) while this pipeline is
+   being watched closely, rather than sitting private for review first --
+   revert that one line to unset in `youtube-shorts-daily.yml` to go back
+   to private-for-review. Either way, an operator still needs to set each
+   video's "Related video" link manually in YouTube Studio, since the API
+   has no field for that.
 
 ## Writing a new Short
 

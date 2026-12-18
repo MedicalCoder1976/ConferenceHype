@@ -109,6 +109,10 @@ jobs:
           YOUTUBE_OAUTH_CLIENT_ID: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID }}
           YOUTUBE_OAUTH_CLIENT_SECRET: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET }}
           YOUTUBE_OAUTH_REFRESH_TOKEN: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN }}
+          # Operator decision (2026-12-18): publish directly instead of
+          # private-for-review while this pipeline is being monitored
+          # closely. Revert to unset (private) to go back to the review gate.
+          PUBLISH: "true"
         run: |
           # Deliberately no `set -e`: one Short failing to render/upload must
           # not block the other 1-2 drafted the same run. Each failure is
