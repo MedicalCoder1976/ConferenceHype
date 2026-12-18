@@ -29,7 +29,10 @@ loadEnvConfig(process.cwd());
 // once the marathon period ends, this still works unchanged -- the grok/
 // reader just returns nothing once those directories stop gaining new dates.
 
-const SHORTS_PER_RUN = 3;
+// Operator rule (2026-12-18): draft (and separately, post) one at a time
+// by default -- override with SHORTS_PER_RUN=<n> when more are wanted in a
+// single run.
+const SHORTS_PER_RUN = Number(process.env.SHORTS_PER_RUN) || 1;
 const LOOKBACK_HOURS = 30;
 const CONTENT_DIR = path.join(process.cwd(), "shorts-engine", "content");
 const LEDGER_PATH = path.join(CONTENT_DIR, "_used-sources.json");

@@ -82,23 +82,29 @@ to the template itself.
 
 `scripts/generate-daily-shorts.ts` (in the main repo, not here, since it
 needs `lib/db.ts` and the LLM) runs on `.github/workflows/youtube-shorts-daily.yml`'s
-own schedule (roughly 3x/day) and does the selection + drafting work by
-itself:
+own schedule (roughly 3x/day, UTC 02:40/10:40/18:40) and does the selection
++ drafting work by itself:
 
-1. Queries `broadcast_writeouts` for recently-aired, successfully-delivered
-   broadcasts (`status: "queued"`, has a YouTube video id, within the last
-   30 hours) -- this covers every hourly/journal/marathon broadcast format,
-   not just one event.
-2. Flattens their real `cards` (the actual aired title/script/source for
-   each segment), skips music-transition cards and anything with risk
-   flags, and skips any card already turned into a Short before (tracked in
-   `content/_used-sources.json`, a plain committed ledger -- no database
-   schema change needed for this).
-3. Scores the rest with a cheap, deterministic heuristic (percentage/number
-   density, comparison language like "versus") -- no LLM cost for this
-   step -- and picks up to 3, preferring one per distinct source broadcast
-   so the day's 3 Shorts don't all link back to the same long-form video.
-4. For each pick, calls the same LLM pattern as `lib/generation/llm.ts`
+1. Pools candidates from **two** source pools, because production currently
+   has two different places real aired content lives: `broadcast_writeouts`
+   (every hourly/journal broadcast writes here; `status: "queued"`, has a
+   YouTube video id, within the last 30 hours, falling back to any age if
+   nothing's fresh) and, for the ongoing conference marathon specifically,
+   `grok/programs/<date>/<program>/*.json` cross-linked to its real aired
+   video via `grok/x-posts/<date>/<program>.json` of the same block name
+   (confirmed 2026-12-18: `broadcast_writeouts` had just 1 delivered row
+   with zero eligible cards in its most recent 100 -- the marathon system
+   doesn't write into that table the way the standard hourly pipeline
+   does). Both pools skip anything already turned into a Short before
+   (tracked in `content/_used-sources.json`, a plain committed ledger -- no
+   database schema change needed for this).
+2. Scores the unused candidates with a cheap, deterministic heuristic
+   (percentage/number density, comparison language like "versus") -- no LLM
+   cost for this step -- and picks `SHORTS_PER_RUN` (env var, **default
+   1**), preferring a distinct source broadcast *and* no shared significant
+   title word with any other pick in the same run, so Shorts drafted
+   together don't all link back to the same video or the same topic.
+3. For each pick, calls the same LLM pattern as `lib/generation/llm.ts`
    with a prompt that embeds the exact `ShortProps` shape, a real worked
    example, and the hard rules learned from the first published Short
    (lead with the number, stay within the calibrated word budget, never
@@ -107,15 +113,34 @@ itself:
    from `src/types.ts`, same reasoning as `src/brand.ts`'s color
    duplication) before being accepted -- a draft that fails validation is
    logged and skipped, not forced through, and stays eligible for the next
-   run since its source card is only added to the ledger on success.
-5. The workflow commits the accepted JSON files, then renders and uploads
-   each one. **Operator decision (2026-12-18): uploads go public
-   immediately** (`PUBLISH: "true"` in the workflow) while this pipeline is
-   being watched closely, rather than sitting private for review first --
-   revert that one line to unset in `youtube-shorts-daily.yml` to go back
-   to private-for-review. Either way, an operator still needs to set each
-   video's "Related video" link manually in YouTube Studio, since the API
-   has no field for that.
+   run since its source card is only added to the ledger on success. Every
+   run also writes `content/_last-run-debug.json` (committed, sanitized --
+   never raw provider error text) recording exactly why each attempt
+   succeeded or failed, so a failure is diagnosable from git history alone.
+4. The workflow commits the accepted JSON files, then renders and uploads
+   **one** drafted-but-not-yet-posted Short per run by default -- never a
+   batch, even if several are sitting in that day's folder (e.g. from a
+   manual catch-up draft) -- pass a higher `max_posts` on a manual
+   `workflow_dispatch` run to post more in one go. A successfully-posted
+   file is moved into that day's `posted/` subfolder and the move is
+   committed, so a later run never re-uploads the same Short as a
+   duplicate. **Operator decision (2026-12-18): uploads go public
+   immediately** (`PUBLISH: "true"` in the workflow) rather than sitting
+   private for review first -- revert that one line to unset in
+   `youtube-shorts-daily.yml` to go back to private-for-review. Either way,
+   an operator still needs to set each video's "Related video" link
+   manually in YouTube Studio, since the API has no field for that.
+
+**Known gap (2026-12-18):** the LLM drafting step is currently blocked by
+`llm_request_failed:402` (Payment Required) on the provider account behind
+`LLM_API_KEY`/`LLM_BASE_URL` -- a billing issue, not a code bug; candidate
+discovery and selection were verified working correctly against real data.
+Until that account's billing is resolved, new Shorts can be hand-drafted
+the same way the first several were: pick a real candidate (the script's
+own diagnostics / `_last-run-debug.json` show what it already selected),
+write the `ShortProps` JSON by hand into that day's `content/<date>/`
+folder, add its source key to `_used-sources.json`, commit, and the next
+workflow run (manual or scheduled) will render and post it like any other.
 
 ## Writing a new Short
 

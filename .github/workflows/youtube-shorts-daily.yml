@@ -1,18 +1,26 @@
 name: YouTube Shorts (daily automated)
 
-# Automatically drafts up to 3 Shorts a day from already-aired broadcasts
+# Drafts 1 new Short per run from already-aired broadcasts
 # (scripts/generate-daily-shorts.ts picks un-used, numerically-rich cards
-# from recent broadcast_writeouts and drafts each via the same LLM pattern
-# every other generation path in this repo uses), commits the drafted JSON
-# for an audit trail, then renders and uploads each one.
+# from recent broadcast_writeouts/grok content and drafts it via the same
+# LLM pattern every other generation path in this repo uses), commits the
+# drafted JSON for an audit trail, then renders and uploads exactly ONE
+# drafted-but-not-yet-posted Short -- never a batch, even if several are
+# sitting in today's folder (e.g. from a manual catch-up draft). Operator
+# rule (2026-12-18): post one at a time by default; pass a higher
+# `max_posts` on a manual workflow_dispatch run to post more in one go.
 #
-# Uploads are PRIVATE (no PUBLISH=true here) so an operator reviews every
-# automated Short in YouTube Studio before it goes public -- this is the
-# deliberate safety valve while this pipeline is new. The existing
-# youtube-shorts.yml (workflow_dispatch-only, pick-your-own content file)
-# still exists separately for one-off/manual Shorts.
+# Uploads are PUBLIC immediately (PUBLISH=true, operator decision
+# 2026-12-18). The existing youtube-shorts.yml (workflow_dispatch-only,
+# pick-your-own content file) still exists separately for one-off/manual
+# Shorts.
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      max_posts:
+        description: "How many drafted-but-unposted Shorts to render+upload this run"
+        required: true
+        default: "1"
   schedule:
     # Three roughly 8-hour-spaced runs a day (UTC). Offset from :00/:15 to
     # avoid piling onto the same runner-minute as youtube-stream.yml (:15)
@@ -43,6 +51,7 @@ jobs:
         id: draft
         run: npx tsx scripts/generate-daily-shorts.ts
         env:
+          SHORTS_PER_RUN: ${{ inputs.max_posts || '1' }}
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
@@ -65,11 +74,16 @@ jobs:
 
       - name: Find today's drafted Shorts
         id: files
+        env:
+          MAX_POSTS: ${{ inputs.max_posts || '1' }}
         run: |
           TODAY=$(date -u +%F)
           mkdir -p "shorts-engine/content/${TODAY}"
-          FILES=$(find "shorts-engine/content/${TODAY}" -maxdepth 1 -name '*.json' | sort)
+          ALL_FILES=$(find "shorts-engine/content/${TODAY}" -maxdepth 1 -name '*.json' | sort)
+          ALL_COUNT=$(echo -n "$ALL_FILES" | grep -c . || true)
+          FILES=$(echo -n "$ALL_FILES" | head -n "$MAX_POSTS")
           echo "count=$(echo -n "$FILES" | grep -c . || true)" >> "$GITHUB_OUTPUT"
+          echo "This run posts up to ${MAX_POSTS} of ${ALL_COUNT} drafted-but-unposted Short(s) found today."
           {
             echo "files<<SHORTS_EOF"
             echo "$FILES"
@@ -104,6 +118,7 @@ jobs:
             libgbm1 libasound2t64
 
       - name: Render and upload each drafted Short
+        id: render
         if: steps.files.outputs.count != '0'
         env:
           YOUTUBE_OAUTH_CLIENT_ID: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID }}
@@ -115,9 +130,12 @@ jobs:
           PUBLISH: "true"
         run: |
           # Deliberately no `set -e`: one Short failing to render/upload must
-          # not block the other 1-2 drafted the same run. Each failure is
+          # not block any other one selected the same run. Each failure is
           # logged and the step still ends non-zero overall so the run shows
-          # red, but every candidate gets its own independent attempt.
+          # red, but every selected file gets its own independent attempt.
+          TODAY=$(date -u +%F)
+          POSTED_DIR="shorts-engine/content/${TODAY}/posted"
+          mkdir -p "$POSTED_DIR"
           OVERALL_STATUS=0
           while IFS= read -r file; do
             [ -z "$file" ] && continue
@@ -125,22 +143,41 @@ jobs:
             echo "::group::Rendering $SLOT_ID"
             if ! python shorts-engine/scripts/render_short.py "$file"; then
               echo "::endgroup::"
-              echo "::error::Render failed for $SLOT_ID -- skipping its upload."
+              echo "::error::Render failed for $SLOT_ID -- leaving it queued for a later run."
               OVERALL_STATUS=1
               continue
             fi
             echo "::endgroup::"
             MANIFEST="shorts-engine/output/${SLOT_ID}_upload.json"
-            echo "::group::Uploading $SLOT_ID (private)"
+            echo "::group::Uploading $SLOT_ID"
             if ! UPLOAD_MANIFEST="$MANIFEST" npx tsx scripts/upload-short.ts; then
               echo "::endgroup::"
-              echo "::error::Upload failed for $SLOT_ID."
+              echo "::error::Upload failed for $SLOT_ID -- leaving it queued for a later run."
               OVERALL_STATUS=1
               continue
             fi
             echo "::endgroup::"
+            # Move out of the pending folder (find's -maxdepth 1 won't see
+            # subdirectories) so a later run picks the NEXT queued Short
+            # instead of re-uploading this same one as a duplicate.
+            mv "$file" "$POSTED_DIR/"
           done <<< "${{ steps.files.outputs.files }}"
+          echo "posted_any=$([ -n "$(find "$POSTED_DIR" -maxdepth 1 -name '*.json' 2>/dev/null)" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
           exit $OVERALL_STATUS
+
+      - name: Mark posted Shorts so they are never re-uploaded
+        if: always() && steps.render.outputs.posted_any == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add shorts-engine/content/
+          if git diff --cached --quiet; then echo "Nothing to mark posted."; exit 0; fi
+          git commit -m "Mark posted Shorts"
+          for attempt in 1 2 3 4; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep $((attempt * 5))
+          done
+          exit 1
 
       - name: Upload render artifacts
         if: always() && steps.files.outputs.count != '0'
