@@ -1,0 +1,21 @@
+{
+  "schema": "conferencehype_x_post_links_v1",
+  "date": "2026-12-18",
+  "block": "oncology-00",
+  "event_title": "Oncology Marathon Broadcast: ASCO & ESMO 2026 Recaps | Fri Dec 18, 12 AM ET | ConferenceHype",
+  "airs_et": "Fri 12:00 AM - Fri 3:00 AM",
+  "starts_at_utc": "2026-12-18T05:00:00Z",
+  "ends_at_utc": "2026-12-18T08:00:00Z",
+  "youtube_watch_url": "https://www.youtube.com/watch?v=j2OsWfqy-QE",
+  "x_broadcast_url": null,
+  "what_airs": "ASCO 2026 and ESMO 2026, ESMO Asia and ESMO IO recap videos",
+  "x_broadcast_title": "Oncology Marathon Broadcast: ASCO & ESMO 2026 Recaps | Fri Dec 18, 12 AM ET",
+  "draft_posts": [
+    "Live now on YouTube and X: Oncology Marathon Broadcast: ASCO & ESMO 2026 Recaps | Fri Dec 18, 12 AM ET. ASCO 2026 and ESMO 2026, ESMO Asia and ESMO IO recap videos. Watch: https://www.youtube.com/watch?v=j2OsWfqy-QE #ESMO2026 #ASCO2026 @myESMO @ASCO"
+  ],
+  "grok": {
+    "status": "pending",
+    "scheduled_posts": []
+  },
+  "written_at": "2026-12-18T03:05:42.347Z"
+}
