@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "slotId": "grok-2026-12-13-program-2-27-json",
+    "youtubeTitle": "ASH 2026: TreoFluMel Raises NRM in AML Without Cutting Relapse #Shorts",
+    "youtubeDescription": "ASH 2026 abstract 4194: adding melphalan to treosulfan and fludarabine conditioning raised 2-year non-relapse mortality from 9.8% to 21.5% in adults with AML in first complete remission (matched-pair analysis, n=439) with no reduction in relapse or improvement in survival.\n\nSource: Blood, ASH 2026 abstract 4194. https://doi.org/10.1182/blood-2026-4194\n\nAudience: Hematologists, Oncologists, Physicians, Advanced Practice Providers (APPs).\n\n#ASH2026 #AML #BMT #Shorts",
+    "hashtags": [
+      "#Shorts",
+      "#ASH2026",
+      "#AML",
+      "#BMT",
+      "#Hematology"
+    ],
+    "relatedVideoTitle": "Hematology Marathon Broadcast #ASH2026 Day 3, Afternoon | ConferenceHype",
+    "relatedVideoUrl": "https://www.youtube.com/watch?v=_EOfbciY4_w"
+  },
+  "audio": {
+    "slide1Text": "21.5% 2-year NRM with TreoFluMel vs 9.8% with TreoFlu in AML.",
+    "slide2Text": "More than double the non-relapse mortality, no relapse benefit.",
+    "slide3Text": "Matched-pair analysis from EBMT registry, n=439 AML patients in CR1.",
+    "slide4Text": "Higher severe acute GVHD and delayed engraftment with added melphalan.",
+    "slide5Text": "No difference in 2-year OS or LFS; relapse remained leading cause of death.",
+    "slide6Text": "Full breakdown linked below. Like and subscribe for more. ConferenceHype is AI commentary only, not medical advice."
+  },
+  "slide1Hook": {
+    "badgeText": "ASH 2026 - REGISTRY ANALYSIS",
+    "metricPrefix": "",
+    "metricTarget": 22,
+    "metricSuffix": "%",
+    "headline": "2-YEAR NRM WITH TREOFLUMEL IN AML",
+    "footerText": "TREOSULFAN-FLUDARABINE-MELPHALAN VS TREOFLU"
+  },
+  "slide2Chart": {
+    "eyebrow": "HEAD-TO-HEAD",
+    "title": "2-Year Non-Relapse Mortality",
+    "baselineTopLabel": "9.8%",
+    "baselineBarHeightPx": 164,
+    "baselineBottomLabel": "Treo + Flu",
+    "challengerTopLabel": "21.5%",
+    "challengerBarHeightPx": 360,
+    "challengerBottomLabel": "+ Melphalan",
+    "footerText": "HR 2.44, p=0.002 - matched n=439"
+  },
+  "slide3Mechanism": {
+    "eyebrow": "CONDITIONING REGIMEN",
+    "sponsorTag": "EBMT REGISTRY",
+    "title": "Treosulfan/Fludarabine + Melphalan",
+    "description": "Adding melphalan to treosulfan and fludarabine conditioning for adults with AML in first complete remission undergoing first allogeneic HCT.",
+    "footerText": "Propensity-score matched, ages 18+, median age 59.2 years"
+  },
+  "slide4ClinicalStakes": {
+    "eyebrow": "SAFETY OUTCOMES",
+    "tag": "INCREASED TOXICITY",
+    "title": "Higher Severe Acute GVHD and Delayed Recovery",
+    "description": "Grade 3-4 acute GVHD 13.1% vs 7.6% (HR 1.89, p=0.04). Neutrophil recovery 84.2% vs 92.0% by day 30.",
+    "footerText": "Matched-pair analysis, median follow-up 2.3 years"
+  },
+  "slide5QualityOfLife": {
+    "eyebrow": "SURVIVAL & RELAPSE",
+    "tag": "NO BENEFIT OBSERVED",
+    "title": "No Improvement in Survival or Relapse",
+    "description": "2-year OS 64.9% vs 70.9% (HR 1.41, p=0.10). Relapse incidence 31.7% vs 22.4% (HR 0.71, p=0.14).",
+    "footerText": "Infection-related deaths higher with added melphalan"
+  },
+  "slide6Bridge": {
+    "eyebrow": "FULL BREAKDOWN",
+    "title": "FULL ASH 2026 REGISTRY ANALYSIS",
+    "description": "Dive into the complete data, GVHD rates, causes of death, and conditioning selection in the ASH 2026 AML landscape.",
+    "ctaText": "TAP LINKED VIDEO BELOW",
+    "likeSubscribeText": "LIKE + SUBSCRIBE"
+  }
+}

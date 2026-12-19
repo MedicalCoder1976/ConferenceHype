@@ -1,19 +1,19 @@
 {
-  "ranAt": "2026-12-18T18:46:11.945Z",
-  "eligibleFreshCount": 284,
+  "ranAt": "2026-12-19T18:45:49.571Z",
+  "eligibleFreshCount": 283,
   "usedStaleFallback": false,
   "eligibleStaleCount": 0,
   "selected": [
     {
-      "id": "grok:2026-12-13:program-2:01.json",
-      "title": "VHAA Beats DA in Phase 3 AML Induction Trial",
+      "id": "grok:2026-12-13:program-2:27.json",
+      "title": "TreoFluMel Raises NRM Without Cutting Relapse in AML",
       "groupId": "grok:2026-12-13:program-2"
     }
   ],
   "attempts": [
     {
-      "id": "grok:2026-12-13:program-2:01.json",
-      "title": "VHAA Beats DA in Phase 3 AML Induction Trial",
+      "id": "grok:2026-12-13:program-2:27.json",
+      "title": "TreoFluMel Raises NRM Without Cutting Relapse in AML",
       "outcome": "success"
     }
   ]
