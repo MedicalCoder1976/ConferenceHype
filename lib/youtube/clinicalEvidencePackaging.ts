@@ -43,6 +43,7 @@ const TOPIC_PATTERNS: Array<[string, RegExp]> = [
   ["Prostate Cancer", /\bprostate (?:cancer|carcinoma|tumou?r)\b/i],
   ["Colorectal Cancer", /\b(?:colorectal|colon|rectal) (?:cancer|carcinoma|tumou?r)\b/i],
   ["Pancreatic Cancer", /\bpancrea(?:tic|s) (?:cancer|carcinoma|adenocarcinoma|tumou?r)\b/i],
+  ["Gastric Cancer", /\b(?:gastric|stomach|gastroesophageal|gastro-oesophageal) (?:cancer|carcinoma|adenocarcinoma)\b/i],
   ["Liver Cancer", /\b(?:liver cancer|hepatocellular carcinoma|(?<!-)HCC)\b/i],
   ["Kidney Cancer", /\b(?:kidney|renal cell) (?:cancer|carcinoma)\b/i],
   ["Bladder Cancer", /\b(?:bladder cancer|urothelial carcinoma)\b/i],

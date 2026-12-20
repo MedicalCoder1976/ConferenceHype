@@ -49,7 +49,12 @@ export const MEETINGS: MeetingDefinition[] = [
   // ASCO entry, and ASCO skips "IASLC/ASCO", so NACLC videos are never labelled
   // or counted as ASCO annual meeting updates.
   { key: "naclc", shortName: "NACLC", patterns: [/\bNACLC\b/, /North America Conference on Lung Cancer/i] },
-  { key: "asco", shortName: "ASCO", patterns: [/(?<!IASLC\/)\bASCO\b/, /American Society of Clinical Oncology/i] },
+  // Added 2026-12-19 with the first ASCO GI 2027 previews. The ASCO
+  // Gastrointestinal Cancers Symposium must stay ABOVE the ASCO entry, and ASCO
+  // skips "ASCO GI", so these videos are numbered as their own series and never
+  // labelled or counted as ASCO annual meeting updates.
+  { key: "ascogi", shortName: "ASCO GI", patterns: [/\bASCO GI\b/, /Gastrointestinal Cancers Symposium/i] },
+  { key: "asco", shortName: "ASCO", patterns: [/(?<!IASLC\/)\bASCO\b(?!\s+GI\b)/, /American Society of Clinical Oncology(?!\s+Gastrointestinal)/i] },
   // Added 2026-10-23 so ACCC National Oncology Conference Stories get an update
   // label, previous-update links and a series playlist.
   { key: "accc", shortName: "ACCC", patterns: [/\bACCC\b/, /Association of (?:Community )?Cancer Care? Centers/i] },
@@ -270,7 +275,8 @@ export const MEETING_DATES: Record<string, { start: string; end: string; timeZon
   "aes:2026": { start: "2026-12-04", end: "2026-12-08", timeZone: "America/Denver" },
   "sabcs:2026": { start: "2026-12-08", end: "2026-12-11", timeZone: "America/Chicago" },
   "ash:2026": { start: "2026-12-12", end: "2026-12-15", timeZone: "America/Chicago" },
-  "esmoio:2026": { start: "2026-12-14", end: "2026-12-16", timeZone: "Europe/London" }
+  "esmoio:2026": { start: "2026-12-14", end: "2026-12-16", timeZone: "Europe/London" },
+  "ascogi:2027": { start: "2027-01-21", end: "2027-01-23", timeZone: "America/Los_Angeles" }
 };
 
 export function isMeetingLive(identity: MeetingIdentity, now: Date = new Date()) {

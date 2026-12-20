@@ -78,6 +78,13 @@ assert.equal(identifyMeeting("2027 Transplantation & Cellular Therapy Meetings o
 assert.equal(identifyMeeting("BMT Tandem 2027: ASH-style GVHD data")?.key, "tandem");
 assert.equal(identifyMeeting("ASH 2026 GVHD ABSTRACTS Update 22")?.key, "ash");
 assert.equal(applyUpdateLabel("Incyte GVHD Data", tandem!, 1), "Tandem Meetings 2027 Update 1: Incyte GVHD Data");
+// 2026-12-19: ASCO GI (Gastrointestinal Cancers Symposium) is its own series, never an ASCO update.
+const ascoGi = identifyMeeting("ASCO GI 2027", "ASCO GI 2027 Preview: Revolution Medicines' Pancreatic Pill");
+assert.equal(ascoGi?.key, "ascogi");
+assert.equal(ascoGi?.displayName, "ASCO GI 2027");
+assert.equal(identifyMeeting("2027 ASCO Gastrointestinal Cancers Symposium")?.key, "ascogi");
+assert.equal(rowMatchesMeeting("ASCO GI 2027 ASCO GI 2027 Preview: Daraxonrasib", identifyMeeting("ASCO 2027")!), false);
+assert.equal(identifyMeeting("ASCO 2027")?.key, "asco");
 // 2026-12-01: NACLC (IASLC/ASCO co-hosted) is its own series, never an ASCO update.
 const naclc = identifyMeeting("NACLC 2026", "NACLC 2026 Preview: Verastem's KRAS G12D Pill");
 assert.equal(naclc?.key, "naclc");
