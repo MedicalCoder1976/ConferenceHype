@@ -1,19 +1,19 @@
 {
-  "ranAt": "2026-12-19T18:45:49.571Z",
-  "eligibleFreshCount": 283,
+  "ranAt": "2026-12-20T18:46:06.999Z",
+  "eligibleFreshCount": 282,
   "usedStaleFallback": false,
   "eligibleStaleCount": 0,
   "selected": [
     {
-      "id": "grok:2026-12-13:program-2:27.json",
-      "title": "TreoFluMel Raises NRM Without Cutting Relapse in AML",
-      "groupId": "grok:2026-12-13:program-2"
+      "id": "grok:2026-12-15:program-1:21.json",
+      "title": "EASIX Predicts Mortality in Steroid-Refractory Chronic GVHD on Ruxolitinib",
+      "groupId": "grok:2026-12-15:program-1"
     }
   ],
   "attempts": [
     {
-      "id": "grok:2026-12-13:program-2:27.json",
-      "title": "TreoFluMel Raises NRM Without Cutting Relapse in AML",
+      "id": "grok:2026-12-15:program-1:21.json",
+      "title": "EASIX Predicts Mortality in Steroid-Refractory Chronic GVHD on Ruxolitinib",
       "outcome": "success"
     }
   ]

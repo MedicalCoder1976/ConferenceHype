@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "slotId": "grok-2026-12-15-program-1-21-json",
+    "youtubeTitle": "ASH 2026: High EASIX Predicts Worse Survival on Ruxolitinib in SR-cGVHD #Shorts",
+    "youtubeDescription": "Higher EASIX before ruxolitinib for steroid-refractory chronic GVHD independently linked to worse overall survival (HR 2.12) and higher non-relapse mortality (HR 1.93). No association with response rates (single-center retrospective, n=79).\n\nSource: Blood, ASH 2026 abstract 2471. https://doi.org/10.1182/blood-2026-2471\n\nAudience: Hematologists, Oncologists, Physicians, Advanced Practice Providers (APPs).\n\n#ASH2026 #EASIX #GVHD #Hematology",
+    "hashtags": [
+      "#Shorts",
+      "#ASH2026",
+      "#EASIX",
+      "#GVHD",
+      "#Hematology"
+    ],
+    "relatedVideoTitle": "Hematology Marathon Broadcast #ASH2026 Day 5, Morning | ConferenceHype",
+    "relatedVideoUrl": "https://www.youtube.com/watch?v=JJHVfYhGWTc"
+  },
+  "audio": {
+    "slide1Text": "High EASIX before ruxolitinib linked to worse survival in steroid-refractory chronic GVHD.",
+    "slide2Text": "3-year OS 72% high EASIX vs 92% low; NRM 23% vs 8%.",
+    "slide3Text": "Each doubling of log2 EASIX raised mortality risk HR 2.12 after adjustment.",
+    "slide4Text": "No link to response rates or failure-free survival.",
+    "slide5Text": "EASIX at start identified higher death risk, not treatment response.",
+    "slide6Text": "Full breakdown linked below. Like and subscribe for more. ConferenceHype is AI commentary only, not medical advice."
+  },
+  "slide1Hook": {
+    "badgeText": "ASH 2026 - RETROSPECTIVE",
+    "metricPrefix": "",
+    "metricTarget": 92,
+    "metricSuffix": "%",
+    "headline": "3-YEAR OS LOW EASIX",
+    "footerText": "EASIX & RUXOLITINIB IN SR-cGVHD"
+  },
+  "slide2Chart": {
+    "eyebrow": "HEAD-TO-HEAD",
+    "title": "3-Year Overall Survival",
+    "baselineTopLabel": "92%",
+    "baselineBarHeightPx": 360,
+    "baselineBottomLabel": "Low EASIX",
+    "challengerTopLabel": "72%",
+    "challengerBarHeightPx": 283,
+    "challengerBottomLabel": "High EASIX (median 1.32)",
+    "footerText": "n=79 single-center retrospective cohort"
+  },
+  "slide3Mechanism": {
+    "eyebrow": "BIOMARKER",
+    "sponsorTag": "EASIX SCORE",
+    "title": "Endothelial Activation and Stress Index",
+    "description": "Higher log2 EASIX at ruxolitinib start independently predicted worse OS and higher NRM in steroid-refractory chronic GVHD.",
+    "footerText": "HR 2.12 for OS and 1.93 for NRM after adjustment"
+  },
+  "slide4ClinicalStakes": {
+    "eyebrow": "CLINICAL STAKES",
+    "tag": "NO RESPONSE LINK",
+    "title": "No Association With Response",
+    "description": "EASIX showed no link to overall response rate at day 28 or 3 months, nor to failure-free survival.",
+    "footerText": "Single-center study of 79 adults"
+  },
+  "slide5QualityOfLife": {
+    "eyebrow": "PATIENT IMPACT",
+    "tag": "MORTALITY RISK",
+    "title": "Identifies Death Risk, Not Response Failure",
+    "description": "Higher pre-treatment EASIX associated with increased non-relapse mortality but not with ruxolitinib response rates.",
+    "footerText": "Median follow-up limits long-term conclusions"
+  },
+  "slide6Bridge": {
+    "eyebrow": "FULL BREAKDOWN",
+    "title": "FULL EASIX & GVHD ANALYSIS",
+    "description": "Dive into the complete data, hazard ratios, and where this fits in the ASH 2026 GVHD landscape.",
+    "ctaText": "TAP LINKED VIDEO BELOW",
+    "likeSubscribeText": "LIKE + SUBSCRIBE"
+  }
+}
