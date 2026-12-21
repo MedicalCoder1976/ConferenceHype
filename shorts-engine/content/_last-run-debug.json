@@ -1,19 +1,19 @@
 {
-  "ranAt": "2026-12-20T18:46:06.999Z",
-  "eligibleFreshCount": 282,
+  "ranAt": "2026-12-21T18:46:07.740Z",
+  "eligibleFreshCount": 281,
   "usedStaleFallback": false,
   "eligibleStaleCount": 0,
   "selected": [
     {
-      "id": "grok:2026-12-15:program-1:21.json",
-      "title": "EASIX Predicts Mortality in Steroid-Refractory Chronic GVHD on Ruxolitinib",
-      "groupId": "grok:2026-12-15:program-1"
+      "id": "grok:2026-12-14:program-1:14.json",
+      "title": "BrECADD Shows Higher PFS Than Nivolumab-AVD in Advanced Hodgkin Lymphoma",
+      "groupId": "grok:2026-12-14:program-1"
     }
   ],
   "attempts": [
     {
-      "id": "grok:2026-12-15:program-1:21.json",
-      "title": "EASIX Predicts Mortality in Steroid-Refractory Chronic GVHD on Ruxolitinib",
+      "id": "grok:2026-12-14:program-1:14.json",
+      "title": "BrECADD Shows Higher PFS Than Nivolumab-AVD in Advanced Hodgkin Lymphoma",
       "outcome": "success"
     }
   ]

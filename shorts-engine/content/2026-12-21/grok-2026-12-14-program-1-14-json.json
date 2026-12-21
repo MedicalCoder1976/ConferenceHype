@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "slotId": "grok-2026-12-14-program-1-14-json",
+    "youtubeTitle": "ASH 2026: BrECADD 94.9% 3-Year PFS Beats Nivo-AVD in Hodgkin #Shorts",
+    "youtubeDescription": "Indirect comparison (ASH 2026, abstract 1021) of PET-guided BrECADD (HD21) vs nivolumab plus AVD (S1826) in newly diagnosed advanced classic Hodgkin lymphoma showed 3-year PFS of 94.9% vs 90.6% (HR 0.58) after weighting.\n\nSource: Justin Ferdinandus et al., Blood, ASH 2026 abstract 1021. https://doi.org/10.1182/blood-2026-1021\n\nAudience: Hematologists, Oncologists, Physicians, Advanced Practice Providers (APPs).\n\n#ASH2026 #HodgkinLymphoma #BrECADD",
+    "hashtags": [
+      "#Shorts",
+      "#ASH2026",
+      "#HodgkinLymphoma",
+      "#BrECADD",
+      "#Hematology"
+    ],
+    "relatedVideoTitle": "Hematology Marathon Broadcast #ASH2026 Day 4, Morning | ConferenceHype",
+    "relatedVideoUrl": "https://www.youtube.com/watch?v=t1mkIQPPABg"
+  },
+  "audio": {
+    "slide1Text": "94.9% 3-year PFS with BrECADD vs 90.6% with nivo-AVD.",
+    "slide2Text": "Higher PFS and EFS in indirect comparison of 930 patients.",
+    "slide3Text": "PET-guided BrECADD from HD21 versus nivolumab plus AVD from S1826.",
+    "slide4Text": "More treatment morbidity with BrECADD: 44% vs 11%.",
+    "slide5Text": "OS was nearly identical at 98.8% versus 98.9%.",
+    "slide6Text": "Full breakdown linked below. Like and subscribe for more. ConferenceHype is AI commentary only, not medical advice."
+  },
+  "slide1Hook": {
+    "badgeText": "ASH 2026 - INDIRECT COMPARISON",
+    "metricPrefix": "",
+    "metricTarget": 95,
+    "metricSuffix": "%",
+    "headline": "3-YEAR PFS IN ADVANCED HODGKIN",
+    "footerText": "BR ECADD VS NIVO-AVD - ASH 2026 HEMATOLOGY MARATHON"
+  },
+  "slide2Chart": {
+    "eyebrow": "HEAD-TO-HEAD",
+    "title": "3-Year Progression-Free Survival",
+    "baselineTopLabel": "90.6%",
+    "baselineBarHeightPx": 325,
+    "baselineBottomLabel": "Nivolumab + AVD",
+    "challengerTopLabel": "94.9%",
+    "challengerBarHeightPx": 360,
+    "challengerBottomLabel": "PET-guided BrECADD",
+    "footerText": "HR 0.58 - weighted n=930, ages 18-60"
+  },
+  "slide3Mechanism": {
+    "eyebrow": "REGIMENS COMPARED",
+    "sponsorTag": "HD21 vs S1826",
+    "title": "BrECADD vs Nivolumab + AVD",
+    "description": "PET-guided BrECADD versus nivolumab plus AVD in stage 3-4 classic Hodgkin lymphoma after propensity weighting.",
+    "footerText": "HIV-negative adults 18-60 years, 620 vs 310 patients"
+  },
+  "slide4ClinicalStakes": {
+    "eyebrow": "SAFETY PROFILE",
+    "tag": "HIGHER MORBIDITY",
+    "title": "More Toxicity With BrECADD",
+    "description": "Treatment-related morbidity 44% vs 11%, grade 4 heme/infection 33% vs 2%, febrile neutropenia 29% vs 6%.",
+    "footerText": "Odds ratio 6.6 for morbidity - early discontinuation similar"
+  },
+  "slide5QualityOfLife": {
+    "eyebrow": "PATIENT IMPACT",
+    "tag": "OVERALL SURVIVAL",
+    "title": "Overall Survival Nearly Identical",
+    "description": "3-year OS 98.8% with BrECADD versus 98.9% with nivolumab plus AVD; 12 total deaths.",
+    "footerText": "HR 1.12 - one HL-related death per arm"
+  },
+  "slide6Bridge": {
+    "eyebrow": "FULL BREAKDOWN",
+    "title": "FULL BR ECADD ANALYSIS",
+    "description": "Dive into the complete data, subgroups, and tolerability from the joint HD21-S1826 analysis at ASH 2026.",
+    "ctaText": "TAP LINKED VIDEO BELOW",
+    "likeSubscribeText": "LIKE + SUBSCRIBE"
+  }
+}
