@@ -63,6 +63,24 @@ export const CONFERENCE_CATALOG: Record<string, ConferenceCatalogEntry> = {
   esc: { fullName: "ESC Congress", field: "medicine", specialty: "Cardiology", editions: { "2026": { city: "Munich" } } },
   ers: { fullName: "ERS Congress", field: "medicine", specialty: "Pulmonology" },
   ascoqcs: { fullName: "ASCO Quality Care Symposium", field: "medicine", specialty: "Oncology" },
+  ascogi: {
+    fullName: "ASCO Gastrointestinal Cancers Symposium",
+    field: "medicine",
+    specialty: "Oncology",
+    editions: { "2027": { city: "San Francisco", startDate: "2027-01-21", endDate: "2027-01-23" } }
+  },
+  jpm: {
+    fullName: "J.P. Morgan Healthcare Conference",
+    field: "medicine",
+    specialty: "Biotech & Pharma Industry",
+    editions: { "2027": { city: "San Francisco", startDate: "2027-01-11", endDate: "2027-01-14" } }
+  },
+  biotechshowcase: {
+    fullName: "Biotech Showcase",
+    field: "medicine",
+    specialty: "Biotech & Pharma Industry",
+    editions: { "2027": { city: "San Francisco", startDate: "2027-01-11", endDate: "2027-01-13" } }
+  },
   asco: { fullName: "ASCO Annual Meeting", field: "medicine", specialty: "Oncology" },
   accc: { fullName: "ACCC National Oncology Conference", field: "medicine", specialty: "Oncology" },
   aap: { fullName: "AAP National Conference and Exhibition", field: "medicine", specialty: "Pediatrics", editions: { "2026": { city: "San Diego" } } },

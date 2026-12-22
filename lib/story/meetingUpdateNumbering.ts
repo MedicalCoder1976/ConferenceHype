@@ -143,6 +143,12 @@ export const MEETINGS: MeetingDefinition[] = [
   // links and a site listing. Bare "SUO" only counts with a year after it, so
   // "AUA/SUO guidelines" in a headline is not the meeting.
   { key: "suo", shortName: "SUO", patterns: [/\bSUO 20\d{2}\b/, /Society of Urologic Oncology/i] },
+  // Added 2026-12-21 with the first JPM and Biotech Showcase previews. Both run
+  // in San Francisco in the same January week but are separate meetings with
+  // separate counts. A bare "JPM" or "J.P. Morgan" is also a bank and an
+  // analyst, so JPM only counts with a year or as the conference's full name.
+  { key: "biotechshowcase", shortName: "Biotech Showcase", patterns: [/\bBiotech Showcase\b/i] },
+  { key: "jpm", shortName: "JPM", patterns: [/\bJPM 20\d{2}\b/, /\bJ\.?\s?P\.? ?Morgan (?:20\d{2} )?Health\s?care Conference/i] },
   // Added 2026-11-25: trending news Stories (picked from X Trending, no meeting).
   // A headline "TRENDING: <rest>" (upper case) joins this series: it keeps the
   // plain "TRENDING:" title with no number (see applyUpdateLabel), and gets
@@ -276,6 +282,8 @@ export const MEETING_DATES: Record<string, { start: string; end: string; timeZon
   "sabcs:2026": { start: "2026-12-08", end: "2026-12-11", timeZone: "America/Chicago" },
   "ash:2026": { start: "2026-12-12", end: "2026-12-15", timeZone: "America/Chicago" },
   "esmoio:2026": { start: "2026-12-14", end: "2026-12-16", timeZone: "Europe/London" },
+  "biotechshowcase:2027": { start: "2027-01-11", end: "2027-01-13", timeZone: "America/Los_Angeles" },
+  "jpm:2027": { start: "2027-01-11", end: "2027-01-14", timeZone: "America/Los_Angeles" },
   "ascogi:2027": { start: "2027-01-21", end: "2027-01-23", timeZone: "America/Los_Angeles" }
 };
 

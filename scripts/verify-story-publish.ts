@@ -85,6 +85,18 @@ assert.equal(ascoGi?.displayName, "ASCO GI 2027");
 assert.equal(identifyMeeting("2027 ASCO Gastrointestinal Cancers Symposium")?.key, "ascogi");
 assert.equal(rowMatchesMeeting("ASCO GI 2027 ASCO GI 2027 Preview: Daraxonrasib", identifyMeeting("ASCO 2027")!), false);
 assert.equal(identifyMeeting("ASCO 2027")?.key, "asco");
+// 2026-12-21: JPM and Biotech Showcase share a week and a city but are separate series.
+const jpm = identifyMeeting("JPM 2027", "JPM 2027 Preview: Vertex, Moderna, J&J and GSK");
+assert.equal(jpm?.key, "jpm");
+assert.equal(jpm?.displayName, "JPM 2027");
+assert.equal(identifyMeeting("45th Annual J.P. Morgan Healthcare Conference 2027")?.key, "jpm");
+assert.equal(identifyMeeting("High Cholesterol", "J.P. Morgan analyst cuts Merck rating"), null);
+const showcase = identifyMeeting("Biotech Showcase 2027", "Biotech Showcase 2027 Preview: Precigen");
+assert.equal(showcase?.key, "biotechshowcase");
+assert.equal(rowMatchesMeeting("Biotech Showcase 2027 Biotech Showcase 2027 Preview: Precigen", jpm!), false);
+assert.equal(rowMatchesMeeting("JPM 2027 JPM 2027 Preview: Vertex", showcase!), false);
+assert.equal(isMeetingLive(jpm!, new Date("2027-01-14T20:00:00Z")), true);
+assert.equal(isMeetingLive(showcase!, new Date("2027-01-14T20:00:00Z")), false);
 // 2026-12-01: NACLC (IASLC/ASCO co-hosted) is its own series, never an ASCO update.
 const naclc = identifyMeeting("NACLC 2026", "NACLC 2026 Preview: Verastem's KRAS G12D Pill");
 assert.equal(naclc?.key, "naclc");
