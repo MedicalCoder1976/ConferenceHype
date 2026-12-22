@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "slotId": "grok-2026-12-13-program-1-21-json",
+    "youtubeTitle": "PERSEUS: 81.1% 6-Year PFS With D-VRd in Myeloma #Shorts",
+    "youtubeDescription": "PERSEUS (ASH 2026, abstract 111): D-VRd + D-R maintenance vs VRd + R maintenance in transplant-eligible newly diagnosed multiple myeloma showed 6-year PFS 81.1% vs 56.1% (HR 0.35), median PFS NR vs 81.5 mo, and sustained MRD negativity (10^-5) at 48 mo 53.5% vs 22.9%.\n\nSource: Pieter Sonneveld et al., Blood, ASH 2026 abstract 111. https://doi.org/10.1182/blood-2026-111\n\nAudience: Hematologists, Oncologists, Physicians, Advanced Practice Providers (APPs).\n\n#ASH2026 #PERSEUS #MultipleMyeloma",
+    "hashtags": [
+      "#Shorts",
+      "#ASH2026",
+      "#MultipleMyeloma",
+      "#Hematology",
+      "#Oncology"
+    ],
+    "relatedVideoTitle": "Hematology Marathon Broadcast #ASH2026 Day 3, Morning | ConferenceHype",
+    "relatedVideoUrl": "https://www.youtube.com/watch?v=0eBRwdw9LdQ"
+  },
+  "audio": {
+    "slide1Text": "81.1% 6-year PFS with D-VRd in myeloma.",
+    "slide2Text": "Versus 56.1% with VRd. HR 0.35.",
+    "slide3Text": "Deeper MRD negativity: 68.7% vs 36.7% at 10^-6.",
+    "slide4Text": "Sustained MRD negativity at 48 months: 53.5% vs 22.9%.",
+    "slide5Text": "After Dara discontinuation per protocol, 48-month PFS 91.4% vs 75.3%.",
+    "slide6Text": "Full breakdown linked below. Like and subscribe for more. ConferenceHype is AI commentary only, not medical advice."
+  },
+  "slide1Hook": {
+    "badgeText": "ASH 2026 - PHASE 3",
+    "metricPrefix": "",
+    "metricTarget": 81,
+    "metricSuffix": "%",
+    "headline": "6-YEAR PFS IN NEWLY DIAGNOSED MM",
+    "footerText": "PERSEUS LONG-TERM FOLLOW-UP"
+  },
+  "slide2Chart": {
+    "eyebrow": "HEAD-TO-HEAD",
+    "title": "6-Year Progression-Free Survival",
+    "baselineTopLabel": "56.1%",
+    "baselineBarHeightPx": 223,
+    "baselineBottomLabel": "VRd + R",
+    "challengerTopLabel": "81.1%",
+    "challengerBarHeightPx": 360,
+    "challengerBottomLabel": "D-VRd + D-R (PERSEUS)",
+    "footerText": "HR 0.35, median follow-up 81.3 months"
+  },
+  "slide3Mechanism": {
+    "eyebrow": "THERAPY & TARGET",
+    "sponsorTag": "PERSEUS TRIAL",
+    "title": "Daratumumab + VRd Followed by D-R Maintenance",
+    "description": "Daratumumab, bortezomib, lenalidomide, dexamethasone induction then daratumumab plus lenalidomide maintenance versus VRd then R maintenance in transplant-eligible newly diagnosed multiple myeloma.",
+    "footerText": "Phase 3, median follow-up 81.3 months"
+  },
+  "slide4ClinicalStakes": {
+    "eyebrow": "CLINICAL STAKES",
+    "tag": "DEEPER MRD RESPONSES",
+    "title": "Higher Sustained MRD Negativity",
+    "description": "At 10^-5 sensitivity, 53.5% vs 22.9% sustained MRD negativity at 48 months and 43.4% vs 19.5% for at least 60 months.",
+    "footerText": "Intent-to-treat population"
+  },
+  "slide5QualityOfLife": {
+    "eyebrow": "PATIENT IMPACT",
+    "tag": "POST-DISCONTINUATION",
+    "title": "PFS After Daratumumab Stop",
+    "description": "In landmark analysis of patients stopping per protocol after sustained MRD negativity and CR, 48-month PFS 91.4% vs 75.3% (HR 0.36).",
+    "footerText": "73.3% of Dara arm patients discontinued"
+  },
+  "slide6Bridge": {
+    "eyebrow": "FULL BREAKDOWN",
+    "title": "FULL PERSEUS LONG-TERM ANALYSIS",
+    "description": "Dive into the complete data, MRD kinetics, discontinuation outcomes, and ASH 2026 multiple myeloma landscape.",
+    "ctaText": "TAP LINKED VIDEO BELOW",
+    "likeSubscribeText": "LIKE + SUBSCRIBE"
+  }
+}
