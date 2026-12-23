@@ -1,19 +1,19 @@
 {
-  "ranAt": "2026-12-22T18:46:23.583Z",
-  "eligibleFreshCount": 280,
+  "ranAt": "2026-12-23T18:46:10.791Z",
+  "eligibleFreshCount": 279,
   "usedStaleFallback": false,
   "eligibleStaleCount": 0,
   "selected": [
     {
-      "id": "grok:2026-12-13:program-1:21.json",
-      "title": "PERSEUS Long-Term MRD and Daratumumab Discontinuation",
-      "groupId": "grok:2026-12-13:program-1"
+      "id": "grok:2026-12-14:program-1:12.json",
+      "title": "Zanubrutinib Plus Rituximab Superior to BR in Treatment-Naive MCL",
+      "groupId": "grok:2026-12-14:program-1"
     }
   ],
   "attempts": [
     {
-      "id": "grok:2026-12-13:program-1:21.json",
-      "title": "PERSEUS Long-Term MRD and Daratumumab Discontinuation",
+      "id": "grok:2026-12-14:program-1:12.json",
+      "title": "Zanubrutinib Plus Rituximab Superior to BR in Treatment-Naive MCL",
       "outcome": "success"
     }
   ]

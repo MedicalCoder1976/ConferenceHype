@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "slotId": "grok-2026-12-14-program-1-12-json",
+    "youtubeTitle": "ASH 2026: Zanubrutinib + Rituximab Beats BR in Treatment-Naive MCL #Shorts",
+    "youtubeDescription": "MANGROVE (ASH 2026, abstract 6): zanubrutinib plus rituximab improved PFS (HR 0.57, p<0.0001) vs bendamustine-rituximab in treatment-naive mantle cell lymphoma (phase 3, n=510). Median PFS NR vs 39.2 mo; 4-yr PFS 62.4% vs 46.2%.\n\nSource: Michael Wang et al., Blood, ASH 2026 abstract 6. https://doi.org/10.1182/blood-2026-6\n\nAudience: Hematologists, Oncologists, Physicians, Advanced Practice Providers (APPs).\n\n#ASH2026 #MANGROVE #MantleCellLymphoma",
+    "hashtags": [
+      "#Shorts",
+      "#ASH2026",
+      "#MantleCellLymphoma",
+      "#Hematology",
+      "#Oncology"
+    ],
+    "relatedVideoTitle": "Hematology Marathon Broadcast #ASH2026 Day 4, Morning | ConferenceHype",
+    "relatedVideoUrl": "https://www.youtube.com/watch?v=t1mkIQPPABg"
+  },
+  "audio": {
+    "slide1Text": "62.4% 4-year PFS with zanubrutinib plus rituximab in treatment-naive MCL.",
+    "slide2Text": "Versus 46.2% with bendamustine-rituximab in MANGROVE.",
+    "slide3Text": "Phase 3 trial of 510 patients showed HR 0.57 for PFS.",
+    "slide4Text": "Benefit held across high-risk subgroups including TP53 mutated disease.",
+    "slide5Text": "OS trended better at HR 0.71 with 4-year rates 75.1% versus 67.6%.",
+    "slide6Text": "Full breakdown linked below. Like and subscribe for more. ConferenceHype is AI commentary only, not medical advice."
+  },
+  "slide1Hook": {
+    "badgeText": "ASH 2026 - PHASE 3 TRIAL",
+    "metricPrefix": "",
+    "metricTarget": 62,
+    "metricSuffix": "%",
+    "headline": "4-YEAR PFS IN NAIVE MCL",
+    "footerText": "MANGROVE TRIAL - ASH 2026 HEMATOLOGY MARATHON"
+  },
+  "slide2Chart": {
+    "eyebrow": "HEAD-TO-HEAD",
+    "title": "4-Year Progression-Free Survival",
+    "baselineTopLabel": "46.2%",
+    "baselineBarHeightPx": 233,
+    "baselineBottomLabel": "Bendamustine-Rituximab",
+    "challengerTopLabel": "62.4%",
+    "challengerBarHeightPx": 360,
+    "challengerBottomLabel": "Zanubrutinib + Rituximab",
+    "footerText": "HR 0.57, p<0.0001 - n=510, median follow-up 44.1 mo"
+  },
+  "slide3Mechanism": {
+    "eyebrow": "THERAPY & TARGET",
+    "sponsorTag": "MANGROVE TRIAL",
+    "title": "Zanubrutinib Plus Rituximab vs BR",
+    "description": "Zanubrutinib plus rituximab for six cycles followed by zanubrutinib monotherapy until progression versus bendamustine-rituximab for six cycles followed by observation in previously untreated mantle cell lymphoma.",
+    "footerText": "Randomized phase 3 - 510 patients, median age 74"
+  },
+  "slide4ClinicalStakes": {
+    "eyebrow": "CLINICAL STAKES",
+    "tag": "CONSISTENT ACROSS SUBGROUPS",
+    "title": "Benefit Across High-Risk Features",
+    "description": "PFS superiority consistent in high MIPI, pleomorphic or blastoid histology, Ki-67 >=30%, and TP53 mutated disease.",
+    "footerText": "Primary endpoint met by independent review committee"
+  },
+  "slide5QualityOfLife": {
+    "eyebrow": "PATIENT IMPACT",
+    "tag": "NUMERICALLY SUPERIOR OS",
+    "title": "Overall Survival Trended Better",
+    "description": "Hazard ratio 0.71 for OS with 4-year rates of 75.1% versus 67.6%. OS data remain immature.",
+    "footerText": "Median follow-up 44.1 months"
+  },
+  "slide6Bridge": {
+    "eyebrow": "FULL BREAKDOWN",
+    "title": "FULL MANGROVE TRIAL BREAKDOWN",
+    "description": "Dive into the complete data, adverse events, and where this fits in the ASH 2026 mantle cell lymphoma landscape.",
+    "ctaText": "TAP LINKED VIDEO BELOW",
+    "likeSubscribeText": "LIKE + SUBSCRIBE"
+  }
+}
