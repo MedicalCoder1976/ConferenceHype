@@ -1,0 +1,86 @@
+name: Merge specialty X accounts
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 1st of each month at 06:00 UTC
+    - cron: "0 6 1 * *"
+  push:
+    branches: [main]
+    paths:
+      - x-lists/stories.csv
+      - x-lists/broadcasts.csv
+      - x-lists/abstracts.csv
+      - x-lists/merge_specialty_accounts.py
+      - .github/workflows/merge-specialty-x-accounts.yml
+
+concurrency:
+  group: merge-specialty-x-accounts
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Check merge rules
+        run: python3 x-lists/merge_specialty_accounts.py --self-test
+
+      - name: Merge specialty X lists
+        run: python3 x-lists/merge_specialty_accounts.py
+
+      - name: Confirm merged CSV
+        run: |
+          python3 - <<'PY'
+          import csv
+          from pathlib import Path
+
+          path = Path("x-lists/specialty-x-accounts.csv")
+          expected = [
+              "specialty",
+              "disease_tags",
+              "handle",
+              "name",
+              "role/affiliation",
+              "why_prominent",
+              "last_original_post_date",
+              "verified_status",
+              "confirmed_on",
+              "last_tagged",
+          ]
+          with path.open(newline="", encoding="utf-8") as handle:
+              reader = csv.DictReader(handle)
+              if reader.fieldnames != expected:
+                  raise SystemExit(f"unexpected columns: {reader.fieldnames}")
+              rows = list(reader)
+          handles = [row["handle"].strip().lstrip("@").lower() for row in rows]
+          if not rows:
+              raise SystemExit("merged CSV has no accounts")
+          if any(not handle for handle in handles):
+              raise SystemExit("merged CSV has an empty handle")
+          if len(handles) != len(set(handles)):
+              raise SystemExit("merged CSV has duplicate handles")
+          print(f"valid CSV with {len(rows)} accounts and expected columns")
+          PY
+
+      - name: Commit merged master
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add x-lists/specialty-x-accounts.csv x-lists/merge-conflicts.csv
+          if git diff --cached --quiet; then
+            echo "Merged master is already up to date."
+            exit 0
+          fi
+          git commit -m "Merge specialty X account lists"
+          for attempt in 1 2 3 4; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep $((attempt * 5))
+          done
+          exit 1
