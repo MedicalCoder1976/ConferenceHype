@@ -34,6 +34,12 @@ jobs:
       - name: Merge specialty X lists
         run: python3 x-lists/merge_specialty_accounts.py
 
+      - name: Show merge report
+        run: |
+          if [ -f x-lists/merge-report.txt ]; then
+            cat x-lists/merge-report.txt
+          fi
+
       - name: Confirm merged CSV
         run: |
           python3 - <<'PY'
@@ -73,7 +79,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add x-lists/specialty-x-accounts.csv x-lists/merge-conflicts.csv
+          git add x-lists/specialty-x-accounts.csv x-lists/merge-conflicts.csv x-lists/merge-report.txt
           if git diff --cached --quiet; then
             echo "Merged master is already up to date."
             exit 0
