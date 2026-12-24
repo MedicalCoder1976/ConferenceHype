@@ -1,0 +1,7 @@
+Specialty X list merge report
+Merged 640 accounts.
+Recorded 0 conflict(s).
+Sources:
+- stories.csv: merged
+- broadcasts.csv: merged
+- abstracts.csv: merged

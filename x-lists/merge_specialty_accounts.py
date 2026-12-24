@@ -4,6 +4,10 @@
 Sources are the Story Generator, Broadcasts, and Abstracts copies, plus the
 current master so an account is never dropped just because one copy omitted it.
 Rows match on handle, case-insensitive. No new accounts are invented.
+
+A source copy that is invalid or clearly truncated is skipped and reported
+instead of failing the merge. The master is still rewritten from the remaining
+valid copies plus the previous master.
 """
 
 from __future__ import annotations
@@ -12,6 +16,7 @@ import argparse
 import csv
 import io
 import sys
+import tempfile
 from collections import OrderedDict
 from datetime import date, datetime
 from pathlib import Path
@@ -50,6 +55,22 @@ CONFLICT_FIELDS = [
     "other_values",
     "sources",
 ]
+PLACEHOLDER_TEXTS = {
+    "placeholder_will_be_replaced",
+    "see local",
+    "placeholder",
+    "todo",
+    "tbd",
+}
+# Working copies are meant to be full lists. A copy with fewer than half of the
+# master's accounts is treated as a truncated upload, not as a normal omission.
+PARTIAL_MIN_MASTER = 20
+PARTIAL_MIN_RATIO = 0.5
+REPORT_FILENAME = "merge-report.txt"
+
+
+class InvalidSource(ValueError):
+    """A source copy cannot be used in the merge."""
 
 
 def repo_root() -> Path:
@@ -122,28 +143,105 @@ def most_recent_date(values: list[str]) -> str:
     return best_raw
 
 
+def placeholder_reason(text: str) -> str | None:
+    stripped = text.strip()
+    if not stripped:
+        return "file is empty"
+    first_line = stripped.splitlines()[0].strip()
+    folded = stripped.casefold()
+    first_folded = first_line.casefold()
+    if folded in PLACEHOLDER_TEXTS or first_folded in PLACEHOLDER_TEXTS:
+        return f"placeholder text {stripped.splitlines()[0]!r}"
+    if "," not in first_line and first_folded not in {column.casefold() for column in COLUMNS}:
+        return f"placeholder or non-CSV text {first_line!r}"
+    return None
+
+
 def read_csv(path: Path) -> list[dict[str, str]]:
     if not path.exists():
         raise FileNotFoundError(f"Missing list file: {path}")
+    try:
+        raw_text = path.read_text(encoding="utf-8-sig")
+    except UnicodeDecodeError as exc:
+        raise ValueError(f"{path} is not valid UTF-8 text") from exc
+
+    placeholder = placeholder_reason(raw_text)
+    if placeholder:
+        raise ValueError(f"{path} {placeholder}")
+
     with path.open(newline="", encoding="utf-8-sig") as handle:
-        reader = csv.DictReader(handle)
-        if reader.fieldnames is None:
+        reader = csv.reader(handle)
+        try:
+            header = next(reader)
+        except StopIteration as exc:
+            raise ValueError(f"{path} has no header row") from exc
+        except csv.Error as exc:
+            raise ValueError(f"{path} is not readable CSV: {exc}") from exc
+
+        fieldnames = [clean(name) for name in header]
+        if not fieldnames or fieldnames == [""]:
             raise ValueError(f"{path} has no header row")
-        missing = [column for column in COLUMNS if column not in reader.fieldnames]
-        extra = [column for column in reader.fieldnames if column not in COLUMNS]
+        missing = [column for column in COLUMNS if column not in fieldnames]
+        extra = [column for column in fieldnames if column not in COLUMNS]
         if missing or extra:
             raise ValueError(
-                f"{path} columns {reader.fieldnames!r} do not match expected {COLUMNS!r}"
+                f"{path} columns {fieldnames!r} do not match expected {COLUMNS!r}"
             )
+
         rows = []
-        for index, raw in enumerate(reader, start=2):
-            row = {column: clean(raw.get(column, "")) for column in COLUMNS}
-            if not any(row.values()):
-                continue
-            if not normalize_handle(row["handle"]):
-                raise ValueError(f"{path}:{index} is missing a handle")
-            rows.append(row)
+        try:
+            for index, raw_row in enumerate(reader, start=2):
+                if not any(clean(cell) for cell in raw_row):
+                    continue
+                if len(raw_row) != len(fieldnames):
+                    raise ValueError(
+                        f"{path}:{index} is truncated or malformed: "
+                        f"expected {len(fieldnames)} columns, found {len(raw_row)}"
+                    )
+                raw = {
+                    fieldnames[offset]: raw_row[offset] for offset in range(len(fieldnames))
+                }
+                row = {column: clean(raw.get(column, "")) for column in COLUMNS}
+                if not any(row.values()):
+                    continue
+                if not normalize_handle(row["handle"]):
+                    raise ValueError(f"{path}:{index} is missing a handle")
+                rows.append(row)
+        except csv.Error as exc:
+            raise ValueError(f"{path} is not readable CSV: {exc}") from exc
         return rows
+
+
+def read_source_csv(path: Path, master_count: int | None) -> list[dict[str, str]]:
+    if not path.exists():
+        raise InvalidSource("file is missing")
+    try:
+        rows = read_csv(path)
+    except (OSError, ValueError) as exc:
+        message = str(exc)
+        path_text = str(path)
+        if message.startswith(path_text):
+            rest = message[len(path_text) :]
+            if rest.startswith(":"):
+                message = "row " + rest[1:].lstrip()
+            else:
+                message = rest.lstrip(": ").strip()
+        raise InvalidSource(message or str(exc)) from exc
+
+    if not rows:
+        raise InvalidSource("file has a header but no account rows")
+
+    source_count = len({normalize_handle(row["handle"]) for row in rows})
+    if (
+        master_count is not None
+        and master_count >= PARTIAL_MIN_MASTER
+        and source_count < master_count * PARTIAL_MIN_RATIO
+    ):
+        raise InvalidSource(
+            f"partial or truncated copy with {source_count} accounts; "
+            f"master has {master_count}"
+        )
+    return rows
 
 
 def write_csv(path: Path, rows: list[dict[str, str]], fieldnames: list[str]) -> None:
@@ -248,9 +346,20 @@ def merge_rows(
     return merged, conflicts
 
 
-def collect_inputs(directory: Path) -> tuple[dict[str, list[tuple[str, dict[str, str]]]], list[str]]:
+def collect_inputs(
+    directory: Path,
+) -> tuple[
+    dict[str, list[tuple[str, dict[str, str]]]],
+    list[str],
+    list[str],
+    list[tuple[str, str]],
+    set[str],
+]:
     grouped: dict[str, list[tuple[str, dict[str, str]]]] = {}
     order: list[str] = []
+    merged_sources: list[str] = []
+    skipped_sources: list[tuple[str, str]] = []
+    master_handles: set[str] = set()
 
     def add_rows(label: str, rows: list[dict[str, str]]) -> None:
         seen_in_file: dict[str, int] = {}
@@ -268,13 +377,26 @@ def collect_inputs(directory: Path) -> tuple[dict[str, list[tuple[str, dict[str,
             )
 
     master_path = directory / "specialty-x-accounts.csv"
+    master_count: int | None = None
     if master_path.exists():
-        add_rows("master", read_csv(master_path))
+        master_rows = read_csv(master_path)
+        add_rows("master", master_rows)
+        master_handles = {normalize_handle(row["handle"]) for row in master_rows}
+        master_count = len(master_handles)
 
     for label, filename in SOURCE_FILES:
-        add_rows(label, read_csv(directory / filename))
+        path = directory / filename
+        try:
+            rows = read_source_csv(path, master_count)
+        except InvalidSource as exc:
+            skipped_sources.append((label, str(exc)))
+            print(f"Skipping {filename}: {exc}", file=sys.stderr)
+            continue
+        add_rows(label, rows)
+        merged_sources.append(label)
+        print(f"Using {filename}: {len(rows)} accounts")
 
-    return grouped, order
+    return grouped, order, merged_sources, skipped_sources, master_handles
 
 
 def validate_output(path: Path) -> int:
@@ -292,7 +414,48 @@ def validate_output(path: Path) -> int:
     return len(rows)
 
 
-def run_self_test() -> None:
+def write_report(
+    path: Path,
+    merged_count: int,
+    merged_sources: list[str],
+    skipped_sources: list[tuple[str, str]],
+    conflict_count: int,
+) -> None:
+    lines = [
+        "Specialty X list merge report",
+        f"Merged {merged_count} accounts.",
+        f"Recorded {conflict_count} conflict(s).",
+        "Sources:",
+    ]
+    skipped = {label: reason for label, reason in skipped_sources}
+    for label, filename in SOURCE_FILES:
+        if label in skipped:
+            lines.append(f"- {filename}: skipped ({skipped[label]})")
+        elif label in merged_sources:
+            lines.append(f"- {filename}: merged")
+        else:
+            lines.append(f"- {filename}: not used")
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def fixture_row(handle: str, **overrides: str) -> dict[str, str]:
+    row = {
+        "specialty": "breast cancer",
+        "disease_tags": "breast cancer",
+        "handle": handle,
+        "name": handle,
+        "role/affiliation": "Clinic",
+        "why_prominent": "Active",
+        "last_original_post_date": "2026-01-01",
+        "verified_status": "none",
+        "confirmed_on": "2026-01-02",
+        "last_tagged": "2026-01-03",
+    }
+    row.update(overrides)
+    return row
+
+
+def run_merge_rule_self_test() -> None:
     master = [
         {
             "specialty": "breast cancer",
@@ -398,7 +561,180 @@ def run_self_test() -> None:
     assert ("drexample", "name") in conflict_fields
     assert ("drexample", "specialty") in conflict_fields
     assert ("drexample", "role/affiliation") in conflict_fields
+
+
+def _write_fixture_dir(
+    directory: Path,
+    master: list[dict[str, str]],
+    stories: list[dict[str, str]] | str,
+    broadcasts: list[dict[str, str]] | str,
+    abstracts: list[dict[str, str]] | str,
+) -> None:
+    write_csv(directory / "specialty-x-accounts.csv", master, COLUMNS)
+    for filename, payload in (
+        ("stories.csv", stories),
+        ("broadcasts.csv", broadcasts),
+        ("abstracts.csv", abstracts),
+    ):
+        path = directory / filename
+        if isinstance(payload, str):
+            path.write_text(payload, encoding="utf-8")
+        else:
+            write_csv(path, payload, COLUMNS)
+
+
+def _merged_handles(directory: Path) -> list[str]:
+    return [normalize_handle(row["handle"]) for row in read_csv(directory / "specialty-x-accounts.csv")]
+
+
+def run_source_validation_self_test() -> None:
+    master = [
+        fixture_row("DrExample"),
+        fixture_row("KeepMe", specialty="myeloma", disease_tags="myeloma"),
+        fixture_row("ThirdDoc", specialty="myeloma", disease_tags="myeloma"),
+    ]
+    full_copy = [dict(row) for row in master]
+    updated_stories = [dict(row) for row in master]
+    updated_stories[0]["last_tagged"] = "2026-07-01"
+    updated_stories[0]["name"] = "Example, MD"
+
+    with tempfile.TemporaryDirectory() as tmp:
+        directory = Path(tmp)
+        _write_fixture_dir(
+            directory,
+            master,
+            "PLACEHOLDER_WILL_BE_REPLACED\n",
+            full_copy,
+            full_copy,
+        )
+        grouped, order, merged_sources, skipped, master_handles = collect_inputs(directory)
+        merged, conflicts = merge_rows(grouped, order)
+        assert [label for label, _reason in skipped] == ["stories"]
+        assert "placeholder" in skipped[0][1]
+        assert merged_sources == ["broadcasts", "abstracts"]
+        assert {normalize_handle(row["handle"]) for row in merged} == master_handles
+        assert len(merged) == 3
+
+        write_csv(directory / "specialty-x-accounts.csv", merged, COLUMNS)
+        write_csv(directory / "merge-conflicts.csv", conflicts, CONFLICT_FIELDS)
+        write_report(
+            directory / REPORT_FILENAME,
+            len(merged),
+            merged_sources,
+            skipped,
+            len(conflicts),
+        )
+        report = (directory / REPORT_FILENAME).read_text(encoding="utf-8")
+        assert "stories.csv: skipped" in report
+        assert "broadcasts.csv: merged" in report
+
+    with tempfile.TemporaryDirectory() as tmp:
+        directory = Path(tmp)
+        truncated = (
+            "specialty,disease_tags,handle,name,role/affiliation,why_prominent,"
+            "last_original_post_date,verified_status,confirmed_on,last_tagged\n"
+            "breast cancer,breast cancer,DrExample,Example,Clinic,Active,2026-01-01,none,2026-01-02,2026-01-03\n"
+            "myeloma,myeloma,KeepMe,Keep Me,Hospital"
+        )
+        _write_fixture_dir(directory, master, full_copy, truncated, "see local\n")
+        grouped, order, merged_sources, skipped, master_handles = collect_inputs(directory)
+        merged, _conflicts = merge_rows(grouped, order)
+        skipped_labels = {label: reason for label, reason in skipped}
+        assert set(skipped_labels) == {"broadcasts", "abstracts"}
+        assert "truncated" in skipped_labels["broadcasts"] or "malformed" in skipped_labels["broadcasts"]
+        assert "placeholder" in skipped_labels["abstracts"] or "non-CSV" in skipped_labels["abstracts"]
+        assert merged_sources == ["stories"]
+        assert {normalize_handle(row["handle"]) for row in merged} == master_handles
+        assert len(merged) == 3
+
+    large_master = [fixture_row(f"Account{index:02d}") for index in range(40)]
+    one_row_copy = [dict(large_master[0])]
+    nearly_full = [dict(row) for row in large_master[:-1]]
+    updated_full = [dict(row) for row in large_master]
+    updated_full[0]["last_tagged"] = "2026-08-01"
+    updated_full.append(fixture_row("BrandNew", last_tagged="2026-08-02"))
+
+    with tempfile.TemporaryDirectory() as tmp:
+        directory = Path(tmp)
+        _write_fixture_dir(directory, large_master, one_row_copy, nearly_full, updated_full)
+        grouped, order, merged_sources, skipped, master_handles = collect_inputs(directory)
+        merged, _conflicts = merge_rows(grouped, order)
+        skipped_labels = {label: reason for label, reason in skipped}
+        assert "stories" in skipped_labels
+        assert "partial or truncated" in skipped_labels["stories"]
+        assert merged_sources == ["broadcasts", "abstracts"]
+        handles = {normalize_handle(row["handle"]) for row in merged}
+        assert master_handles <= handles
+        assert "account39" in handles
+        assert "brandnew" in handles
+        by_handle = {normalize_handle(row["handle"]): row for row in merged}
+        assert by_handle["account00"]["last_tagged"] == "2026-08-01"
+        assert len(merged) == 41
+
+    with tempfile.TemporaryDirectory() as tmp:
+        directory = Path(tmp)
+        _write_fixture_dir(
+            directory,
+            master,
+            updated_stories,
+            "PLACEHOLDER_WILL_BE_REPLACED\n",
+            "see local\n",
+        )
+        merge_directory(directory)
+        handles = _merged_handles(directory)
+        assert handles == ["drexample", "keepme", "thirddoc"]
+        merged_rows = {
+            normalize_handle(row["handle"]): row
+            for row in read_csv(directory / "specialty-x-accounts.csv")
+        }
+        assert merged_rows["drexample"]["last_tagged"] == "2026-07-01"
+        assert merged_rows["drexample"]["name"] == "Example, MD"
+        report = (directory / REPORT_FILENAME).read_text(encoding="utf-8")
+        assert "stories.csv: merged" in report
+        assert "broadcasts.csv: skipped" in report
+        assert "abstracts.csv: skipped" in report
+
+
+def run_self_test() -> None:
+    run_merge_rule_self_test()
+    run_source_validation_self_test()
     print("self-test passed")
+
+
+def merge_directory(directory: Path) -> int:
+    grouped, order, merged_sources, skipped_sources, master_handles = collect_inputs(directory)
+    merged, conflicts = merge_rows(grouped, order)
+
+    merged_handles = {normalize_handle(row["handle"]) for row in merged}
+    missing = sorted(master_handles - merged_handles)
+    if missing:
+        raise ValueError(
+            "merge dropped master accounts: " + ", ".join(missing)
+        )
+
+    master_path = directory / "specialty-x-accounts.csv"
+    conflicts_path = directory / "merge-conflicts.csv"
+    report_path = directory / REPORT_FILENAME
+    write_csv(master_path, merged, COLUMNS)
+    write_csv(conflicts_path, conflicts, CONFLICT_FIELDS)
+    count = validate_output(master_path)
+    write_report(report_path, count, merged_sources, skipped_sources, len(conflicts))
+
+    print(f"Merged {count} accounts into {master_path}")
+    print(f"Recorded {len(conflicts)} conflict(s) in {conflicts_path}")
+    if skipped_sources:
+        print(f"Skipped {len(skipped_sources)} invalid source copy(ies); see {report_path}")
+        for label, reason in skipped_sources:
+            print(f"skipped {label}: {reason}")
+    else:
+        print(f"All source copies were merged; see {report_path}")
+    if conflicts:
+        for item in conflicts:
+            print(
+                f"conflict {item['handle']} {item['field']}: kept {item['kept_value']!r} "
+                f"from {item['other_values']}"
+            )
+    return 0
 
 
 def main() -> int:
@@ -420,25 +756,7 @@ def main() -> int:
         run_self_test()
         return 0
 
-    directory = args.dir
-    grouped, order = collect_inputs(directory)
-    merged, conflicts = merge_rows(grouped, order)
-
-    master_path = directory / "specialty-x-accounts.csv"
-    conflicts_path = directory / "merge-conflicts.csv"
-    write_csv(master_path, merged, COLUMNS)
-    write_csv(conflicts_path, conflicts, CONFLICT_FIELDS)
-    count = validate_output(master_path)
-
-    print(f"Merged {count} accounts into {master_path}")
-    print(f"Recorded {len(conflicts)} conflict(s) in {conflicts_path}")
-    if conflicts:
-        for item in conflicts:
-            print(
-                f"conflict {item['handle']} {item['field']}: kept {item['kept_value']!r} "
-                f"from {item['other_values']}"
-            )
-    return 0
+    return merge_directory(args.dir)
 
 
 if __name__ == "__main__":
