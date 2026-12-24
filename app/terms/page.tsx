@@ -1,10 +1,12 @@
 import Link from "next/link";
+import { pageMetadata } from "@/lib/seo/site";
 import { monitoredSocialTags } from "@/lib/sources/registry";
 
-export const metadata = {
-  title: "Terms and Conditions | ConferenceHype",
-  description: "Terms, restrictions, and disclaimers for ConferenceHype."
-};
+export const metadata = pageMetadata({
+  title: "Terms and Conditions",
+  description: "Terms, restrictions and disclaimers for ConferenceHype: AI commentary only, with no medical, clinical, legal or financial advice.",
+  path: "/terms"
+});
 
 export default function TermsPage() {
   return (

@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 export const metadata = {
-  title: "Admin Login | ConferenceHype"
+  title: "Admin Login"
 };
 
 export default function AdminLoginPage() {

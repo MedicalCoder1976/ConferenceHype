@@ -3,15 +3,18 @@ import { PublicPlayer } from "@/components/PublicPlayer";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { StationBoundaryRefresh } from "@/components/StationBoundaryRefresh";
 import { getPublicBroadcastContext } from "@/lib/data";
+import { pageMetadata } from "@/lib/seo/site";
 import { probeChannelNow } from "@/lib/youtube/channelNow";
 import { monitoredSocialTags } from "@/lib/sources/registry";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Live | ConferenceHype",
-  alternates: { canonical: "/live" }
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Live Medical Conference Coverage and Commentary",
+  description:
+    "Watch what ConferenceHype is showing now: live medical conference commentary when a broadcast is on air, or the newest video update when it is not.",
+  path: "/live"
+});
 
 export default async function LivePage() {
   const [broadcast, probe] = await Promise.all([getPublicBroadcastContext(), probeChannelNow()]);
@@ -39,14 +42,14 @@ export default async function LivePage() {
           <div className="order-2 min-w-0 xl:order-1">
             <div className="mb-4 flex flex-wrap items-center gap-2">
               <span className="rounded-full bg-broadcast px-3 py-1 text-xs font-bold uppercase tracking-wide text-white">
-                Live medical conference coverage
+                ConferenceHype live
               </span>
               <span className="rounded-full border border-ink/15 bg-white/70 px-3 py-1 text-xs font-bold uppercase tracking-wide text-ink">
                 Source-attributed programming
               </span>
             </div>
             <h1 className="max-w-full text-4xl font-black leading-[0.95] text-ink sm:text-5xl xl:text-6xl">
-              ConferenceHype
+              Live medical conference coverage
             </h1>
             <p className="mt-4 max-w-2xl text-base font-semibold leading-7 text-ink/78 lg:text-lg lg:leading-8">
               Interactive conference/journal commentary when you cannot attend

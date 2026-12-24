@@ -1,17 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { RequestCoverageStrip, SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import { pageMetadata } from "@/lib/seo/site";
 
-export const metadata: Metadata = {
-  title: "Meet the Team | ConferenceHype",
-  description: "The people behind ConferenceHype's medical conference coverage, led by Editor in Chief Rehan Simpson.",
-  alternates: { canonical: "/team" },
-  openGraph: {
-    title: "Meet the Team | ConferenceHype",
-    description: "The people behind ConferenceHype's medical conference coverage, led by Editor in Chief Rehan Simpson.",
-    type: "website"
-  }
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Meet the Team and Our Editorial Standards",
+  description:
+    "Who is behind ConferenceHype's medical conference coverage, led by Editor in Chief Rehan Simpson, and the sourcing rules every video update follows.",
+  path: "/team"
+});
 
 type TeamMember = {
   name: string;

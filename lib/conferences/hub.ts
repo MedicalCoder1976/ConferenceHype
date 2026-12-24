@@ -2,27 +2,21 @@ import { cache } from "react";
 import { CONFERENCE_CATALOG } from "@/lib/conferences/catalog";
 import type { ConferenceDetail, ConferenceStatus, ConferenceSummary, ConferenceVideo } from "@/lib/conferences/types";
 import { identifyMeeting, TRENDING_KEY } from "@/lib/story/meetingUpdateNumbering";
-import { createAdminClient } from "@/lib/supabase/admin";
+import { loadPublishedRows, type PublishedRow } from "@/lib/videos/rows";
 
 // The public conference hub is built from delivered broadcasts, grouped by the
 // same meeting registry that numbers Story updates. A broadcast that names no
 // registered meeting (memorials, FDA news, 5 Things) is left out.
 
-type Row = {
-  meeting_label: string | null;
-  title: string | null;
-  specialty: string | null;
-  youtube_video_id: string | null;
-  created_at: string | null;
-};
+type Row = PublishedRow;
 
 const UPDATE_LABEL = /^.*?\b(Update\s+\d+)\s*:\s*/i;
 
-function toVideo(row: Row): ConferenceVideo {
+export function toVideo(row: Row): ConferenceVideo {
   const title = (row.title ?? "").trim();
   const match = title.match(UPDATE_LABEL);
   return {
-    videoId: row.youtube_video_id as string,
+    videoId: row.youtube_video_id,
     title,
     label: match ? match[1].replace(/\s+/g, " ").replace(/^update/i, "Update") : null,
     headline: match ? title.slice(match[0].length).trim() : title,
@@ -51,21 +45,18 @@ function rowSpecialty(rows: Row[]) {
   return [...counts].sort((a, b) => b[1] - a[1])[0]?.[0] ?? "General";
 }
 
+function meetingFor(row: Row) {
+  const label = (row.meeting_label ?? "").replace(/^Create a Story:\s*/i, "");
+  const fallbackYear = row.created_at ? String(new Date(row.created_at).getFullYear()) : undefined;
+  return identifyMeeting(label, row.title ?? "", fallbackYear);
+}
+
 async function loadConferencesUncached(now = new Date()): Promise<ConferenceDetail[]> {
-  const supabase = createAdminClient();
-  const { data, error } = await supabase
-    .from("meeting_watch_broadcasts")
-    .select("meeting_label,title,specialty,youtube_video_id,created_at")
-    .in("status", ["verified", "uploaded"])
-    .not("youtube_video_id", "is", null)
-    .limit(5000);
-  if (error) throw new Error(`Could not load conference videos: ${error.message}`);
+  const data = await loadPublishedRows();
 
   const groups = new Map<string, { identity: NonNullable<ReturnType<typeof identifyMeeting>>; rows: Row[] }>();
-  for (const row of (data ?? []) as Row[]) {
-    const label = (row.meeting_label ?? "").replace(/^Create a Story:\s*/i, "");
-    const fallbackYear = row.created_at ? String(new Date(row.created_at).getFullYear()) : undefined;
-    const identity = identifyMeeting(label, row.title ?? "", fallbackYear);
+  for (const row of data) {
+    const identity = meetingFor(row);
     if (!identity || identity.key === TRENDING_KEY) continue; // trending news is a series, not a conference
     const slug = `${identity.key}-${identity.year}`;
     const group = groups.get(slug) ?? { identity, rows: [] };

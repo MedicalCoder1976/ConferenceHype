@@ -2,11 +2,11 @@ import Link from "next/link";
 import { monitoredSocialTags } from "@/lib/sources/registry";
 import { X_PROFILE_URL, YOUTUBE_SUBSCRIBE_URL } from "@/lib/site/socialLinks";
 
-export function SiteHeader({ active }: { active?: "conferences" | "live" | "team" | "request" }) {
+export function SiteHeader({ active }: { active?: "conferences" | "videos" | "live" | "team" | "request" }) {
   const item = (key: typeof active, href: string, label: string) => (
     <Link
       href={href}
-      className={`px-1.5 py-2 text-[11px] font-black uppercase tracking-wide sm:px-3 sm:text-xs ${
+      className={`px-1 py-2 text-[11px] font-black uppercase tracking-wide sm:px-3 sm:text-xs ${
         active === key ? "bg-ink text-white" : "text-ink/70 hover:text-ink"
       }`}
     >
@@ -21,13 +21,14 @@ export function SiteHeader({ active }: { active?: "conferences" | "live" | "team
         </Link>
         <nav className="flex items-center gap-0.5 sm:gap-1">
           <span className="hidden sm:inline-flex">{item("conferences", "/", "Conferences")}</span>
-          {item("live", "/live", "Live")}
+          {item("videos", "/videos", "Videos")}
+          <span className="hidden sm:inline-flex">{item("live", "/live", "Live")}</span>
           <span className="hidden sm:inline-flex">{item("team", "/team", "Team")}</span>
           <a
             href={YOUTUBE_SUBSCRIBE_URL}
             target="_blank"
             rel="noreferrer"
-            className="px-1.5 py-2 text-[11px] font-black uppercase tracking-wide text-ink/70 hover:text-ink sm:px-3 sm:text-xs"
+            className="px-1 py-2 text-[11px] font-black uppercase tracking-wide text-ink/70 hover:text-ink sm:px-3 sm:text-xs"
           >
             YouTube
           </a>
@@ -36,13 +37,13 @@ export function SiteHeader({ active }: { active?: "conferences" | "live" | "team
             target="_blank"
             rel="noreferrer"
             aria-label="ConferenceHype on X"
-            className="hidden px-1.5 py-2 text-[11px] font-black uppercase tracking-wide text-ink/70 hover:text-ink sm:inline-flex sm:px-3 sm:text-xs"
+            className="hidden px-1 py-2 text-[11px] font-black uppercase tracking-wide text-ink/70 hover:text-ink sm:inline-flex sm:px-3 sm:text-xs"
           >
             X
           </a>
           <Link
             href="/request-coverage"
-            className={`px-1.5 py-2 text-[11px] font-black uppercase tracking-wide sm:px-3 sm:text-xs ${
+            className={`px-1 py-2 text-[11px] font-black uppercase tracking-wide sm:px-3 sm:text-xs ${
               active === "request" ? "bg-ink text-white" : "bg-broadcast text-white"
             }`}
           >
@@ -93,6 +94,13 @@ export function SiteFooter() {
             suggestions for coverage.
           </p>
         </div>
+        <nav aria-label="Footer" className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-bold">
+          <Link href="/" className="underline">Conferences</Link>
+          <Link href="/videos" className="underline">All videos</Link>
+          <Link href="/live" className="underline">Live</Link>
+          <Link href="/request-coverage" className="underline">Request coverage</Link>
+          <a href="/feed.xml" className="underline">RSS feed</a>
+        </nav>
         <div className="mt-5 flex flex-wrap gap-2">
           <a
             href={YOUTUBE_SUBSCRIBE_URL}
