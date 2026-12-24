@@ -1,20 +1,21 @@
 {
-  "ranAt": "2026-12-23T18:46:10.791Z",
-  "eligibleFreshCount": 279,
+  "ranAt": "2026-12-24T18:45:29.276Z",
+  "eligibleFreshCount": 278,
   "usedStaleFallback": false,
   "eligibleStaleCount": 0,
   "selected": [
     {
-      "id": "grok:2026-12-14:program-1:12.json",
-      "title": "Zanubrutinib Plus Rituximab Superior to BR in Treatment-Naive MCL",
+      "id": "grok:2026-12-14:program-1:24.json",
+      "title": "frontMIND Age Subgroup Analysis Shows Benefit Across Ages",
       "groupId": "grok:2026-12-14:program-1"
     }
   ],
   "attempts": [
     {
-      "id": "grok:2026-12-14:program-1:12.json",
-      "title": "Zanubrutinib Plus Rituximab Superior to BR in Treatment-Naive MCL",
-      "outcome": "success"
+      "id": "grok:2026-12-14:program-1:24.json",
+      "title": "frontMIND Age Subgroup Analysis Shows Benefit Across Ages",
+      "outcome": "failed",
+      "reason": "word_count_out_of_range:77"
     }
   ]
 }
