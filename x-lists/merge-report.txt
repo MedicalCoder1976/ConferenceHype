@@ -3,5 +3,5 @@ Merged 640 accounts.
 Recorded 0 conflict(s).
 Sources:
 - stories.csv: merged
-- broadcasts.csv: skipped (placeholder or non-CSV text 'PLACEHOLDER_WILL_REPLACE')
+- broadcasts.csv: skipped (partial or truncated copy with 1 accounts; master has 640)
 - abstracts.csv: merged
