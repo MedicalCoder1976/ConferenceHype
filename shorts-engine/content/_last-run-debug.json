@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-12-24T18:45:29.276Z",
+  "ranAt": "2026-12-25T18:45:56.804Z",
   "eligibleFreshCount": 278,
   "usedStaleFallback": false,
   "eligibleStaleCount": 0,
@@ -14,8 +14,7 @@
     {
       "id": "grok:2026-12-14:program-1:24.json",
       "title": "frontMIND Age Subgroup Analysis Shows Benefit Across Ages",
-      "outcome": "failed",
-      "reason": "word_count_out_of_range:77"
+      "outcome": "success"
     }
   ]
 }

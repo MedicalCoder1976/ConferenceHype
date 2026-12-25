@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "slotId": "grok-2026-12-14-program-1-24-json",
+    "youtubeTitle": "frontMIND: 25% Lower Progression Risk Across All Ages #Shorts",
+    "youtubeDescription": "frontMIND (ASH 2026, abstract 3652): adding tafasitamab + lenalidomide to R-CHOP reduced risk of progression or death by 25% overall in untreated high-risk DLBCL. Age subgroup analysis (n=899) showed positive PFS trends in ≤60 and >60 years.\n\nSource: Blood, ASH 2026 abstract 3652. https://doi.org/10.1182/blood-2026-3652\n\nAudience: Hematologists, Oncologists, Physicians, Advanced Practice Providers (APPs).\n\n#ASH2026 #frontMIND #DLBCL",
+    "hashtags": [
+      "#Shorts",
+      "#ASH2026",
+      "#DLBCL",
+      "#Hematology",
+      "#Lymphoma"
+    ],
+    "relatedVideoTitle": "Hematology Marathon Broadcast #ASH2026 Day 4, Morning | ConferenceHype",
+    "relatedVideoUrl": "https://www.youtube.com/watch?v=t1mkIQPPABg"
+  },
+  "audio": {
+    "slide1Text": "25% lower risk of progression or death with tafasitamab-lenalidomide-R-CHOP.",
+    "slide2Text": "Positive PFS trends in both ≤60 and >60 years.",
+    "slide3Text": "24-month PFS: 76.1% vs 63.7% in ≤60; 68.5% vs 62.4% in >60.",
+    "slide4Text": "MRD negativity 82.4% vs 64.3% in younger and 80.6% vs 68.0% in older.",
+    "slide5Text": "Similar trends under 70 and 70-plus; favorable risk-benefit across ages.",
+    "slide6Text": "Full breakdown linked below. Like and subscribe for more. ConferenceHype is AI commentary only, not medical advice."
+  },
+  "slide1Hook": {
+    "badgeText": "ASH 2026 - PHASE 3",
+    "metricPrefix": "",
+    "metricTarget": 25,
+    "metricSuffix": "%",
+    "headline": "LOWER PROGRESSION RISK",
+    "footerText": "frontMIND AGE SUBGROUP - ASH 2026 HEMATOLOGY MARATHON"
+  },
+  "slide2Chart": {
+    "eyebrow": "24-MONTH PFS",
+    "title": "PFS by Age Subgroup",
+    "baselineTopLabel": "63.7%",
+    "baselineBarHeightPx": 254,
+    "baselineBottomLabel": "≤60 R-CHOP",
+    "challengerTopLabel": "76.1%",
+    "challengerBarHeightPx": 304,
+    "challengerBottomLabel": "≤60 + Tafa-Len",
+    "footerText": "HR 0.63; similar trend in >60 (68.5% vs 62.4%)"
+  },
+  "slide3Mechanism": {
+    "eyebrow": "THERAPY & TARGET",
+    "sponsorTag": "frontMIND TRIAL",
+    "title": "Tafasitamab + Lenalidomide + R-CHOP",
+    "description": "Adding tafasitamab and lenalidomide to standard R-CHOP versus R-CHOP alone in previously untreated high-risk DLBCL patients aged 18-80.",
+    "footerText": "Phase 3, n=899, IPI 3-5 or aaIPI 2-3 if ≤60"
+  },
+  "slide4ClinicalStakes": {
+    "eyebrow": "AGE SUBGROUP RESULTS",
+    "tag": "PFS TREND FAVORS COMBINATION",
+    "title": "Benefit Seen in Both Younger and Older",
+    "description": "HR 0.63 (0.41-0.97) in ≤60 years and HR 0.83 (0.62-1.11) in >60 years for investigator-assessed PFS.",
+    "footerText": "Post hoc analysis; high disease burden across groups"
+  },
+  "slide5QualityOfLife": {
+    "eyebrow": "PATIENT IMPACT",
+    "tag": "MRD & SAFETY",
+    "title": "Higher MRD Negativity Across Ages",
+    "description": "MRD negativity 82.4% vs 64.3% (≤60) and 80.6% vs 68.0% (>60). Grade ≥3 AEs higher with addition but R-CHOP delivery maintained.",
+    "footerText": "Trends consistent under 70 and ≥70 years"
+  },
+  "slide6Bridge": {
+    "eyebrow": "FULL BREAKDOWN",
+    "title": "FULL frontMIND SUBGROUP BREAKDOWN",
+    "description": "Dive into the complete data, adverse events, and where this fits in the ASH 2026 DLBCL landscape.",
+    "ctaText": "TAP LINKED VIDEO BELOW",
+    "likeSubscribeText": "LIKE + SUBSCRIBE"
+  }
+}
