@@ -342,6 +342,11 @@ export function applySpokenPronunciations(script: string, sourceContext: string 
     // "PEM-ee-turkst" (pˈɛmiTəɹkst) and spelled out ALL-CAPS PEMETREXED.
     // "pemma-trexid" gives pˈɛmətɹˈɛksɪd in both voices.
     .replace(/\b(?:([Pp])emetrexed|PEMETREXED)\b/g, (_m, p?: string) => `${p ?? "p"}emma-trexid`)
+    // 2026-12-25 (operator): "cardiometabolic" was read "cardio-muh-TAB-OL-ic"
+    // (…mətˌæbˈɑlɪk). Plain "metabolic" already reads "met-uh-BOL-ic", so
+    // hyphenating the merged words (cardio-, immuno-, neuro-) fixes them:
+    // kˌɑɹdiOmˌɛTəbˈɑlɪk. Lowercase, because ALL-CAPS gets spelled out.
+    .replace(/\b(cardio|immuno|neuro)-?metabolic/gi, (_m, prefix: string) => `${/^[A-Z][a-z]/.test(prefix) ? prefix : prefix.toLowerCase()}-metabolic`)
     // 2026-11-16 (operator): Lopez is a surname and must be read as the name,
     // "LOH-pez". Title-case Lopez/López already reads that way in both the
     // American and British voices (lˈOpɛz / lˈQpɛz), but ALL-CAPS LOPEZ, as in

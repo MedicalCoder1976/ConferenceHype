@@ -225,6 +225,8 @@ assert.equal(applySpokenPronunciations("Light-chain, or AL, amyloidosis; AL amyl
 assert.equal(applySpokenPronunciations("Adults with B-cell ALL and acute lymphoblastic leukemia (ALL) were enrolled."), "Adults with B-cell acute lymphocytic leukemia and acute lymphocytic leukemia were enrolled.");
 assert.equal(applySpokenPronunciations("Daratumumab, teclistamab and TECLISTAMAB."), "Darra-toomumab, tek-lissta-mab and tek-lissta-mab.");
 assert.equal(applySpokenPronunciations("Pemetrexed, pemetrexed and PEMETREXED."), "Pemma-trexid, pemma-trexid and pemma-trexid.");
+// "cardiometabolic" must keep "met-uh-BOL-ic", not "muh-TAB-OL-ic" (operator, 2026-12-25).
+assert.equal(applySpokenPronunciations("Cardiometabolic, cardio-metabolic, CARDIOMETABOLIC and immunometabolic; metabolic."), "Cardio-metabolic, cardio-metabolic, cardio-metabolic and immuno-metabolic; metabolic.");
 assert.equal(applySpokenPronunciations("Genentech, GENENTECH and Genentec."), "Genentech, Genentech and Genentech.");
 assert.equal(applySpokenPronunciations("OB756 and the DCISionRT test."), "O-B 756 and the decision R-T test.");
 assert.equal(applySpokenPronunciations("UF-Kure19 from Kure Cells."), "UF-Cure19 from Cure Cells.");
