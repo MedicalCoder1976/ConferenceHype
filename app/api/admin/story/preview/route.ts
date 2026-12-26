@@ -3,6 +3,7 @@ import { assertAdminRequest } from "@/lib/auth";
 import { parsePreparedStory, preparedStorySegments, storyInputSchema } from "@/lib/story/preparedStory";
 import { assertStoryCardsBroadcastReady } from "@/lib/story/storyBroadcastReady";
 import { resolveStoryTitle } from "@/lib/story/meetingUpdateNumbering";
+import { resolveSlideEvent } from "@/lib/story/slideEvent";
 import { createAdminClient } from "@/lib/supabase/admin";
 
 export async function POST(request: NextRequest) {
@@ -19,6 +20,7 @@ export async function POST(request: NextRequest) {
       updateMeeting: titling.meeting,
       previousUpdates: titling.previousUpdates,
       topic: story.input.topic,
+      slideEvent: resolveSlideEvent({ topic: story.input.topic, title: story.input.title, event: { name: story.input.eventName, location: story.input.eventLocation, dates: story.input.eventDates } }),
       spokenWords: story.spokenWords,
       durationSeconds: story.durationSeconds,
       durationMinutes: Number((story.durationSeconds / 60).toFixed(1)),

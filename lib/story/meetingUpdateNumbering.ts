@@ -19,6 +19,11 @@ type MeetingDefinition = { key: string; shortName: string; patterns: RegExp[] };
 // against the Story topic. Acronyms are case-sensitive on purpose so a word
 // such as "chest" or "ash" in a headline never matches.
 export const MEETINGS: MeetingDefinition[] = [
+  // Added 2026-12-26: the Year-End Review series (one Story per specialty, no
+  // meeting). Titled "<Specialty> Year-End Review <Year>: <rest>" with no
+  // number; gets previous-video links and a yearly playlist. FIRST in the list,
+  // so a review that names ACC, ESC or ASCO is never counted as that meeting.
+  { key: "yearend", shortName: "Year-End Review", patterns: [/\bYear-End Review\b/i] },
   // Added 2026-12-08: operator rule, cover the BMT Tandem Meetings (the
   // Transplantation & Cellular Therapy Meetings of ASTCT and CIBMTR) every
   // year. First in the list so a Tandem headline that also names ASH or
@@ -159,6 +164,7 @@ export const MEETINGS: MeetingDefinition[] = [
 ];
 
 export const TRENDING_KEY = "trending";
+export const YEAR_END_KEY = "yearend";
 
 export type MeetingIdentity = { key: string; shortName: string; year: string; displayName: string; patterns: RegExp[] };
 
@@ -307,6 +313,9 @@ function fitTitle(label: string, rest: string) {
 }
 
 export function applyUpdateLabel(headline: string, meeting: MeetingIdentity, previousVideos: number, live = false) {
+  if (meeting.key === YEAR_END_KEY) {
+    return /^[^:]*\bYear-End Review\b/i.test(headline) ? headline : fitTitle(meeting.displayName, headline);
+  }
   if (meeting.key === TRENDING_KEY) {
     const rest = headline.replace(/^.*?TRENDING:\s*/, "").trim();
     return fitTitle("TRENDING", rest);

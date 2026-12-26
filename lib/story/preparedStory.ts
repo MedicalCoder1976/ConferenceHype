@@ -4,6 +4,7 @@ import { z } from "zod";
 import { broadcastDisclaimer } from "@/lib/generation/disclaimers";
 import type { Segment } from "@/lib/types";
 import { storyPersona } from "@/lib/story/storyVoice";
+import { slideEventFlags } from "@/lib/story/slideEvent";
 
 export const storyInputSchema = z.object({
   title: z.string().trim().min(8).max(100),
@@ -16,6 +17,10 @@ export const storyInputSchema = z.object({
   descriptionOpening: z.string().trim().min(40).max(500),
   thumbnailHeadline: z.string().trim().min(8).max(58),
   startsAt: z.string().datetime().optional(),
+  // Shown in bold on the opening slide; see lib/story/slideEvent.ts.
+  eventName: z.string().trim().min(2).max(40).optional(),
+  eventLocation: z.string().trim().min(2).max(40).optional(),
+  eventDates: z.string().trim().min(4).max(40).optional(),
   narrative: z.string().trim().min(1_200).max(120_000)
 });
 
@@ -134,7 +139,7 @@ export function preparedStorySegments(story: ReturnType<typeof parsePreparedStor
       : [];
     result.push(makeSegment(card.title, card.script, [
       `prepared_card:${card.position}`,
-      ...(card.position === 1 ? ["prepared_opening", `prepared_thumbnail:${story.input.thumbnailHeadline}`] : []),
+      ...(card.position === 1 ? ["prepared_opening", `prepared_thumbnail:${story.input.thumbnailHeadline}`, ...slideEventFlags({ name: story.input.eventName, location: story.input.eventLocation, dates: story.input.eventDates })] : []),
       ...transition
     ]));
   }

@@ -1659,9 +1659,16 @@ async function uploadRenderedBroadcast(
   const conferenceLabel = rawMeetingLabel
     ? identifyMeeting(rawMeetingLabel, title)?.displayName ?? rawMeetingLabel
     : undefined;
+  // Operator rule (2026-12-26): name, location and dates of the event, in bold.
+  const { resolveSlideEvent, slideEventFromFlags } = await import("@/lib/story/slideEvent");
+  const slideEvent = rawMeetingLabel
+    ? resolveSlideEvent({ topic: rawMeetingLabel, title, event: slideEventFromFlags(cards.flatMap((card) => card.riskFlags ?? [])) })
+    : undefined;
   const thumbnailSpec = {
     tier: actualMetadata?.tier ?? "generic",
-    conferenceLabel,
+    conferenceLabel: slideEvent?.name ?? conferenceLabel,
+    eventLocation: slideEvent?.location,
+    eventDates: slideEvent?.dates,
     journalName: actualMetadata?.journalName,
     specialty: actualMetadata?.specialty,
     dateLabel: actualMetadata?.dateLabel ?? fallbackLabel,

@@ -1,3 +1,4 @@
+import { formatEventDates, resolveSlideEvent, slideEventFlags, slideEventFromFlags } from "@/lib/story/slideEvent";
 import assert from "node:assert/strict";
 import { parsePreparedStory } from "@/lib/story/preparedStory";
 import { readFileSync } from "node:fs";
@@ -188,6 +189,26 @@ assert.ok(rowMatchesMeeting("Create a Story: Atopic Dermatitis " + trendingHeadl
 assert.equal(identifyMeeting("Atopic Dermatitis", "A trending: lowercase headline"), null);
 assert.equal(identifyMeeting("ASH 2026", "TRENDING: ASH buzz")?.key, "ash");
 assert.throws(() => applyUpdateLabel("TRENDING: " + "x".repeat(95), trending!, 1), /Shorten the headline/);
+// 2026-12-26: Year-End Review Stories keep their headline with no number and join one yearly series.
+const yearEndHeadline = "Cardiology Year-End Review 2026: Wine Loses Its Halo, a Heart Diagnosis Vanishes, LDL Goals Return";
+const yearEnd = identifyMeeting("Cardiology Year-End Review 2026", yearEndHeadline);
+assert.equal(yearEnd?.key, "yearend");
+assert.equal(yearEnd?.displayName, "Year-End Review 2026");
+assert.equal(applyUpdateLabel(yearEndHeadline, yearEnd!, 0), yearEndHeadline);
+assert.equal(applyUpdateLabel(yearEndHeadline, yearEnd!, 4), yearEndHeadline);
+assert.equal(applyUpdateLabel("Oncology's Big Year", yearEnd!, 4), "Year-End Review 2026: Oncology's Big Year");
+assert.ok(rowMatchesMeeting("Create a Story: Cardiology Year-End Review 2026 " + yearEndHeadline, yearEnd!));
+assert.equal(identifyMeeting("Oncology Year-End Review 2026", "ASCO and ESMO's Biggest Trials")?.key, "yearend");
+// 2026-12-26: the opening slide names the event, its location and its dates.
+assert.equal(formatEventDates("2027-01-11", "2027-01-14"), "January 11-14, 2027");
+assert.equal(formatEventDates("2026-10-31", "2026-11-03"), "October 31 - November 3, 2026");
+assert.equal(formatEventDates("2027-01-13"), "January 13, 2027");
+assert.deepEqual(resolveSlideEvent({ topic: "ASCO GI 2027", title: "Gastric" }), { isMeeting: true, name: "ASCO GI 2027", location: "San Francisco", dates: "January 21-23, 2027" });
+const bioEvent = { name: "BIO Partnering @ JPM Week", location: "San Francisco", dates: "January 11-15, 2027" };
+assert.deepEqual(slideEventFromFlags(["prepared_opening", ...slideEventFlags(bioEvent)]), bioEvent);
+assert.deepEqual(resolveSlideEvent({ topic: "Biotech Dealmaking", title: "TRENDING: No JPM Invite?", event: bioEvent }), { isMeeting: false, ...bioEvent });
+assert.equal(resolveSlideEvent({ topic: "Cardiology Year-End Review 2026", title: yearEndHeadline }).name, "Cardiology Year-End Review 2026");
+assert.deepEqual(slideEventFlags({}), []);
 assert.equal(identifyMeeting("CHEST 2026 Annual Meeting")?.displayName, "CHEST 2026");
 assert.equal(identifyMeeting("A story about chest pain in 2026"), null);
 assert.equal(identifyMeeting("CNS 2026", "CNS 2026: Spinal Stimulator Lifts Stroke Arm Strength 32%")?.displayName, "CNS 2026");

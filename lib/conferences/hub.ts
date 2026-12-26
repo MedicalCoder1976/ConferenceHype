@@ -1,7 +1,7 @@
 import { cache } from "react";
 import { CONFERENCE_CATALOG } from "@/lib/conferences/catalog";
 import type { ConferenceDetail, ConferenceStatus, ConferenceSummary, ConferenceVideo } from "@/lib/conferences/types";
-import { identifyMeeting, TRENDING_KEY } from "@/lib/story/meetingUpdateNumbering";
+import { identifyMeeting, TRENDING_KEY, YEAR_END_KEY } from "@/lib/story/meetingUpdateNumbering";
 import { loadPublishedRows, type PublishedRow } from "@/lib/videos/rows";
 
 // The public conference hub is built from delivered broadcasts, grouped by the
@@ -57,7 +57,7 @@ async function loadConferencesUncached(now = new Date()): Promise<ConferenceDeta
   const groups = new Map<string, { identity: NonNullable<ReturnType<typeof identifyMeeting>>; rows: Row[] }>();
   for (const row of data) {
     const identity = meetingFor(row);
-    if (!identity || identity.key === TRENDING_KEY) continue; // trending news is a series, not a conference
+    if (!identity || identity.key === TRENDING_KEY || identity.key === YEAR_END_KEY) continue; // these are series, not conferences
     const slug = `${identity.key}-${identity.year}`;
     const group = groups.get(slug) ?? { identity, rows: [] };
     group.rows.push(row);
