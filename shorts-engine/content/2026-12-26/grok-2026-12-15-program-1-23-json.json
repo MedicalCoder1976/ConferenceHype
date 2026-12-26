@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "slotId": "grok-2026-12-15-program-1-23-json",
+    "youtubeTitle": "ASH 2026: Pre-Transplant Cardiac Dysfunction Linked to Higher aGVHD #Shorts",
+    "youtubeDescription": "ASH 2026 abstract 8378: pre-transplant cardiac dysfunction raised 2-year grade 2-4 acute GVHD from 25.4% to 52.1% (p=0.018) but did not independently compromise OS or RFS with reduced-dose cyclophosphamide MAC (prospective single-center, n=84, ages ≥50).\n\nSource: Blood, ASH 2026 abstract 8378. https://doi.org/10.1182/blood-2026-8378\n\nAudience: Hematologists, Oncologists, Transplant Physicians, Advanced Practice Providers (APPs).\n\n#ASH2026 #Shorts #CardioOncology #HSCT #GVHD",
+    "hashtags": [
+      "#Shorts",
+      "#ASH2026",
+      "#CardioOncology",
+      "#HSCT",
+      "#GVHD"
+    ],
+    "relatedVideoTitle": "Hematology Marathon Broadcast #ASH2026 Day 5, Morning | ConferenceHype",
+    "relatedVideoUrl": "https://www.youtube.com/watch?v=JJHVfYhGWTc"
+  },
+  "audio": {
+    "slide1Text": "52.1% grade 2-4 acute GVHD with pre-transplant cardiac dysfunction.",
+    "slide2Text": "Vs 25.4% in patients with normal cardiac function.",
+    "slide3Text": "Reduced-dose cyclophosphamide MAC in adults 50+ with hematologic malignancies.",
+    "slide4Text": "No independent impact on overall or relapse-free survival.",
+    "slide5Text": "GVHD-free relapse-free survival was lower at 38.3% vs 62.6%.",
+    "slide6Text": "Full breakdown linked below. Like and subscribe for more. ConferenceHype is AI commentary only, not medical advice."
+  },
+  "slide1Hook": {
+    "badgeText": "ASH 2026 - PROSPECTIVE STUDY",
+    "metricPrefix": "",
+    "metricTarget": 52,
+    "metricSuffix": "%",
+    "headline": "GRADE 2-4 ACUTE GVHD",
+    "footerText": "PRE-TRANSPLANT CARDIAC DYSFUNCTION - N=84"
+  },
+  "slide2Chart": {
+    "eyebrow": "HEAD-TO-HEAD",
+    "title": "2-Year Grade 2-4 Acute GVHD",
+    "baselineTopLabel": "25.4%",
+    "baselineBarHeightPx": 180,
+    "baselineBottomLabel": "Normal Cardiac Function",
+    "challengerTopLabel": "52.1%",
+    "challengerBarHeightPx": 360,
+    "challengerBottomLabel": "Cardiac Dysfunction",
+    "footerText": "p=0.018 - n=84, ages ≥50"
+  },
+  "slide3Mechanism": {
+    "eyebrow": "REGIMEN & POPULATION",
+    "sponsorTag": "SINGLE-CENTER STUDY",
+    "title": "Reduced-Dose Cyclophosphamide MAC",
+    "description": "Fludarabine, busulfan, and reduced-dose cyclophosphamide (total 2.0 g/m²) in adults aged 50 or older with hematological malignancies undergoing allogeneic HSCT.",
+    "footerText": "Prospective, n=84, median age 56, median follow-up 12 months"
+  },
+  "slide4ClinicalStakes": {
+    "eyebrow": "CLINICAL STAKES",
+    "tag": "NO INDEPENDENT SURVIVAL IMPACT",
+    "title": "Did Not Compromise OS or RFS",
+    "description": "Two-year OS 65.8% vs 79.3% and RFS 56.8% vs 76.3%. Differences did not reach statistical significance.",
+    "footerText": "Pre-transplant cardiac toxicity per 2022 ESC guidelines"
+  },
+  "slide5QualityOfLife": {
+    "eyebrow": "PATIENT IMPACT",
+    "tag": "GVHD-FREE RFS",
+    "title": "Lower GVHD-Free Relapse-Free Survival",
+    "description": "38.3% vs 62.6% at 2 years (p=0.033, HR 2.44). Higher grade 2-4 aGVHD drove the difference.",
+    "footerText": "Association lost independence on multivariable analysis"
+  },
+  "slide6Bridge": {
+    "eyebrow": "FULL BREAKDOWN",
+    "title": "FULL STUDY BREAKDOWN",
+    "description": "Dive into the complete data, safety outcomes, and ASH 2026 context for reduced-dose cyclophosphamide MAC.",
+    "ctaText": "TAP LINKED VIDEO BELOW",
+    "likeSubscribeText": "LIKE + SUBSCRIBE"
+  }
+}
