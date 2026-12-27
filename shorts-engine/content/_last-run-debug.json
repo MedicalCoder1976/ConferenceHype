@@ -1,19 +1,19 @@
 {
-  "ranAt": "2026-12-26T18:45:09.799Z",
-  "eligibleFreshCount": 277,
+  "ranAt": "2026-12-27T18:46:07.672Z",
+  "eligibleFreshCount": 276,
   "usedStaleFallback": false,
   "eligibleStaleCount": 0,
   "selected": [
     {
-      "id": "grok:2026-12-15:program-1:23.json",
-      "title": "Pre-Transplant Cardiac Dysfunction and Reduced-Dose Cyclophosphamide MAC",
-      "groupId": "grok:2026-12-15:program-1"
+      "id": "grok:2026-12-14:program-1:42.json",
+      "title": "AMPLIFY 5-Year Data Show Survival Benefit With Fixed-Duration Acalabrutinib-Venetoclax",
+      "groupId": "grok:2026-12-14:program-1"
     }
   ],
   "attempts": [
     {
-      "id": "grok:2026-12-15:program-1:23.json",
-      "title": "Pre-Transplant Cardiac Dysfunction and Reduced-Dose Cyclophosphamide MAC",
+      "id": "grok:2026-12-14:program-1:42.json",
+      "title": "AMPLIFY 5-Year Data Show Survival Benefit With Fixed-Duration Acalabrutinib-Venetoclax",
       "outcome": "success"
     }
   ]

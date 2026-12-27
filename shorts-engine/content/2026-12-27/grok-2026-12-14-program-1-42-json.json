@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "slotId": "grok-2026-12-14-program-1-42-json",
+    "youtubeTitle": "ASH 2026: 90.9% 5-Year OS With Fixed Acala-Venetoclax in CLL #Shorts",
+    "youtubeDescription": "AMPLIFY (ASH 2026, abstract 536): fixed-duration acalabrutinib plus venetoclax yielded 90.9% estimated 5-year overall survival versus 80.7% with chemoimmunotherapy (HR 0.47) in treatment-naive CLL without del(17p)/TP53 mutation (phase 3, n=867).\n\nSource: Jennifer Brown et al., Blood, ASH 2026 abstract 536. https://doi.org/10.1182/blood-2026-536\n\nAudience: Hematologists, Oncologists, Physicians, Advanced Practice Providers (APPs).\n\n#ASH2026 #AMPLIFY #CLL #Hematology",
+    "hashtags": [
+      "#Shorts",
+      "#ASH2026",
+      "#CLL",
+      "#Hematology",
+      "#Oncology"
+    ],
+    "relatedVideoTitle": "Hematology Marathon Broadcast #ASH2026 Day 4, Morning | ConferenceHype",
+    "relatedVideoUrl": "https://www.youtube.com/watch?v=t1mkIQPPABg"
+  },
+  "audio": {
+    "slide1Text": "90.9% 5-year OS with fixed acalabrutinib plus venetoclax in CLL.",
+    "slide2Text": "Versus 80.7% with chemoimmunotherapy, HR 0.47.",
+    "slide3Text": "Phase 3 AMPLIFY trial, n=867 treatment-naive patients.",
+    "slide4Text": "Benefit held across mutated and unmutated IGHV subgroups.",
+    "slide5Text": "Lower cumulative incidence of next treatment at 60 months: 28.5% versus 41%.",
+    "slide6Text": "Full breakdown linked below. Like and subscribe for more. ConferenceHype is AI commentary only, not medical advice."
+  },
+  "slide1Hook": {
+    "badgeText": "ASH 2026 - PHASE 3 TRIAL",
+    "metricPrefix": "",
+    "metricTarget": 91,
+    "metricSuffix": "%",
+    "headline": "5-YEAR OVERALL SURVIVAL IN CLL",
+    "footerText": "AMPLIFY TRIAL - ASH 2026 HEMATOLOGY MARATHON"
+  },
+  "slide2Chart": {
+    "eyebrow": "HEAD-TO-HEAD",
+    "title": "Estimated Overall Survival at 60 Months",
+    "baselineTopLabel": "80.7%",
+    "baselineBarHeightPx": 320,
+    "baselineBottomLabel": "Chemoimmunotherapy",
+    "challengerTopLabel": "90.9%",
+    "challengerBarHeightPx": 360,
+    "challengerBottomLabel": "Acala + Ven (AMPLIFY)",
+    "footerText": "HR 0.47, median follow-up 62.8 months"
+  },
+  "slide3Mechanism": {
+    "eyebrow": "THERAPY & TARGET",
+    "sponsorTag": "AMPLIFY TRIAL",
+    "title": "Fixed-Duration Acalabrutinib Plus Venetoclax",
+    "description": "BTK inhibitor plus BCL-2 inhibitor for 14 cycles in treatment-naive CLL without deletion 17p or TP53 mutation.",
+    "footerText": "Phase 3, 867 patients randomized"
+  },
+  "slide4ClinicalStakes": {
+    "eyebrow": "CLINICAL STAKES",
+    "tag": "CHECK SUBGROUP CONSISTENCY",
+    "title": "OS Benefit Across IGHV Subgroups",
+    "description": "Hazard ratio 0.59 in unmutated IGHV and 0.29 in mutated IGHV versus chemoimmunotherapy.",
+    "footerText": "Prespecified subgroup analyses"
+  },
+  "slide5QualityOfLife": {
+    "eyebrow": "PATIENT IMPACT",
+    "tag": "CHECK TIME TO NEXT TREATMENT",
+    "title": "Delayed Time to Next Treatment",
+    "description": "Cumulative incidence of next treatment at 60 months was 28.5% versus 41.0% with chemoimmunotherapy.",
+    "footerText": "Median TTNT 77.1 vs 68.8 months"
+  },
+  "slide6Bridge": {
+    "eyebrow": "FULL BREAKDOWN",
+    "title": "FULL AMPLIFY 5-YEAR DATA",
+    "description": "Dive into the complete survival, time-to-next-treatment, safety, and subgroup data from ASH 2026.",
+    "ctaText": "TAP LINKED VIDEO BELOW",
+    "likeSubscribeText": "LIKE + SUBSCRIBE"
+  }
+}
