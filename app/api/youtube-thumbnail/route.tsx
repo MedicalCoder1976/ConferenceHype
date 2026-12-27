@@ -36,7 +36,7 @@ export async function GET(request: NextRequest) {
   const tier = params.get("tier") === "dominant" || params.get("tier") === "roundup" ? params.get("tier") : "generic";
   const journal = params.get("journal") ? truncate(params.get("journal")!, 62) : undefined;
   const specialty = params.get("specialty") ? truncate(params.get("specialty")!, 36) : undefined;
-  const conference = params.get("conference") ? truncate(params.get("conference")!, 40) : undefined;
+  const conference = params.get("conference") ? truncate(params.get("conference")!, 48) : undefined;
   const date = params.get("date") ?? "";
   const eventLine = [params.get("eventLocation"), params.get("eventDates")]
     .filter((value): value is string => Boolean(value?.trim()))
@@ -217,7 +217,7 @@ export async function GET(request: NextRequest) {
           </div>
           {eventLine ? <div style={{ display: "flex", marginTop: 6, marginBottom: 22, color: COLORS.mint, fontSize: Math.min(44, Math.floor(1120 / (0.66 * eventLine.length))), lineHeight: 1.05, ...bold(COLORS.mint, 2) }}>{eventLine}</div> : null}
           {seriesLabel && !/year-end review/i.test(conference ?? "") ? <div style={{ display: "flex", marginBottom: 12, color: COLORS.paper, fontSize: 27, fontWeight: 900, lineHeight: 1.05, letterSpacing: 1.1, maxWidth: 820 }}>{seriesLabel}</div> : null}
-          {topicLabel && topicLabel.toLowerCase() !== conference?.toLowerCase() ? <div style={{ display: "flex", marginBottom: 15, color: COLORS.cyan, fontSize: 44, fontWeight: 950, lineHeight: 1.02, maxWidth: 820 }}>{topicLabel.toUpperCase()}</div> : null}
+          {topicLabel && !/year-end review/i.test(conference ?? "") && topicLabel.toLowerCase() !== conference?.toLowerCase() ? <div style={{ display: "flex", marginBottom: 15, color: COLORS.cyan, fontSize: 44, fontWeight: 950, lineHeight: 1.02, maxWidth: 820 }}>{topicLabel.toUpperCase()}</div> : null}
           <div style={{ display: "flex", color: COLORS.gold, fontSize: headlineFontSize, fontWeight: 950, lineHeight: 0.98, maxWidth: isCleanStoryLayout ? 1120 : 840, ...bold(COLORS.gold, 2.6) }}>{headline}</div>
           {entityLabel ? <div style={{ display: "flex", marginTop: 20, color: COLORS.mint, fontSize: 36, fontWeight: 900, lineHeight: 1.05, maxWidth: 820 }}>{entityLabel}</div> : null}
           {!topicLabel && detailLabel ? <div style={{ display: "flex", marginTop: 22, color: COLORS.cyan, fontSize: 40, fontWeight: 900, lineHeight: 1.08, maxWidth: 820 }}>{detailLabel}</div> : !topicLabel && context ? <div style={{ display: "flex", marginTop: 18, color: COLORS.cyan, fontSize: 30, fontWeight: 750 }}>{context}</div> : null}
