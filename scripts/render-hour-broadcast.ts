@@ -1669,6 +1669,7 @@ async function uploadRenderedBroadcast(
     conferenceLabel: slideEvent?.name ?? conferenceLabel,
     eventLocation: slideEvent?.location,
     eventDates: slideEvent?.dates,
+    journalLine: slideEvent?.journal,
     journalName: actualMetadata?.journalName,
     specialty: actualMetadata?.specialty,
     dateLabel: actualMetadata?.dateLabel ?? fallbackLabel,

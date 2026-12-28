@@ -43,6 +43,9 @@ export async function GET(request: NextRequest) {
     .map((value) => truncate(value.trim(), 40))
     .join("  |  ")
     .toUpperCase();
+  // 2026-12-27 (operator): name the journal on the opening slide when the video
+  // covers a published paper, so viewers see a familiar name.
+  const journalLine = params.get("journalLine")?.trim() ? truncate(params.get("journalLine")!.trim(), 60).toUpperCase() : undefined;
   const suppliedJournalNames = params.getAll("journalName").map((name) => truncate(name, 58)).filter(Boolean);
   const journalNames = suppliedJournalNames.length ? suppliedJournalNames.slice(0, 2) : journal ? [journal] : [];
   const suppliedJournalCount = Number(params.get("journalCount"));
@@ -218,6 +221,7 @@ export async function GET(request: NextRequest) {
           {eventLine ? <div style={{ display: "flex", marginTop: 6, marginBottom: 22, color: COLORS.mint, fontSize: Math.min(44, Math.floor(1120 / (0.66 * eventLine.length))), lineHeight: 1.05, ...bold(COLORS.mint, 2) }}>{eventLine}</div> : null}
           {seriesLabel && !/year-end review/i.test(conference ?? "") ? <div style={{ display: "flex", marginBottom: 12, color: COLORS.paper, fontSize: 27, fontWeight: 900, lineHeight: 1.05, letterSpacing: 1.1, maxWidth: 820 }}>{seriesLabel}</div> : null}
           {topicLabel && !/year-end review/i.test(conference ?? "") && topicLabel.toLowerCase() !== conference?.toLowerCase() ? <div style={{ display: "flex", marginBottom: 15, color: COLORS.cyan, fontSize: 44, fontWeight: 950, lineHeight: 1.02, maxWidth: 820 }}>{topicLabel.toUpperCase()}</div> : null}
+          {journalLine ? <div style={{ display: "flex", marginTop: 4, marginBottom: 20 }}><div style={{ display: "flex", backgroundColor: COLORS.paper, borderRadius: 8, padding: "10px 20px", color: COLORS.ink, fontSize: Math.min(40, Math.floor((isCleanStoryLayout ? 1080 : 780) / (0.68 * journalLine.length))), lineHeight: 1.1, ...bold(COLORS.ink, 1.8) }}>{journalLine}</div></div> : null}
           <div style={{ display: "flex", color: COLORS.gold, fontSize: headlineFontSize, fontWeight: 950, lineHeight: 0.98, maxWidth: isCleanStoryLayout ? 1120 : 840, ...bold(COLORS.gold, 2.6) }}>{headline}</div>
           {entityLabel ? <div style={{ display: "flex", marginTop: 20, color: COLORS.mint, fontSize: 36, fontWeight: 900, lineHeight: 1.05, maxWidth: 820 }}>{entityLabel}</div> : null}
           {!topicLabel && detailLabel ? <div style={{ display: "flex", marginTop: 22, color: COLORS.cyan, fontSize: 40, fontWeight: 900, lineHeight: 1.08, maxWidth: 820 }}>{detailLabel}</div> : !topicLabel && context ? <div style={{ display: "flex", marginTop: 18, color: COLORS.cyan, fontSize: 30, fontWeight: 750 }}>{context}</div> : null}

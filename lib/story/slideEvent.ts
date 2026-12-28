@@ -8,7 +8,10 @@ import { identifyMeeting, TRENDING_KEY, YEAR_END_KEY } from "@/lib/story/meeting
 //
 // The Story package can name the event (eventName, eventLocation, eventDates);
 // otherwise a registry meeting's city and dates come from the site's catalog.
-export type SlideEvent = { name?: string; location?: string; dates?: string };
+//
+// Operator rule (2026-12-27): when the video covers a published paper, the
+// slide also names the journal ("Published in Annals of Oncology").
+export type SlideEvent = { name?: string; location?: string; dates?: string; journal?: string };
 
 const FLAG = "prepared_event:";
 
@@ -34,8 +37,8 @@ export function formatEventDates(startDate?: string, endDate?: string) {
 // The event travels from the publish route to the render on the opening card,
 // the same way the thumbnail headline does (prepared_thumbnail:).
 export function slideEventFlags(event: SlideEvent) {
-  if (!event.name && !event.location && !event.dates) return [] as string[];
-  return [FLAG + JSON.stringify({ name: event.name, location: event.location, dates: event.dates })];
+  if (!event.name && !event.location && !event.dates && !event.journal) return [] as string[];
+  return [FLAG + JSON.stringify({ name: event.name, location: event.location, dates: event.dates, journal: event.journal })];
 }
 
 export function slideEventFromFlags(flags: string[]): SlideEvent {
@@ -58,6 +61,7 @@ export function resolveSlideEvent(input: { topic: string; title: string; event?:
     // A Year-End Review names its specialty: "Cardiology Year-End Review 2026".
     name: event.name || (identity?.key === YEAR_END_KEY && /year-end review/i.test(input.topic) ? input.topic : identity?.displayName) || input.topic || undefined,
     location: event.location || edition?.city,
-    dates: event.dates || formatEventDates(edition?.startDate, edition?.endDate)
+    dates: event.dates || formatEventDates(edition?.startDate, edition?.endDate),
+    ...(event.journal ? { journal: event.journal } : {})
   };
 }

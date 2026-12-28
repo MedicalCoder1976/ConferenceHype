@@ -21,6 +21,8 @@ export const storyInputSchema = z.object({
   eventName: z.string().trim().min(2).max(40).optional(),
   eventLocation: z.string().trim().min(2).max(40).optional(),
   eventDates: z.string().trim().min(4).max(40).optional(),
+  // The journal line on the opening slide, e.g. "Published in Annals of Oncology".
+  journalLine: z.string().trim().min(4).max(60).optional(),
   narrative: z.string().trim().min(1_200).max(120_000)
 });
 
@@ -139,7 +141,7 @@ export function preparedStorySegments(story: ReturnType<typeof parsePreparedStor
       : [];
     result.push(makeSegment(card.title, card.script, [
       `prepared_card:${card.position}`,
-      ...(card.position === 1 ? ["prepared_opening", `prepared_thumbnail:${story.input.thumbnailHeadline}`, ...slideEventFlags({ name: story.input.eventName, location: story.input.eventLocation, dates: story.input.eventDates })] : []),
+      ...(card.position === 1 ? ["prepared_opening", `prepared_thumbnail:${story.input.thumbnailHeadline}`, ...slideEventFlags({ name: story.input.eventName, location: story.input.eventLocation, dates: story.input.eventDates, journal: story.input.journalLine })] : []),
       ...transition
     ]));
   }

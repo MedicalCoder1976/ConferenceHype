@@ -20,7 +20,7 @@ export async function POST(request: NextRequest) {
       updateMeeting: titling.meeting,
       previousUpdates: titling.previousUpdates,
       topic: story.input.topic,
-      slideEvent: resolveSlideEvent({ topic: story.input.topic, title: story.input.title, event: { name: story.input.eventName, location: story.input.eventLocation, dates: story.input.eventDates } }),
+      slideEvent: resolveSlideEvent({ topic: story.input.topic, title: story.input.title, event: { name: story.input.eventName, location: story.input.eventLocation, dates: story.input.eventDates, journal: story.input.journalLine } }),
       spokenWords: story.spokenWords,
       durationSeconds: story.durationSeconds,
       durationMinutes: Number((story.durationSeconds / 60).toFixed(1)),

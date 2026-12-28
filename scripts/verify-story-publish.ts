@@ -209,6 +209,11 @@ assert.deepEqual(slideEventFromFlags(["prepared_opening", ...slideEventFlags(bio
 assert.deepEqual(resolveSlideEvent({ topic: "Biotech Dealmaking", title: "TRENDING: No JPM Invite?", event: bioEvent }), { isMeeting: false, ...bioEvent });
 assert.equal(resolveSlideEvent({ topic: "Cardiology Year-End Review 2026", title: yearEndHeadline }).name, "Cardiology Year-End Review 2026");
 assert.deepEqual(slideEventFlags({}), []);
+// 2026-12-27: a Story about a published paper names the journal on the opening slide.
+const paperSlide = { journal: "Published in Annals of Oncology" };
+assert.deepEqual(slideEventFromFlags(slideEventFlags(paperSlide)), paperSlide);
+assert.equal(resolveSlideEvent({ topic: "Breast Cancer", title: "TRENDING: Celcuity", event: paperSlide }).journal, paperSlide.journal);
+assert.ok(!("journal" in resolveSlideEvent({ topic: "Breast Cancer", title: "TRENDING: Celcuity" })));
 assert.equal(identifyMeeting("CHEST 2026 Annual Meeting")?.displayName, "CHEST 2026");
 assert.equal(identifyMeeting("A story about chest pain in 2026"), null);
 assert.equal(identifyMeeting("CNS 2026", "CNS 2026: Spinal Stimulator Lifts Stroke Arm Strength 32%")?.displayName, "CNS 2026");

@@ -248,6 +248,7 @@ export type YoutubeThumbnailSpec = {
   conferenceLabel?: string;
   eventLocation?: string;
   eventDates?: string;
+  journalLine?: string;
   dateLabel: string;
   headline?: string;
   topicLabel?: string;
@@ -275,6 +276,7 @@ export async function downloadYoutubeThumbnail({
   conferenceLabel,
   eventLocation,
   eventDates,
+  journalLine,
   dateLabel,
   headline,
   journalNames,
@@ -301,6 +303,7 @@ export async function downloadYoutubeThumbnail({
   if (conferenceLabel) params.set("conference", conferenceLabel);
   if (eventLocation) params.set("eventLocation", eventLocation);
   if (eventDates) params.set("eventDates", eventDates);
+  if (journalLine) params.set("journalLine", journalLine);
   if (headline) params.set("headline", headline);
   journalNames?.slice(0, 2).forEach((name) => params.append("journalName", name));
   if (journalCount) params.set("journalCount", String(journalCount));
