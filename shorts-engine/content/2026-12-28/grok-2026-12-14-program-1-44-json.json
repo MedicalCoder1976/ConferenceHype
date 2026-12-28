@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "slotId": "grok-2026-12-14-program-1-44-json",
+    "youtubeTitle": "BRUIN CLL-322: PVR Halves Progression Risk in 2L CLL #Shorts",
+    "youtubeDescription": "BRUIN CLL-322 (ASH 2026, abstract 3873): in patients with CLL/SLL after one prior line, adding pirtobrutinib to venetoclax + rituximab improved 24-mo PFS from 70.0% to 86.8% (HR 0.466, p=0.0014; n=278). Deeper uMRD (90.4% vs 61.3%).\n\nSource: Blood, ASH 2026 abstract 3873. https://doi.org/10.1182/blood-2026-3873\n\nAudience: Hematologists, Oncologists, Physicians, Advanced Practice Providers (APPs).\n\n#ASH2026 #CLL #Shorts",
+    "hashtags": [
+      "#Shorts",
+      "#ASH2026",
+      "#CLL",
+      "#Hematology",
+      "#Oncology"
+    ],
+    "relatedVideoTitle": "Hematology Marathon Broadcast #ASH2026 Day 4, Morning | ConferenceHype",
+    "relatedVideoUrl": "https://www.youtube.com/watch?v=t1mkIQPPABg"
+  },
+  "audio": {
+    "slide1Text": "86.8% 24-month PFS with PVR in 2L CLL.",
+    "slide2Text": "Versus 70.0% with VR alone.",
+    "slide3Text": "HR 0.466, p=0.0014 after one prior line.",
+    "slide4Text": "uMRD rate 90.4% versus 61.3%.",
+    "slide5Text": "61% reduction in risk of next treatment.",
+    "slide6Text": "Full breakdown linked below. Like and subscribe for more. ConferenceHype is AI commentary only, not medical advice."
+  },
+  "slide1Hook": {
+    "badgeText": "ASH 2026 - PHASE 3",
+    "metricPrefix": "",
+    "metricTarget": 87,
+    "metricSuffix": "%",
+    "headline": "24-MO PFS IN 2L CLL/SLL",
+    "footerText": "BRUIN CLL-322 EXPLORATORY SUBGROUP"
+  },
+  "slide2Chart": {
+    "eyebrow": "HEAD-TO-HEAD",
+    "title": "24-Month PFS After One Prior Line",
+    "baselineTopLabel": "70.0%",
+    "baselineBarHeightPx": 280,
+    "baselineBottomLabel": "Venetoclax + Rituximab",
+    "challengerTopLabel": "86.8%",
+    "challengerBarHeightPx": 360,
+    "challengerBottomLabel": "+ Pirtobrutinib (PVR)",
+    "footerText": "n=278, median follow-up 35.8 months"
+  },
+  "slide3Mechanism": {
+    "eyebrow": "THERAPY & TARGET",
+    "sponsorTag": "BRUIN CLL-322",
+    "title": "Pirtobrutinib + Venetoclax + Rituximab",
+    "description": "Fixed-duration pirtobrutinib added to venetoclax and rituximab in CLL/SLL patients after exactly one prior therapy line.",
+    "footerText": "Randomized phase 3 subgroup, n=278, median age 68"
+  },
+  "slide4ClinicalStakes": {
+    "eyebrow": "CLINICAL STAKES",
+    "tag": "SUPERIOR PFS",
+    "title": "PVR Superior to VR",
+    "description": "Stratified HR 0.466 for IRC-assessed PFS (95% CI 0.288-0.753, p=0.0014). Investigator PFS HR 0.377, p=0.0001.",
+    "footerText": "Exploratory subgroup, unadjusted p-values"
+  },
+  "slide5QualityOfLife": {
+    "eyebrow": "PATIENT IMPACT",
+    "tag": "DEEPER RESPONSE",
+    "title": "Higher uMRD and Lower Next Treatment Risk",
+    "description": "Peripheral blood uMRD 90.4% vs 61.3%. Time-to-next-treatment HR 0.390, p=0.0008.",
+    "footerText": "OS HR 0.706, data immature"
+  },
+  "slide6Bridge": {
+    "eyebrow": "FULL BREAKDOWN",
+    "title": "FULL BRUIN CLL-322 SUBGROUP",
+    "description": "Dive into the complete data, adverse events, and where this fits in the ASH 2026 CLL landscape.",
+    "ctaText": "TAP LINKED VIDEO BELOW",
+    "likeSubscribeText": "LIKE + SUBSCRIBE"
+  }
+}

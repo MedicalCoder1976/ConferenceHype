@@ -1,19 +1,19 @@
 {
-  "ranAt": "2026-12-27T18:46:07.672Z",
-  "eligibleFreshCount": 276,
+  "ranAt": "2026-12-28T18:45:53.821Z",
+  "eligibleFreshCount": 275,
   "usedStaleFallback": false,
   "eligibleStaleCount": 0,
   "selected": [
     {
-      "id": "grok:2026-12-14:program-1:42.json",
-      "title": "AMPLIFY 5-Year Data Show Survival Benefit With Fixed-Duration Acalabrutinib-Venetoclax",
+      "id": "grok:2026-12-14:program-1:44.json",
+      "title": "PVR Superior to VR in Second-Line CLL",
       "groupId": "grok:2026-12-14:program-1"
     }
   ],
   "attempts": [
     {
-      "id": "grok:2026-12-14:program-1:42.json",
-      "title": "AMPLIFY 5-Year Data Show Survival Benefit With Fixed-Duration Acalabrutinib-Venetoclax",
+      "id": "grok:2026-12-14:program-1:44.json",
+      "title": "PVR Superior to VR in Second-Line CLL",
       "outcome": "success"
     }
   ]
