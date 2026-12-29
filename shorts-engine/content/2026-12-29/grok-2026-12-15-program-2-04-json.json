@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "slotId": "grok-2026-12-15-program-2-04-json",
+    "youtubeTitle": "ASH 2026: Rovadicitinib Beats Hydroxyurea in Myelofibrosis #Shorts",
+    "youtubeDescription": "TQ05105-II-01 (ASH 2026, abstract 5573): rovadicitinib achieved 58.3% SVR35 at week 24 vs 22.9% with hydroxyurea in JAK-inhibitor-naive intermediate-2/high-risk myelofibrosis (phase 2, n=107, median follow-up 26 months).\n\nSource: Blood, ASH 2026 abstract 5573. https://doi.org/10.1182/blood-2026-5573\n\nAudience: Hematologists, Oncologists, Physicians, Advanced Practice Providers (APPs).\n\n#ASH2026 #Myelofibrosis #JAKiNaive",
+    "hashtags": [
+      "#Shorts",
+      "#ASH2026",
+      "#Myelofibrosis",
+      "#Hematology",
+      "#Oncology"
+    ],
+    "relatedVideoTitle": "Hematology Marathon Broadcast #ASH2026 Day 5, Afternoon | ConferenceHype",
+    "relatedVideoUrl": "https://www.youtube.com/watch?v=GWeVsXxdrWA"
+  },
+  "audio": {
+    "slide1Text": "58.3% SVR35 at week 24 with rovadicitinib.",
+    "slide2Text": "Versus 22.9% with hydroxyurea in JAKi-naive MF.",
+    "slide3Text": "Best SVR35 reached 66.7% versus 31.4%.",
+    "slide4Text": "TSS50 response was 61.1% versus 45.7% at week 24.",
+    "slide5Text": "RBC transfusion rate 11.1% versus 31.4%.",
+    "slide6Text": "Full breakdown linked below. Like and subscribe for more. ConferenceHype is AI commentary only, not medical advice."
+  },
+  "slide1Hook": {
+    "badgeText": "ASH 2026 - PHASE 2 TRIAL",
+    "metricPrefix": "",
+    "metricTarget": 58,
+    "metricSuffix": "%",
+    "headline": "SVR35 AT WEEK 24 IN MF",
+    "footerText": "TQ05105-II-01 - ASH 2026 HEMATOLOGY MARATHON"
+  },
+  "slide2Chart": {
+    "eyebrow": "HEAD-TO-HEAD",
+    "title": "SVR35 at Week 24",
+    "baselineTopLabel": "22.9%",
+    "baselineBarHeightPx": 140,
+    "baselineBottomLabel": "Hydroxyurea",
+    "challengerTopLabel": "58.3%",
+    "challengerBarHeightPx": 360,
+    "challengerBottomLabel": "Rovadicitinib",
+    "footerText": "n=107, 2:1 randomization, median follow-up 26 mo"
+  },
+  "slide3Mechanism": {
+    "eyebrow": "THERAPY & TARGET",
+    "sponsorTag": "TQ05105-II-01 TRIAL",
+    "title": "Rovadicitinib vs Hydroxyurea",
+    "description": "Rovadicitinib versus hydroxyurea in JAK-inhibitor naive patients with intermediate-2 to high-risk myelofibrosis.",
+    "footerText": "Randomized phase 2 - 107 patients, median age 64"
+  },
+  "slide4ClinicalStakes": {
+    "eyebrow": "CLINICAL STAKES",
+    "tag": "PRIMARY ENDPOINT MET",
+    "title": "Superior Spleen Volume Reduction",
+    "description": "Best SVR35 rate was 66.7% with rovadicitinib versus 31.4% with hydroxyurea.",
+    "footerText": "Median follow-up 26 months"
+  },
+  "slide5QualityOfLife": {
+    "eyebrow": "PATIENT IMPACT",
+    "tag": "SYMPTOM & TRANSFUSION",
+    "title": "Better Symptom Control & Fewer Transfusions",
+    "description": "TSS50 best response 81.9% vs 54.3%. RBC transfusion 11.1% vs 31.4%.",
+    "footerText": "Hemoglobin improved with rovadicitinib"
+  },
+  "slide6Bridge": {
+    "eyebrow": "FULL BREAKDOWN",
+    "title": "FULL TQ05105-II-01 BREAKDOWN",
+    "description": "Dive into the complete data, adverse events, and where this fits in the ASH 2026 myelofibrosis landscape.",
+    "ctaText": "TAP LINKED VIDEO BELOW",
+    "likeSubscribeText": "LIKE + SUBSCRIBE"
+  }
+}

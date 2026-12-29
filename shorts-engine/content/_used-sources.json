@@ -13,6 +13,7 @@
     "grok:2026-12-15:program-1:01.json",
     "grok:2026-12-15:program-1:21.json",
     "grok:2026-12-15:program-1:23.json",
+    "grok:2026-12-15:program-2:04.json",
     "grok:2026-12-15:program-2:14.json"
   ]
 }
