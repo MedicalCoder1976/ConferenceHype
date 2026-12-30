@@ -1,19 +1,19 @@
 {
-  "ranAt": "2026-12-29T18:45:28.213Z",
-  "eligibleFreshCount": 274,
+  "ranAt": "2026-12-30T18:45:35.943Z",
+  "eligibleFreshCount": 273,
   "usedStaleFallback": false,
   "eligibleStaleCount": 0,
   "selected": [
     {
-      "id": "grok:2026-12-15:program-2:04.json",
-      "title": "Rovadicitinib Delivers Sustained Responses in Myelofibrosis",
-      "groupId": "grok:2026-12-15:program-2"
+      "id": "grok:2026-12-13:program-2:18.json",
+      "title": "Early Mortality Lower With HMA Plus Venetoclax in AML Patients 70 and Older",
+      "groupId": "grok:2026-12-13:program-2"
     }
   ],
   "attempts": [
     {
-      "id": "grok:2026-12-15:program-2:04.json",
-      "title": "Rovadicitinib Delivers Sustained Responses in Myelofibrosis",
+      "id": "grok:2026-12-13:program-2:18.json",
+      "title": "Early Mortality Lower With HMA Plus Venetoclax in AML Patients 70 and Older",
       "outcome": "success"
     }
   ]

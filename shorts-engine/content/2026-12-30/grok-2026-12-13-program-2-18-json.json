@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "slotId": "grok-2026-12-13-program-2-18-json",
+    "youtubeTitle": "ASH 2026: 3-Fold Lower Early Mortality With HMA+V in AML 70+ #Shorts",
+    "youtubeDescription": "Real-world data (ASH 2026, abstract 3366): 60-day mortality was 11% with hypomethylating agent plus venetoclax versus 39% with intensive induction in adults aged 70+ with newly diagnosed AML (n=136, single-center retrospective).\n\nSource: Blood, ASH 2026 abstract 3366. https://doi.org/10.1182/blood-2026-3366\n\nAudience: Hematologists, Oncologists, Physicians, Advanced Practice Providers (APPs).\n\n#ASH2026 #AML #Hematology",
+    "hashtags": [
+      "#Shorts",
+      "#ASH2026",
+      "#AML",
+      "#Hematology",
+      "#Oncology"
+    ],
+    "relatedVideoTitle": "Hematology Marathon Broadcast #ASH2026 Day 3, Afternoon | ConferenceHype",
+    "relatedVideoUrl": "https://www.youtube.com/watch?v=_EOfbciY4_w"
+  },
+  "audio": {
+    "slide1Text": "11% 60-day mortality with HMA plus venetoclax in AML patients 70 and older.",
+    "slide2Text": "Versus 39% with intensive induction despite higher-risk features.",
+    "slide3Text": "Real-world review of 136 patients at one academic center.",
+    "slide4Text": "HMA alone gave only 5% CR/CRi and 3.2-month median OS.",
+    "slide5Text": "Adjusted mortality hazard ratio 0.47 favoring HMA plus venetoclax.",
+    "slide6Text": "Full breakdown linked below. Like and subscribe for more. ConferenceHype is AI commentary only, not medical advice."
+  },
+  "slide1Hook": {
+    "badgeText": "ASH 2026 - REAL-WORLD DATA",
+    "metricPrefix": "",
+    "metricTarget": 11,
+    "metricSuffix": "%",
+    "headline": "60-DAY MORTALITY IN AML 70+",
+    "footerText": "HMA + VENETCLAX - ASH 2026 HEMATOLOGY MARATHON"
+  },
+  "slide2Chart": {
+    "eyebrow": "HEAD-TO-HEAD",
+    "title": "60-Day Mortality",
+    "baselineTopLabel": "39%",
+    "baselineBarHeightPx": 360,
+    "baselineBottomLabel": "Intensive Induction",
+    "challengerTopLabel": "11%",
+    "challengerBarHeightPx": 100,
+    "challengerBottomLabel": "HMA + Venetoclax",
+    "footerText": "n=136 patients aged 70-91"
+  },
+  "slide3Mechanism": {
+    "eyebrow": "THERAPY & TARGET",
+    "sponsorTag": "REAL-WORLD COHORT",
+    "title": "HMA Plus Venetoclax vs Intensive Induction",
+    "description": "Hypomethylating agent plus venetoclax versus intensive induction in newly diagnosed acute myeloid leukemia patients aged 70 and older.",
+    "footerText": "136 patients, median age 75, median follow-up 12.4 months"
+  },
+  "slide4ClinicalStakes": {
+    "eyebrow": "CLINICAL STAKES",
+    "tag": "CHECK EARLY MORTALITY",
+    "title": "More Than Threefold Lower Early Mortality",
+    "description": "60-day mortality 11% with HMA plus venetoclax versus 39% with intensive induction. HMA alone performed markedly worse.",
+    "footerText": "Patients on HMA+venetoclax had more adverse features"
+  },
+  "slide5QualityOfLife": {
+    "eyebrow": "PATIENT IMPACT",
+    "tag": "CHECK ADJUSTED SURVIVAL",
+    "title": "Superior Adjusted Survival",
+    "description": "Median OS 11.8 vs 11.1 months; adjusted HR for mortality 0.47 favoring HMA plus venetoclax.",
+    "footerText": "Retrospective single-center data - n=136"
+  },
+  "slide6Bridge": {
+    "eyebrow": "FULL BREAKDOWN",
+    "title": "FULL AML 70+ DATA REVIEW",
+    "description": "Dive into the complete real-world cohort, outcomes by age, and ASH 2026 context.",
+    "ctaText": "TAP LINKED VIDEO BELOW",
+    "likeSubscribeText": "LIKE + SUBSCRIBE"
+  }
+}
