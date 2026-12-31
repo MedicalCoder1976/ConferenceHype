@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "slotId": "grok-2026-12-14-program-2-20-json",
+    "youtubeTitle": "ASH 2026: Momelotinib Beats Rux & Danazol on New Anemia Criteria #Shorts",
+    "youtubeDescription": "New analyses from SIMPLIFY-1 and MOMENTUM (ASH 2026, abstract 5552) using IWG-ELN 2024 criteria showed momelotinib produced higher rates of major and minor anemia responses than ruxolitinib or danazol in myelofibrosis patients with baseline hemoglobin <10 g/dL.\n\nSource: Blood, ASH 2026 abstract 5552. https://doi.org/10.1182/blood-2026-5552\n\nAudience: Hematologists, Oncologists, Physicians, Advanced Practice Providers (APPs).\n\n#ASH2026 #Momelotinib #Myelofibrosis",
+    "hashtags": [
+      "#Shorts",
+      "#ASH2026",
+      "#Momelotinib",
+      "#Myelofibrosis",
+      "#Anemia"
+    ],
+    "relatedVideoTitle": "Hematology Marathon Broadcast #ASH2026 Day 4, Afternoon | ConferenceHype",
+    "relatedVideoUrl": "https://www.youtube.com/watch?v=izCQDp0O0to"
+  },
+  "audio": {
+    "slide1Text": "37.2% anemia response with momelotinib vs 12.8% ruxolitinib in SIMPLIFY-1.",
+    "slide2Text": "50.8% with momelotinib vs 26.2% danazol in MOMENTUM using 2024 criteria.",
+    "slide3Text": "Higher major and minor responses in both transfusion-dependent and non-dependent patients.",
+    "slide4Text": "Consistent with primary trial results on anemia outcomes in myelofibrosis.",
+    "slide5Text": "Post-hoc analyses from the two randomized phase 3 trials.",
+    "slide6Text": "Full breakdown linked below. Like and subscribe for more. ConferenceHype is AI commentary only, not medical advice."
+  },
+  "slide1Hook": {
+    "badgeText": "ASH 2026 - POST-HOC ANALYSES",
+    "metricPrefix": "",
+    "metricTarget": 37,
+    "metricSuffix": "%",
+    "headline": "ANEMIA RESPONSE RATE MOMELOTINIB",
+    "footerText": "SIMPLIFY-1 & MOMENTUM - BASELINE HB <10 G/DL"
+  },
+  "slide2Chart": {
+    "eyebrow": "HEAD-TO-HEAD",
+    "title": "Any Anemia Response (IWG-ELN 2024)",
+    "baselineTopLabel": "12.8%",
+    "baselineBarHeightPx": 91,
+    "baselineBottomLabel": "Ruxolitinib (SIMPLIFY-1)",
+    "challengerTopLabel": "37.2%",
+    "challengerBarHeightPx": 265,
+    "challengerBottomLabel": "Momelotinib",
+    "footerText": "Pooled n=180; similar pattern vs danazol in MOMENTUM"
+  },
+  "slide3Mechanism": {
+    "eyebrow": "THERAPY & TARGET",
+    "sponsorTag": "SIMPLIFY-1 & MOMENTUM",
+    "title": "Momelotinib vs Ruxolitinib or Danazol",
+    "description": "Applied revised IWG-ELN 2024 criteria to myelofibrosis patients with baseline hemoglobin below 10 g/dL in both transfusion-dependent and non-transfusion-dependent subgroups.",
+    "footerText": "Phase 3 randomized trials"
+  },
+  "slide4ClinicalStakes": {
+    "eyebrow": "CLINICAL STAKES",
+    "tag": "HIGHER RESPONSE RATES",
+    "title": "Greater Major & Minor Anemia Responses",
+    "description": "Momelotinib showed higher rates than ruxolitinib in JAKi-naive patients and danazol in JAKi-experienced patients across both subgroups.",
+    "footerText": "Major: no transfusions + Hb rise ≥1.5 g/dL; minor per protocol definitions"
+  },
+  "slide5QualityOfLife": {
+    "eyebrow": "PATIENT IMPACT",
+    "tag": "ANEMIA BENEFITS CONFIRMED",
+    "title": "Consistent With Primary Trial Results",
+    "description": "Reinforces momelotinib's ability to improve anemia-related outcomes in myelofibrosis including non-transfusion-dependent patients.",
+    "footerText": "24-week treatment period, post-hoc evaluation"
+  },
+  "slide6Bridge": {
+    "eyebrow": "FULL BREAKDOWN",
+    "title": "FULL MOMELOTINIB ANEMIA DATA",
+    "description": "Dive into the complete analyses, response definitions, and ASH 2026 myelofibrosis context.",
+    "ctaText": "TAP LINKED VIDEO BELOW",
+    "likeSubscribeText": "LIKE + SUBSCRIBE"
+  }
+}

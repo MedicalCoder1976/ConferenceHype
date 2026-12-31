@@ -1,19 +1,19 @@
 {
-  "ranAt": "2026-12-30T18:45:35.943Z",
-  "eligibleFreshCount": 273,
+  "ranAt": "2026-12-31T18:45:32.310Z",
+  "eligibleFreshCount": 272,
   "usedStaleFallback": false,
   "eligibleStaleCount": 0,
   "selected": [
     {
-      "id": "grok:2026-12-13:program-2:18.json",
-      "title": "Early Mortality Lower With HMA Plus Venetoclax in AML Patients 70 and Older",
-      "groupId": "grok:2026-12-13:program-2"
+      "id": "grok:2026-12-14:program-2:20.json",
+      "title": "Momelotinib Anemia Benefits Confirmed by New Criteria",
+      "groupId": "grok:2026-12-14:program-2"
     }
   ],
   "attempts": [
     {
-      "id": "grok:2026-12-13:program-2:18.json",
-      "title": "Early Mortality Lower With HMA Plus Venetoclax in AML Patients 70 and Older",
+      "id": "grok:2026-12-14:program-2:20.json",
+      "title": "Momelotinib Anemia Benefits Confirmed by New Criteria",
       "outcome": "success"
     }
   ]
