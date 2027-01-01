@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "slotId": "grok-2026-12-15-program-1-03-json",
+    "youtubeTitle": "ASH 2026: HCT Infusion Time Shows No Outcome Impact #Shorts",
+    "youtubeDescription": "ASH 2026 abstract 4299: timing of stem cell infusion (before vs after 2:00 PM) showed no association with overall survival (HR 0.91, p=0.44), DFS (HR 1.01, p=0.91), relapse (HR 1.06, p=0.76), GVHD, or engraftment in 738 patients undergoing first allogeneic HCT.\n\nSource: Blood, ASH 2026 abstract 4299. https://doi.org/10.1182/blood-2026-4299\n\nAudience: Hematologists, Oncologists, Physicians, Advanced Practice Providers (APPs).\n\n#ASH2026 #HCT #Transplant",
+    "hashtags": [
+      "#Shorts",
+      "#ASH2026",
+      "#HCT",
+      "#Transplant",
+      "#Hematology"
+    ],
+    "relatedVideoTitle": "Hematology Marathon Broadcast #ASH2026 Day 5, Morning | ConferenceHype",
+    "relatedVideoUrl": "https://www.youtube.com/watch?v=JJHVfYhGWTc"
+  },
+  "audio": {
+    "slide1Text": "738 patients: stem cell infusion time showed no outcome impact.",
+    "slide2Text": "No difference in OS (HR 0.91, p=0.44), DFS, relapse, or GVHD.",
+    "slide3Text": "Before vs after 2 PM in first allogeneic HCT.",
+    "slide4Text": "Multivariable analysis confirmed no association with survival or engraftment.",
+    "slide5Text": "Baseline differences existed but did not affect key results.",
+    "slide6Text": "Full breakdown linked below. Like and subscribe for more. ConferenceHype is AI commentary only, not medical advice."
+  },
+  "slide1Hook": {
+    "badgeText": "ASH 2026 - RETROSPECTIVE",
+    "metricPrefix": "",
+    "metricTarget": 738,
+    "metricSuffix": "",
+    "headline": "NO OUTCOME IMPACT FROM HCT INFUSION TIME",
+    "footerText": "ABSTRACT 4299 - ASH 2026 HEMATOLOGY MARATHON"
+  },
+  "slide2Chart": {
+    "eyebrow": "HEAD-TO-HEAD",
+    "title": "Overall Survival by Infusion Time",
+    "baselineTopLabel": "HR 0.91",
+    "baselineBarHeightPx": 360,
+    "baselineBottomLabel": "Before 2 PM",
+    "challengerTopLabel": "HR 1.00",
+    "challengerBarHeightPx": 360,
+    "challengerBottomLabel": "After 2 PM",
+    "footerText": "p=0.44 - n=738 patients"
+  },
+  "slide3Mechanism": {
+    "eyebrow": "STUDY DESIGN",
+    "sponsorTag": "ASH 2026 ABSTRACT 4299",
+    "title": "Before vs After 2:00 PM Stem Cell Infusion",
+    "description": "Analysis of first allogeneic HCT patients from 2021-2025 comparing infusion timing on survival, GVHD, relapse, and engraftment.",
+    "footerText": "Single-center, n=368 before 2 PM, n=370 after"
+  },
+  "slide4ClinicalStakes": {
+    "eyebrow": "CLINICAL STAKES",
+    "tag": "NO STATISTICAL ASSOCIATION",
+    "title": "No Link to Key Outcomes",
+    "description": "Univariate and multivariable models showed no association with OS, DFS, relapse, acute or chronic GVHD, neutrophil engraftment, or platelet recovery.",
+    "footerText": "Multivariable Cox and cause-specific regression"
+  },
+  "slide5QualityOfLife": {
+    "eyebrow": "PATIENT IMPACT",
+    "tag": "NO DIFFERENCE FOUND",
+    "title": "Timing Should Not Be Prioritized",
+    "description": "Despite baseline imbalances, infusion before or after 2 PM was not linked to meaningful differences in survival or hematopoietic recovery.",
+    "footerText": "Retrospective cohort - no randomization"
+  },
+  "slide6Bridge": {
+    "eyebrow": "FULL BREAKDOWN",
+    "title": "FULL HCT TIMING ANALYSIS",
+    "description": "Dive into the complete data, statistical models, and implications from ASH 2026 abstract 4299.",
+    "ctaText": "TAP LINKED VIDEO BELOW",
+    "likeSubscribeText": "LIKE + SUBSCRIBE"
+  }
+}

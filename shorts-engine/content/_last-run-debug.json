@@ -1,19 +1,19 @@
 {
-  "ranAt": "2026-12-31T18:45:32.310Z",
-  "eligibleFreshCount": 272,
+  "ranAt": "2027-01-01T18:45:45.727Z",
+  "eligibleFreshCount": 271,
   "usedStaleFallback": false,
   "eligibleStaleCount": 0,
   "selected": [
     {
-      "id": "grok:2026-12-14:program-2:20.json",
-      "title": "Momelotinib Anemia Benefits Confirmed by New Criteria",
-      "groupId": "grok:2026-12-14:program-2"
+      "id": "grok:2026-12-15:program-1:03.json",
+      "title": "HCT Infusion Time Shows No Outcome Impact",
+      "groupId": "grok:2026-12-15:program-1"
     }
   ],
   "attempts": [
     {
-      "id": "grok:2026-12-14:program-2:20.json",
-      "title": "Momelotinib Anemia Benefits Confirmed by New Criteria",
+      "id": "grok:2026-12-15:program-1:03.json",
+      "title": "HCT Infusion Time Shows No Outcome Impact",
       "outcome": "success"
     }
   ]
